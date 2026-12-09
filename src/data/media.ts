@@ -1381,5 +1381,327 @@ export const MEDIA_MANIFEST: Record<ImageRef, MediaAsset> = {
     },
     "defaultSrc": "/assets/images/desserts/dessert-torta-caprese-960.webp",
     "fullBleed": false
+  },
+  "antipasti-beetroot-carpaccio": {
+    "id": "antipasti-beetroot-carpaccio",
+    "alt": "Baked goat cheese and roasted beetroot tart with crisp walnut and herb balsamic dressing",
+    "width": 960,
+    "height": 720,
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "lqip": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAADwAwCdASoUAA8APwFqrk8rJiQiMAgBYCAJYwC7ABtmLZVNCiDT94dAAN+AT3BYCvSbt4RZqXwDEEz9a/hAhMhdx6ivKCFXZ5nPOLysr0V3XtsAAAA=",
+    "srcSet": {
+      "480": "/assets/images/antipasti/antipasti-beetroot-carpaccio-480.webp",
+      "960": "/assets/images/antipasti/antipasti-beetroot-carpaccio-960.webp",
+      "1600": "/assets/images/antipasti/antipasti-beetroot-carpaccio-1600.webp"
+    },
+    "avifSrcSet": {
+      "480": "/assets/images/antipasti/antipasti-beetroot-carpaccio-480.avif",
+      "960": "/assets/images/antipasti/antipasti-beetroot-carpaccio-960.avif",
+      "1600": "/assets/images/antipasti/antipasti-beetroot-carpaccio-1600.avif"
+    },
+    "defaultSrc": "/assets/images/antipasti/antipasti-beetroot-carpaccio-960.webp",
+    "fullBleed": false
+  },
+  "antipasti-crostini": {
+    "id": "antipasti-crostini",
+    "alt": "Crisp toasted Italian crostini crowned with ripe marinated heirloom tomatoes and herbs",
+    "width": 960,
+    "height": 720,
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "lqip": "data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAADwBACdASoUAA8APwFsrU8rJiQiMAgBYCAJbACdMoMYPYEGAAV3z2pNhl0+x7LhyNAAyt3juZKwbqjAzR81I0Zu0hiIHvt4hAVcO3CZmeqGbyD+zfsZ+XcEmrzAaiRp0NsUDMU6imhyAA==",
+    "srcSet": {
+      "480": "/assets/images/antipasti/antipasti-crostini-480.webp",
+      "960": "/assets/images/antipasti/antipasti-crostini-960.webp",
+      "1600": "/assets/images/antipasti/antipasti-crostini-1600.webp"
+    },
+    "avifSrcSet": {
+      "480": "/assets/images/antipasti/antipasti-crostini-480.avif",
+      "960": "/assets/images/antipasti/antipasti-crostini-960.avif",
+      "1600": "/assets/images/antipasti/antipasti-crostini-1600.avif"
+    },
+    "defaultSrc": "/assets/images/antipasti/antipasti-crostini-960.webp",
+    "fullBleed": false
+  },
+  "dessert-lemon-tart": {
+    "id": "dessert-lemon-tart",
+    "alt": "Golden pine-nut crusted Torta della Nonna lemon custard tart",
+    "width": 960,
+    "height": 699,
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "lqip": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAABwBACdASoUAA8APwFqrU8rJiQiMAgBYCAJbACdMoR3ACfriAT49HOTgH+qAAD+Idcry0fA5R2SPS6E1P0BLHnpwmAleHe5780EWAOD/4xoHzUhgIG/F5vT71PHZ74uoAA=",
+    "srcSet": {
+      "480": "/assets/images/desserts/dessert-lemon-tart-480.webp",
+      "960": "/assets/images/desserts/dessert-lemon-tart-960.webp",
+      "1600": "/assets/images/desserts/dessert-lemon-tart-1600.webp"
+    },
+    "avifSrcSet": {
+      "480": "/assets/images/desserts/dessert-lemon-tart-480.avif",
+      "960": "/assets/images/desserts/dessert-lemon-tart-960.avif",
+      "1600": "/assets/images/desserts/dessert-lemon-tart-1600.avif"
+    },
+    "defaultSrc": "/assets/images/desserts/dessert-lemon-tart-960.webp",
+    "fullBleed": false
+  },
+  "dessert-profiteroles": {
+    "id": "dessert-profiteroles",
+    "alt": "Three warm choux profiteroles filled with cold vanilla bean cream in dark chocolate fudge sauce with toasted almonds",
+    "width": 960,
+    "height": 720,
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "lqip": "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAACQAwCdASoUAA8APwFssE+rJiSiMAgBYCAJZwAAUrcaH0O5x/CAAO68jdtzGQK+P7+MZyoCxyUeE4Bm8rQOc+ueEAA=",
+    "srcSet": {
+      "480": "/assets/images/desserts/dessert-profiteroles-480.webp",
+      "960": "/assets/images/desserts/dessert-profiteroles-960.webp",
+      "1600": "/assets/images/desserts/dessert-profiteroles-1600.webp"
+    },
+    "avifSrcSet": {
+      "480": "/assets/images/desserts/dessert-profiteroles-480.avif",
+      "960": "/assets/images/desserts/dessert-profiteroles-960.avif",
+      "1600": "/assets/images/desserts/dessert-profiteroles-1600.avif"
+    },
+    "defaultSrc": "/assets/images/desserts/dessert-profiteroles-960.webp",
+    "fullBleed": false
+  },
+  "dessert-semifreddo": {
+    "id": "dessert-semifreddo",
+    "alt": "Chilled walnut and chocolate-flecked Italian semifreddo resting on warm cocoa sauce",
+    "width": 960,
+    "height": 748,
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "lqip": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAAAwBACdASoUABAAPwFqrU8rJiQiMAgBYCAJQBOmUAAvUR6JbR2xHNCnZAAA/pCDvFPigVx1CNI1UDwrFXWaFlWuAq152Xjdo90RHdYmM7Gun66VjbvlEqEMAAA=",
+    "srcSet": {
+      "480": "/assets/images/desserts/dessert-semifreddo-480.webp",
+      "960": "/assets/images/desserts/dessert-semifreddo-960.webp",
+      "1600": "/assets/images/desserts/dessert-semifreddo-1600.webp"
+    },
+    "avifSrcSet": {
+      "480": "/assets/images/desserts/dessert-semifreddo-480.avif",
+      "960": "/assets/images/desserts/dessert-semifreddo-960.avif",
+      "1600": "/assets/images/desserts/dessert-semifreddo-1600.avif"
+    },
+    "defaultSrc": "/assets/images/desserts/dessert-semifreddo-960.webp",
+    "fullBleed": false
+  },
+  "dish-bucatini-amatriciana": {
+    "id": "dish-bucatini-amatriciana",
+    "alt": "Handmade bucatini all'Amatriciana with slow-simmered tomato, guanciale, torn basil, and shaved Pecorino",
+    "width": 960,
+    "height": 639,
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "lqip": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAABQBACdASoUAA0APwFqrE6rJiQiMAgBYCAJaACdMoLT9AzC6EOvBCNGo/jgAP6Wfe1pKR7yQjMIsSdCdETUjkyYSlgf6wTIpmVuFNaXaux6bHXVNhNjF7j++AA=",
+    "srcSet": {
+      "480": "/assets/images/dishes/dish-bucatini-amatriciana-480.webp",
+      "960": "/assets/images/dishes/dish-bucatini-amatriciana-960.webp",
+      "1600": "/assets/images/dishes/dish-bucatini-amatriciana-1600.webp"
+    },
+    "avifSrcSet": {
+      "480": "/assets/images/dishes/dish-bucatini-amatriciana-480.avif",
+      "960": "/assets/images/dishes/dish-bucatini-amatriciana-960.avif",
+      "1600": "/assets/images/dishes/dish-bucatini-amatriciana-1600.avif"
+    },
+    "defaultSrc": "/assets/images/dishes/dish-bucatini-amatriciana-960.webp",
+    "fullBleed": false
+  },
+  "dish-cacio-e-pepe": {
+    "id": "dish-cacio-e-pepe",
+    "alt": "Spaghetti Cacio e Pepe richly coated in aged Pecorino Romano and freshly cracked black pepper",
+    "width": 960,
+    "height": 524,
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "lqip": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAAAQBACdASoUAAsAPwFsrU8rJiQiMAgBYCAJYgC7ACHpc1WtlQOhfxcwAAD+rw94p+VGUHynPmYH2ZlpK7cjGnBVVrZeTSN//qQCZPDzt94AAA==",
+    "srcSet": {
+      "480": "/assets/images/dishes/dish-cacio-e-pepe-480.webp",
+      "960": "/assets/images/dishes/dish-cacio-e-pepe-960.webp",
+      "1600": "/assets/images/dishes/dish-cacio-e-pepe-1600.webp"
+    },
+    "avifSrcSet": {
+      "480": "/assets/images/dishes/dish-cacio-e-pepe-480.avif",
+      "960": "/assets/images/dishes/dish-cacio-e-pepe-960.avif",
+      "1600": "/assets/images/dishes/dish-cacio-e-pepe-1600.avif"
+    },
+    "defaultSrc": "/assets/images/dishes/dish-cacio-e-pepe-960.webp",
+    "fullBleed": false
+  },
+  "dish-gnocchi-gorgonzola": {
+    "id": "dish-gnocchi-gorgonzola",
+    "alt": "Pillowy handmade potato gnocchi glazed in Gorgonzola cream served alongside crisp citrus fennel salad",
+    "width": 960,
+    "height": 638,
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "lqip": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAACwAwCdASoUAA0APwFqrU6rJiQiMAgBYCAJaAAAW1OJ8mg8ohrfAAD+i5M4+wvdYNlqSpzeRi0/yuTVaTZk9ewy8cfPVagsUZrhkoZkqYgUAAAA",
+    "srcSet": {
+      "480": "/assets/images/dishes/dish-gnocchi-gorgonzola-480.webp",
+      "960": "/assets/images/dishes/dish-gnocchi-gorgonzola-960.webp",
+      "1600": "/assets/images/dishes/dish-gnocchi-gorgonzola-1600.webp"
+    },
+    "avifSrcSet": {
+      "480": "/assets/images/dishes/dish-gnocchi-gorgonzola-480.avif",
+      "960": "/assets/images/dishes/dish-gnocchi-gorgonzola-960.avif",
+      "1600": "/assets/images/dishes/dish-gnocchi-gorgonzola-1600.avif"
+    },
+    "defaultSrc": "/assets/images/dishes/dish-gnocchi-gorgonzola-960.webp",
+    "fullBleed": false
+  },
+  "risotto-cacio-e-pepe": {
+    "id": "risotto-cacio-e-pepe",
+    "alt": "Creamy Carnaroli risotto Cacio e Pepe finished with grated Pecorino and toasted black pepper",
+    "width": 960,
+    "height": 640,
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "lqip": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAACQAwCdASoUAA0APwFsrU8rJiQiMAgBYCAJQBWABH/ZM4tYEXEEAP55G0fmOh3z3nKoLnyznS3sroiOdq8hrXi0hWGi3uAA",
+    "srcSet": {
+      "480": "/assets/images/dishes/risotto-cacio-e-pepe-480.webp",
+      "960": "/assets/images/dishes/risotto-cacio-e-pepe-960.webp",
+      "1600": "/assets/images/dishes/risotto-cacio-e-pepe-1600.webp"
+    },
+    "avifSrcSet": {
+      "480": "/assets/images/dishes/risotto-cacio-e-pepe-480.avif",
+      "960": "/assets/images/dishes/risotto-cacio-e-pepe-960.avif",
+      "1600": "/assets/images/dishes/risotto-cacio-e-pepe-1600.avif"
+    },
+    "defaultSrc": "/assets/images/dishes/risotto-cacio-e-pepe-960.webp",
+    "fullBleed": false
+  },
+  "drink-chinotto-spritz": {
+    "id": "drink-chinotto-spritz",
+    "alt": "Bittersweet ruby Chinotto citrus botanical spritz over hand-cut ice with fresh orange wheel",
+    "width": 960,
+    "height": 640,
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "lqip": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAABQAwCdASoUAA0APwForE6rJaQiMAgBYCAJQBOgBgo9NwogAAD+7ohCvEL36PlrBlfJroYZd28Gdsv2m2oB/tBOgZ6Df6AA",
+    "srcSet": {
+      "480": "/assets/images/drinks/drink-chinotto-spritz-480.webp",
+      "960": "/assets/images/drinks/drink-chinotto-spritz-960.webp",
+      "1600": "/assets/images/drinks/drink-chinotto-spritz-1600.webp"
+    },
+    "avifSrcSet": {
+      "480": "/assets/images/drinks/drink-chinotto-spritz-480.avif",
+      "960": "/assets/images/drinks/drink-chinotto-spritz-960.avif",
+      "1600": "/assets/images/drinks/drink-chinotto-spritz-1600.avif"
+    },
+    "defaultSrc": "/assets/images/drinks/drink-chinotto-spritz-960.webp",
+    "fullBleed": false
+  },
+  "drink-mandarin-granita": {
+    "id": "drink-mandarin-granita",
+    "alt": "Artisanal Sicilian fruit granita trio served chilled in porcelain bowls",
+    "width": 960,
+    "height": 720,
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "lqip": "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAACQAwCdASoUAA8APwFqrU6rJiQiMAgBYCAJYgC7ABnWMaGniX5wAM2+vlqKGpfb/esSsyUC+als3L3LeHkznG7T4qkC2azJBgH/x33gMl/3DImdF45mAA==",
+    "srcSet": {
+      "480": "/assets/images/drinks/drink-mandarin-granita-480.webp",
+      "960": "/assets/images/drinks/drink-mandarin-granita-960.webp",
+      "1600": "/assets/images/drinks/drink-mandarin-granita-1600.webp"
+    },
+    "avifSrcSet": {
+      "480": "/assets/images/drinks/drink-mandarin-granita-480.avif",
+      "960": "/assets/images/drinks/drink-mandarin-granita-960.avif",
+      "1600": "/assets/images/drinks/drink-mandarin-granita-1600.avif"
+    },
+    "defaultSrc": "/assets/images/drinks/drink-mandarin-granita-960.webp",
+    "fullBleed": false
+  },
+  "drink-mint-lime-fizz": {
+    "id": "drink-mint-lime-fizz",
+    "alt": "Frosted tall glass of fresh lemon balm, lime wedges, and sparkling crushed ice fizz",
+    "width": 960,
+    "height": 1440,
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "lqip": "data:image/webp;base64,UklGRpwAAABXRUJQVlA4IJAAAAAwBQCdASoUAB4APwF0rVKrJqOiqAqpYCAJaACxHxgBqEb77uLt0qgOasQv7Jn5ZkPPKAD+3CzRA4O3upnDOJp5M53xZb23qJ8Cra89zovVNsqzhiSiNS/j2yAPbnYf8pntsK5U4vxRh1VYByX48mjIAS81LVpkHM/p7lHUvGfNeHyg2xEh1lg292m4pF69AAA=",
+    "srcSet": {
+      "480": "/assets/images/drinks/drink-mint-lime-fizz-480.webp",
+      "960": "/assets/images/drinks/drink-mint-lime-fizz-960.webp",
+      "1600": "/assets/images/drinks/drink-mint-lime-fizz-1600.webp"
+    },
+    "avifSrcSet": {
+      "480": "/assets/images/drinks/drink-mint-lime-fizz-480.avif",
+      "960": "/assets/images/drinks/drink-mint-lime-fizz-960.avif",
+      "1600": "/assets/images/drinks/drink-mint-lime-fizz-1600.avif"
+    },
+    "defaultSrc": "/assets/images/drinks/drink-mint-lime-fizz-960.webp",
+    "fullBleed": false
+  },
+  "drink-rosemary-tonico": {
+    "id": "drink-rosemary-tonico",
+    "alt": "Fresh espresso pouring into chilled sparkling botanical tonic over ice on walnut board",
+    "width": 960,
+    "height": 1444,
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "lqip": "data:image/webp;base64,UklGRpoAAABXRUJQVlA4II4AAADwBACdASoUAB4APwFqrE6rJiQiMAgBYCAJQBOnKBsgAqGMOoGUQ6K+Yn+0VVNswIgA/iGRS3zY9HImqrxqBdWKqmLpS/BbZoP6tJ4IhvZ3211NbaXr28vyLlaYMdr8zeujZn2vMcpoc+gDl+KasP3JAwDzsBNE/omnDGKLMfWg6v64F3D6ZrtxhrVSgAAA",
+    "srcSet": {
+      "480": "/assets/images/drinks/drink-rosemary-tonico-480.webp",
+      "960": "/assets/images/drinks/drink-rosemary-tonico-960.webp",
+      "1600": "/assets/images/drinks/drink-rosemary-tonico-1600.webp"
+    },
+    "avifSrcSet": {
+      "480": "/assets/images/drinks/drink-rosemary-tonico-480.avif",
+      "960": "/assets/images/drinks/drink-rosemary-tonico-960.avif",
+      "1600": "/assets/images/drinks/drink-rosemary-tonico-1600.avif"
+    },
+    "defaultSrc": "/assets/images/drinks/drink-rosemary-tonico-960.webp",
+    "fullBleed": false
+  },
+  "drink-tiramisu-cold-brew": {
+    "id": "drink-tiramisu-cold-brew",
+    "alt": "Chilled cold-extracted espresso topped with whipped sweet mascarpone cream collar",
+    "width": 960,
+    "height": 1208,
+    "focalPoint": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "lqip": "data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAACQBACdASoUABkAPvVmqU6qpaQiN/VYAVAeiUAX/YEiCWdDoj3xHb15KTZliAAA8c++gKhIO5jTZ3AZf9twdSZfkUw9oLr8O770D/9PcXDqd/tAsU8dlyHOIOmyxqU4a4QAYMSjR/kF6f/lAAA=",
+    "srcSet": {
+      "480": "/assets/images/drinks/drink-tiramisu-cold-brew-480.webp",
+      "960": "/assets/images/drinks/drink-tiramisu-cold-brew-960.webp",
+      "1600": "/assets/images/drinks/drink-tiramisu-cold-brew-1600.webp"
+    },
+    "avifSrcSet": {
+      "480": "/assets/images/drinks/drink-tiramisu-cold-brew-480.avif",
+      "960": "/assets/images/drinks/drink-tiramisu-cold-brew-960.avif",
+      "1600": "/assets/images/drinks/drink-tiramisu-cold-brew-1600.avif"
+    },
+    "defaultSrc": "/assets/images/drinks/drink-tiramisu-cold-brew-960.webp",
+    "fullBleed": false
   }
 };
