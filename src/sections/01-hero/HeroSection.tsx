@@ -280,14 +280,14 @@ export function HeroSection({ onJumpToMenuDish }: HeroSectionProps) {
       aria-labelledby="hero-headline"
       className="nocturne-surface-wine relative min-h-[100dvh] w-full overflow-hidden pt-[calc(var(--nav-height)+1.5rem)] pb-14 text-ivory lg:pb-16"
     >
-      {/* Floating ingredient cutouts */}
+      {/* Floating ingredient cutouts — placed strictly in open negative space away from text and buttons */}
       <FloatingIngredient
         imageRef="ingredient-basil"
         alt="Fresh basil leaf"
         paused={isOffscreen}
         durationSec={8.5}
         rotateDeg={14}
-        className="hidden lg:block absolute left-[4%] top-[20%] z-0 h-20 w-20 opacity-90"
+        className="hidden xl:block absolute left-[41%] top-[14%] z-0 h-16 w-16 opacity-90"
       />
       <FloatingIngredient
         imageRef="ingredient-tomato"
@@ -296,7 +296,7 @@ export function HeroSection({ onJumpToMenuDish }: HeroSectionProps) {
         delaySec={1.4}
         durationSec={10}
         rotateDeg={-10}
-        className="absolute right-[5%] top-[14%] lg:right-[8%] lg:top-[16%] z-0 h-11 w-11 md:h-16 md:w-16"
+        className="absolute right-[5%] top-[14%] lg:right-[6%] lg:top-[15%] z-0 h-11 w-11 md:h-16 md:w-16"
       />
       <FloatingIngredient
         imageRef="ingredient-parmesan"
@@ -305,7 +305,7 @@ export function HeroSection({ onJumpToMenuDish }: HeroSectionProps) {
         delaySec={0.8}
         durationSec={11}
         rotateDeg={8}
-        className="absolute left-[6%] bottom-[5%] lg:left-[42%] lg:bottom-[12%] z-0 h-12 w-12 md:h-20 md:w-20"
+        className="absolute left-[4%] bottom-[3%] lg:left-[40%] lg:bottom-[10%] z-0 h-12 w-12 md:h-20 md:w-20"
       />
       <FloatingIngredient
         imageRef="ingredient-basil"
@@ -314,7 +314,7 @@ export function HeroSection({ onJumpToMenuDish }: HeroSectionProps) {
         delaySec={2.4}
         durationSec={12}
         rotateDeg={-18}
-        className="absolute right-[4%] bottom-[24%] lg:bottom-[14%] z-0 h-11 w-11 md:h-16 md:w-16"
+        className="absolute right-[4%] bottom-[26%] lg:right-[4%] lg:bottom-[10%] z-0 h-11 w-11 md:h-16 md:w-16"
       />
       <FloatingIngredient
         imageRef="ingredient-pepper"
@@ -323,7 +323,7 @@ export function HeroSection({ onJumpToMenuDish }: HeroSectionProps) {
         delaySec={2.1}
         durationSec={9.5}
         rotateDeg={-16}
-        className="hidden lg:block absolute left-[12%] bottom-[16%] z-0 h-14 w-14"
+        className="hidden xl:block absolute left-[24%] bottom-[4%] z-0 h-12 w-12 opacity-90"
       />
 
       <div className="relative z-20 mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-[0.95fr_1.25fr] lg:px-10">
