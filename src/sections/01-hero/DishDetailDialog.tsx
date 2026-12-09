@@ -121,7 +121,7 @@ export function DishDetailDialog({
                   {typeof dish.spiceLevel === 'number' && dish.spiceLevel > 0 && (
                     <>
                       <span className="text-gold" aria-hidden="true">•</span>
-                      <span className="inline-flex items-center gap-1 text-xs text-tomato font-medium">
+                      <span className="inline-flex items-center gap-1 text-xs text-[var(--text-accent-on-light)] font-medium">
                         <Flame className="h-3.5 w-3.5" aria-hidden="true" />
                         Warm spice ({dish.spiceLevel}/3)
                       </span>
