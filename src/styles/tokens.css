@@ -1,0 +1,65 @@
+:root {
+  /* Core Brand Palette — NEVER hardcode hex values inside components */
+  --wine: #45151F;
+  --wine-rgb: 69 21 31;
+  --cherry: #681F2D;
+  --cherry-rgb: 104 31 45;
+  --tomato: #C94B35;
+  --tomato-rgb: 201 75 53;
+  --ivory: #F6F0E6;
+  --ivory-rgb: 246 240 230;
+  --cream: #E9D8BA;
+  --cream-rgb: 233 216 186;
+  --olive: #555B35;
+  --olive-rgb: 85 91 53;
+  --sage: #929477;
+  --sage-rgb: 146 148 119;
+  --gold: #B79558;
+  --gold-rgb: 183 149 88;
+  --espresso: #29201D;
+  --espresso-rgb: 41 32 29;
+
+  /* Semantic Surface & Text Tones (WCAG AA compliant) */
+  --surface-dark: var(--wine);
+  --surface-dark-deep: var(--espresso);
+  --surface-dark-accent: var(--cherry);
+  --surface-light: var(--ivory);
+  --surface-light-warm: var(--cream);
+
+  --text-on-dark: var(--ivory);
+  --text-on-dark-muted: var(--cream);
+  --text-on-light: var(--espresso);
+  --text-on-light-muted: color-mix(in srgb, var(--espresso) 78%, var(--ivory));
+  --text-on-tomato: #ffffff;
+  --text-gold-on-light: color-mix(in srgb, var(--gold) 52%, var(--espresso));
+  --text-sage-on-dark: color-mix(in srgb, var(--sage) 75%, var(--ivory));
+
+  --border-gold-subtle: color-mix(in srgb, var(--gold) 32%, transparent);
+  --border-gold-strong: color-mix(in srgb, var(--gold) 68%, transparent);
+  --border-dark-subtle: color-mix(in srgb, var(--espresso) 16%, transparent);
+
+  /* Typography */
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
+  --font-script: 'Pinyon Script', cursive;
+
+  /* Fluid Type Scale */
+  --text-hero: clamp(2.75rem, 5.8vw, 5.75rem);
+  --text-h2: clamp(2.15rem, 4vw, 3.85rem);
+  --text-h3: clamp(1.45rem, 2.3vw, 2.15rem);
+  --text-script: clamp(1.85rem, 3.2vw, 3.25rem);
+  --text-body: clamp(1rem, 1.08vw, 1.125rem);
+  --text-menu-mobile: 0.9375rem; /* 15px minimum on mobile menu-book */
+
+  /* Motion */
+  --ease-atelier: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --duration-reveal: 650ms;
+  --duration-hover: 420ms;
+
+  /* Shadows */
+  --shadow-warm: 0 22px 48px -18px rgba(41, 32, 29, 0.35);
+  --shadow-plate: 0 18px 34px -10px rgba(24, 12, 10, 0.48), 0 4px 10px -2px rgba(24, 12, 10, 0.25);
+
+  /* Layout */
+  --nav-height: 76px;
+}

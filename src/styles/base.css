@@ -1,0 +1,148 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--wine);
+    color: var(--ivory);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: var(--wine);
+    color: var(--ivory);
+    font-size: var(--text-body);
+    line-height: 1.65;
+    overflow-x: clip;
+  }
+
+  /* Respect user reduced motion globally */
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  /* Accessible Gold Focus Ring */
+  :focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-serif);
+    font-weight: 500;
+    letter-spacing: -0.015em;
+    line-height: 1.06;
+  }
+}
+
+.font-script-accent {
+  font-family: var(--font-script);
+  font-size: max(28px, var(--text-script));
+  line-height: 1.15;
+  font-weight: 400;
+}
+
+.hairline-gold {
+  border-color: var(--border-gold-subtle);
+}
+
+.linen-surface-light {
+  background-color: var(--ivory);
+  background-image:
+    radial-gradient(circle at 20% 15%, color-mix(in srgb, var(--cream) 45%, transparent) 0%, transparent 55%),
+    repeating-linear-gradient(
+      0deg,
+      color-mix(in srgb, var(--espresso) 1.5%, transparent) 0px,
+      transparent 1px,
+      transparent 4px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--espresso) 1.5%, transparent) 0px,
+      transparent 1px,
+      transparent 4px
+    );
+}
+
+.linen-surface-cream {
+  background-color: var(--cream);
+  background-image:
+    radial-gradient(circle at 75% 25%, color-mix(in srgb, var(--ivory) 50%, transparent) 0%, transparent 60%),
+    repeating-linear-gradient(
+      0deg,
+      color-mix(in srgb, var(--espresso) 2%, transparent) 0px,
+      transparent 1px,
+      transparent 5px
+    );
+}
+
+.nocturne-surface-wine {
+  background-color: var(--wine);
+  background-image:
+    radial-gradient(ellipse at 50% 0%, color-mix(in srgb, var(--cherry) 52%, transparent) 0%, transparent 68%);
+}
+
+.nocturne-surface-espresso {
+  background-color: var(--espresso);
+  background-image:
+    radial-gradient(ellipse at 30% 15%, color-mix(in srgb, var(--wine) 42%, transparent) 0%, transparent 65%);
+}
+
+/* Hide scrollbars cleanly where custom controls exist */
+.scrollbar-none {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes atelier-float {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  100% {
+    transform: translate3d(8px, -16px, 0) rotate(var(--float-rot, 10deg));
+  }
+}
+
+@keyframes atelier-fade-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes atelier-kenburns {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.04);
+  }
+}
+
