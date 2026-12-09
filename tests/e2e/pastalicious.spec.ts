@@ -29,8 +29,14 @@ test.describe('PASTALICIOUS Multi-Viewport & E2E Smoke QA', () => {
       });
 
       await page.setViewportSize({ width: vp.width, height: vp.height });
-      await page.goto('/', { waitUntil: 'networkidle' });
+      await page.goto('/', { waitUntil: 'domcontentloaded' });
+      if (vp.name === 'desktop-1440') {
+        await page.waitForTimeout(120);
+        await page.screenshot({ path: `${SCREENSHOT_DIR}/00-curtain-loader.png` });
+      }
+      await page.waitForLoadState('networkidle');
       await page.evaluate(() => document.fonts.ready);
+      await page.getByTestId('curtain-loader').waitFor({ state: 'detached', timeout: 3500 }).catch(() => {});
 
       const overflowTop = await page.evaluate(
         () => document.documentElement.scrollWidth > window.innerWidth,
@@ -56,6 +62,10 @@ test.describe('PASTALICIOUS Multi-Viewport & E2E Smoke QA', () => {
       for (const id of sectionIds) {
         await page.locator(`#${id}`).scrollIntoViewIfNeeded();
         await page.waitForTimeout(160);
+        if (vp.name === 'desktop-1440' && (id === 'dessert-room' || id === 'drinks' || id === 'offers')) {
+          await page.waitForTimeout(150);
+          await page.screenshot({ path: `${SCREENSHOT_DIR}/${vp.name}-${id}.png` });
+        }
       }
 
       const overflowBottom = await page.evaluate(
