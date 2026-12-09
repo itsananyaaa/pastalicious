@@ -28,6 +28,15 @@ export function Nav({ activeSectionId }: NavProps) {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMobileOpen(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [mobileOpen]);
+
   const isActive = (sectionId: string) => {
     if (sectionId === 'hero' && activeSectionId === 'hero') return true;
     if (sectionId === 'art-of-pasta' && activeSectionId === 'art-of-pasta') return true;
