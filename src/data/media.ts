@@ -123,7 +123,7 @@ export const MEDIA_MANIFEST: Record<ImageRef, MediaAsset> = {
   },
   "dish-penne-arrabbiata-hero": {
     "id": "dish-penne-arrabbiata-hero",
-    "alt": "Penne Arrabbiata in bright San Marzano tomato sauce with fresh basil",
+    "alt": "Penne Arrabbiata in bright plum tomato sauce with fresh basil",
     "width": 960,
     "height": 720,
     "focalPoint": {
@@ -790,7 +790,7 @@ export const MEDIA_MANIFEST: Record<ImageRef, MediaAsset> = {
   },
   "drink-lemon-basil-cooler": {
     "id": "drink-lemon-basil-cooler",
-    "alt": "Chilled Amalfi Lemon and Basil Cooler",
+    "alt": "Chilled Citrus Lemon and Basil Cooler",
     "width": 960,
     "height": 960,
     "focalPoint": {
