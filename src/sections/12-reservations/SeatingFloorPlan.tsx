@@ -79,7 +79,7 @@ export function SeatingFloorPlan({
             ENTRANCE &amp; COURTYARD WINDOWS
           </text>
 
-          {options.map((opt) => {
+          {options.map((opt, idx) => {
             const box = ZONE_RECTS[opt.id];
             const isSelected = selected === opt.id;
             const compatible = guests >= opt.minGuests && guests <= opt.maxGuests;
@@ -88,7 +88,7 @@ export function SeatingFloorPlan({
               <g
                 key={opt.id}
                 role="radio"
-                tabIndex={0}
+                tabIndex={isSelected ? 0 : -1}
                 aria-checked={isSelected}
                 aria-label={`${opt.label} (${opt.minGuests}–${opt.maxGuests} guests)${
                   !compatible ? ' — outside guest count range' : ''
@@ -98,9 +98,15 @@ export function SeatingFloorPlan({
                   if (e.key === 'Enter' || e.key === ' ') {
                     e.preventDefault();
                     onSelect(opt.id);
+                  } else if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+                    e.preventDefault();
+                    onSelect(options[(idx + 1) % options.length]!.id);
+                  } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+                    e.preventDefault();
+                    onSelect(options[(idx - 1 + options.length) % options.length]!.id);
                   }
                 }}
-                className="cursor-pointer focus-visible:outline-none"
+                className="cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--gold)]"
               >
                 <rect
                   x={box.x}
@@ -140,7 +146,7 @@ export function SeatingFloorPlan({
                     x={box.labelX}
                     y={box.labelY + 27}
                     textAnchor="middle"
-                    fill={isSelected ? 'var(--cream)' : 'var(--tomato)'}
+                    fill={isSelected ? 'var(--cream)' : 'var(--text-accent-on-light)'}
                     fontSize="8.5"
                     fontWeight="600"
                   >
