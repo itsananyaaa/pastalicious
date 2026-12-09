@@ -124,7 +124,7 @@ export function ReservationTicket({
               <p className="text-[10px] uppercase tracking-[0.16em] text-[var(--text-gold-on-light)]">
                 Selected Experience
               </p>
-              <p className="mt-0.5 font-medium text-tomato">{selectedOffer.title}</p>
+              <p className="mt-0.5 font-medium text-[var(--text-accent-on-light)]">{selectedOffer.title}</p>
             </div>
           )}
           {specialRequests?.trim() && (
@@ -153,7 +153,7 @@ export function ReservationTicket({
           {preorderLines.length === 0 ? (
             <p className="mt-2 text-xs italic text-[var(--text-on-light-muted)]">
               No dishes selected — you may still submit a table request or{' '}
-              <a href="#build-table" className="font-medium text-tomato underline">
+              <a href="#build-table" className="font-medium text-[var(--text-accent-on-light)] underline">
                 compose your table
               </a>
               .
@@ -174,18 +174,31 @@ export function ReservationTicket({
           )}
         </div>
 
-        <div className="flex items-center justify-between border-t border-dashed border-[var(--border-gold-strong)] pt-4">
-          <p className="max-w-[220px] text-[11px] leading-snug text-[var(--text-on-light-muted)]">
-            Request only · No payment taken online
-          </p>
-          <button
-            type="button"
-            onClick={handleDownloadTicket}
-            className="inline-flex min-h-[38px] items-center gap-1.5 rounded-sm border border-[var(--border-gold-strong)] px-3 py-1.5 text-[11px] font-medium uppercase tracking-[0.12em] text-espresso hover:bg-cream cursor-pointer"
-          >
-            <Download className="h-3.5 w-3.5" aria-hidden="true" />
-            Save Ticket
-          </button>
+        <div className="space-y-3 border-t border-dashed border-[var(--border-gold-strong)] pt-4">
+          <div className="rounded-sm border border-[var(--border-gold-subtle)] bg-ivory/70 px-3 py-2 text-[11px] text-espresso">
+            <div className="flex justify-between">
+              <span className="text-[var(--text-on-light-muted)]">Online Booking / Platform Fee</span>
+              <span className="font-medium tabular-nums">₹0 (No hidden fees)</span>
+            </div>
+            <div className="mt-1 flex justify-between">
+              <span className="text-[var(--text-on-light-muted)]">Due Online Now</span>
+              <span className="font-medium tabular-nums">₹0</span>
+            </div>
+          </div>
+
+          <div className="flex items-center justify-between gap-2">
+            <p className="max-w-[220px] text-[11px] leading-snug text-[var(--text-on-light-muted)]">
+              Request only · Applicable GST settled in dining room
+            </p>
+            <button
+              type="button"
+              onClick={handleDownloadTicket}
+              className="inline-flex min-h-[38px] items-center gap-1.5 rounded-sm border border-[var(--border-gold-strong)] px-3 py-1.5 text-[11px] font-medium uppercase tracking-[0.12em] text-espresso hover:bg-cream cursor-pointer"
+            >
+              <Download className="h-3.5 w-3.5" aria-hidden="true" />
+              Save Ticket
+            </button>
+          </div>
         </div>
       </div>
     </aside>
