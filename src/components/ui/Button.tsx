@@ -11,9 +11,9 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   primary:
-    'bg-tomato text-[var(--text-on-tomato)] border border-tomato hover:brightness-110 shadow-warm',
+    'bg-[var(--text-tomato-btn)] text-[var(--text-on-tomato)] border border-[var(--text-tomato-btn)] hover:brightness-110 shadow-warm',
   'light-primary':
-    'bg-tomato text-[var(--text-on-tomato)] border border-tomato hover:brightness-110 shadow-warm',
+    'bg-[var(--text-tomato-btn)] text-[var(--text-on-tomato)] border border-[var(--text-tomato-btn)] hover:brightness-110 shadow-warm',
   secondary:
     'bg-transparent border border-[var(--border-gold-strong)] text-current hover:bg-gold/15',
   ghost:
