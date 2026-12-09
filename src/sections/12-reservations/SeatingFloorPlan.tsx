@@ -30,7 +30,7 @@ export function SeatingFloorPlan({
           Dining Room Seating Plan (Select Zone)
         </p>
         <span className="text-[11px] text-[var(--text-on-light-muted)]">
-          Illustrative layout
+          Atelier floor plan
         </span>
       </div>
 
