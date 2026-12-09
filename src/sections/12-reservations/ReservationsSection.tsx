@@ -1,0 +1,514 @@
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { AlertCircle, CheckCircle2, Loader2, X } from 'lucide-react';
+import { useForm } from 'react-hook-form';
+import { z } from 'zod';
+import { SectionShell } from '@/components/layout/SectionShell';
+import { Button } from '@/components/ui/Button';
+import { Field } from '@/components/ui/Field';
+import { Stepper } from '@/components/ui/Stepper';
+import type { SeatingOptionId } from '@/data/types';
+import { isValidIndianPhone, normaliseIndianPhone } from '@/lib/format';
+import {
+  calcPreorderTotal,
+  getActiveOffers,
+  getPreorderLines,
+  getReservationConfig,
+} from '@/lib/selectors';
+import { reservationAdapter, type ReservationResult } from '@/services/reservation';
+import { usePreorderStore } from '@/state/preorder.store';
+import { useReservationStore } from '@/state/reservation.store';
+import { ReservationTicket } from './ReservationTicket';
+import { SeatingFloorPlan } from './SeatingFloorPlan';
+
+function toLocalISODate(d: Date): string {
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${y}-${m}-${day}`;
+}
+
+export function ReservationsSection() {
+  const config = useMemo(() => getReservationConfig(), []);
+  const offers = useMemo(() => getActiveOffers(), []);
+
+  const draft = useReservationStore();
+  const items = usePreorderStore((s) => s.items);
+  const preorderLines = useMemo(() => getPreorderLines(items), [items]);
+  const preorderTotalINR = useMemo(() => calcPreorderTotal(items), [items]);
+
+  const [submitState, setSubmitState] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
+  const [submitResult, setSubmitResult] = useState<ReservationResult | null>(null);
+  const [submitErrorMsg, setSubmitErrorMsg] = useState<string | null>(null);
+  const errorSummaryRef = useRef<HTMLDivElement>(null);
+
+  const minDateObj = useMemo(() => new Date(Date.now() + config.minAdvanceHours * 3600_000), [config.minAdvanceHours]);
+  const maxDateObj = useMemo(() => new Date(Date.now() + config.maxAdvanceDays * 86400_000), [config.maxAdvanceDays]);
+  const minDateISO = toLocalISODate(minDateObj);
+  const maxDateISO = toLocalISODate(maxDateObj);
+
+  const formSchema = useMemo(
+    () =>
+      z
+        .object({
+          date: z.string().min(1, 'Please choose a reservation date.'),
+          time: z.string().min(1, 'Please select a seating time.'),
+          guests: z
+            .number()
+            .int()
+            .min(config.partySize.min, `Minimum ${config.partySize.min} guest.`)
+            .max(config.partySize.max, `Maximum ${config.partySize.max} guests.`),
+          seating: z.enum([
+            'intimate-table',
+            'window-seating',
+            'family-table',
+            'chefs-counter',
+          ]),
+          name: z.string().trim().min(2, 'Please enter your full name (at least 2 characters).'),
+          email: z.string().trim().email('Please enter a valid email address.'),
+          phone: z
+            .string()
+            .trim()
+            .refine(isValidIndianPhone, 'Enter a valid 10-digit Indian mobile number (+91 optional).'),
+          specialRequests: z
+            .string()
+            .max(500, 'Special requests must be 500 characters or fewer.')
+            .optional(),
+        })
+        .superRefine((vals, ctx) => {
+          if (config.closedDates.includes(vals.date)) {
+            ctx.addIssue({
+              code: z.ZodIssueCode.custom,
+              path: ['date'],
+              message: 'Pastalicious is closed on the selected date. Please pick another day.',
+            });
+          }
+          const combined = new Date(`${vals.date}T${vals.time}:00`);
+          const earliest = new Date(Date.now() + config.minAdvanceHours * 3600_000);
+          if (Number.isNaN(combined.getTime()) || combined < earliest) {
+            ctx.addIssue({
+              code: z.ZodIssueCode.custom,
+              path: ['time'],
+              message: `Please select a date & time at least ${config.minAdvanceHours} hours in advance.`,
+            });
+          }
+          if (vals.date > maxDateISO) {
+            ctx.addIssue({
+              code: z.ZodIssueCode.custom,
+              path: ['date'],
+              message: `Reservations may be requested up to ${config.maxAdvanceDays} days ahead.`,
+            });
+          }
+          const seatingOpt = config.seatingOptions.find((o) => o.id === vals.seating);
+          if (seatingOpt && (vals.guests < seatingOpt.minGuests || vals.guests > seatingOpt.maxGuests)) {
+            ctx.addIssue({
+              code: z.ZodIssueCode.custom,
+              path: ['seating'],
+              message: `${seatingOpt.label} accommodates ${seatingOpt.minGuests}–${seatingOpt.maxGuests} guests. Adjust party size or select another zone.`,
+            });
+          }
+        }),
+    [config, maxDateISO],
+  );
+
+  type FormValues = z.infer<typeof formSchema>;
+
+  const {
+    register,
+    handleSubmit,
+    setValue,
+    watch,
+    reset,
+    setFocus,
+    formState: { errors },
+  } = useForm<FormValues>({
+    resolver: zodResolver(formSchema),
+    mode: 'onBlur',
+    defaultValues: {
+      date: draft.date || minDateISO,
+      time: draft.time || config.slots[1] || '19:15',
+      guests: draft.guests || 2,
+      seating: draft.seating || 'intimate-table',
+      name: draft.name,
+      email: draft.email,
+      phone: draft.phone,
+      specialRequests: draft.specialRequests,
+    },
+  });
+
+  const watched = watch();
+
+  // Sync external store updates (e.g. from Atmosphere "Reserve this mood" or Offers "Request this experience")
+  useEffect(() => {
+    setValue('seating', draft.seating, { shouldValidate: true });
+  }, [draft.seating, setValue]);
+
+  // Persist form changes into reservation draft store
+  useEffect(() => {
+    const subscription = watch((vals) => {
+      draft.updateDraft({
+        date: vals.date ?? draft.date,
+        time: vals.time ?? draft.time,
+        guests: typeof vals.guests === 'number' ? vals.guests : draft.guests,
+        seating: (vals.seating as SeatingOptionId) ?? draft.seating,
+        name: vals.name ?? '',
+        email: vals.email ?? '',
+        phone: vals.phone ?? '',
+        specialRequests: vals.specialRequests ?? '',
+      });
+    });
+    return () => subscription.unsubscribe();
+  }, [draft, watch]);
+
+  const selectedOffer = offers.find((o) => o.id === draft.selectedOfferId);
+  const selectedSeatingObj = config.seatingOptions.find((s) => s.id === watched.seating);
+  const errorEntries = Object.entries(errors);
+
+  const onValidSubmit = async (vals: FormValues) => {
+    setSubmitState('submitting');
+    setSubmitErrorMsg(null);
+    const normalisedPhone = normaliseIndianPhone(vals.phone) ?? vals.phone;
+
+    try {
+      const result = await reservationAdapter.submit({
+        date: vals.date,
+        time: vals.time,
+        guests: vals.guests,
+        seating: vals.seating,
+        name: vals.name.trim(),
+        email: vals.email.trim(),
+        phone: normalisedPhone,
+        specialRequests: vals.specialRequests?.trim() || undefined,
+        selectedOfferId: draft.selectedOfferId,
+        preorderItems: preorderLines.map((l) => ({
+          dishId: l.dish.id,
+          name: l.dish.name,
+          quantity: l.quantity,
+          priceINR: l.dish.priceINR,
+        })),
+        preorderTotalINR,
+      });
+
+      if (result.status === 'failed') {
+        setSubmitState('error');
+        setSubmitErrorMsg(result.message);
+        return;
+      }
+
+      setSubmitResult(result);
+      setSubmitState('success');
+      requestAnimationFrame(() => {
+        document.getElementById('reservations')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+      draft.resetDraft();
+      reset({
+        date: minDateISO,
+        time: config.slots[1] || '19:15',
+        guests: 2,
+        seating: 'intimate-table',
+        name: '',
+        email: '',
+        phone: '',
+        specialRequests: '',
+      });
+    } catch {
+      setSubmitState('error');
+      setSubmitErrorMsg('Unable to submit your request right now. Please try again.');
+    }
+  };
+
+  const onInvalidSubmit = () => {
+    const firstKey = Object.keys(errors)[0] as keyof FormValues | undefined;
+    if (firstKey) {
+      setFocus(firstKey);
+    }
+    errorSummaryRef.current?.focus();
+  };
+
+  const inputClass =
+    'min-h-[44px] w-full rounded-sm border border-[var(--border-gold-strong)] bg-ivory px-3.5 py-2 text-sm text-espresso placeholder:text-[var(--text-on-light-muted)]/60';
+
+  return (
+    <SectionShell id="reservations" tone="ivory" ariaLabelledBy="reservations-heading">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
+        <div className="flex flex-col gap-4 border-b border-[var(--border-gold-subtle)] pb-8 md:flex-row md:items-end md:justify-between">
+          <div>
+            <p className="font-script-accent text-[var(--text-gold-on-light)]">
+              Prenotazione
+            </p>
+            <h2 id="reservations-heading" className="mt-1 font-serif text-h2 text-espresso">
+              Request a Table
+            </h2>
+          </div>
+          <p className="max-w-md text-xs leading-relaxed text-[var(--text-on-light-muted)]">
+            {config.requestNotice}
+          </p>
+        </div>
+
+        {submitState === 'success' && submitResult ? (
+          <div
+            role="status"
+            aria-live="polite"
+            className="mx-auto mt-12 max-w-2xl rounded-sm border border-[var(--border-gold-strong)] bg-cream/40 p-8 text-center shadow-warm"
+          >
+            <CheckCircle2 className="mx-auto h-12 w-12 text-olive" aria-hidden="true" />
+            <p className="mt-3 font-script-accent text-[var(--text-gold-on-light)]">
+              Grazie
+            </p>
+            <h3 className="mt-1 font-serif text-h3 text-espresso">Request Received</h3>
+            <p className="mt-3 text-base text-espresso">{submitResult.message}</p>
+            {submitResult.reference && (
+              <p className="mt-4 inline-block rounded-sm border border-[var(--border-gold-strong)] bg-ivory px-4 py-2 font-mono text-sm font-medium text-espresso">
+                Reference: {submitResult.reference}
+              </p>
+            )}
+            <div className="mt-8">
+              <Button
+                variant="secondary"
+                onClick={() => {
+                  setSubmitState('idle');
+                  setSubmitResult(null);
+                }}
+              >
+                Submit another request
+              </Button>
+            </div>
+          </div>
+        ) : (
+          <div className="mt-10 grid gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:items-start">
+            <form
+              noValidate
+              onSubmit={handleSubmit(onValidSubmit, onInvalidSubmit)}
+              className="space-y-6 rounded-sm border border-[var(--border-gold-subtle)] bg-cream/30 p-6 shadow-warm sm:p-8"
+            >
+              {/* Accessible Error Summary on Submit */}
+              {errorEntries.length > 0 && (
+                <div
+                  ref={errorSummaryRef}
+                  tabIndex={-1}
+                  role="alert"
+                  className="rounded-sm border border-tomato bg-tomato/10 p-4 text-sm text-espresso"
+                >
+                  <div className="flex items-center gap-2 font-medium text-tomato">
+                    <AlertCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    <span>Please check the following details before submitting:</span>
+                  </div>
+                  <ul className="mt-2 list-disc pl-5 text-xs space-y-1">
+                    {errorEntries.map(([field, err]) => (
+                      <li key={field}>{err?.message}</li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
+              {submitState === 'error' && submitErrorMsg && (
+                <div role="alert" className="rounded-sm border border-tomato bg-tomato/10 p-4 text-sm text-tomato">
+                  {submitErrorMsg}
+                </div>
+              )}
+
+              {selectedOffer && (
+                <div className="flex items-center justify-between gap-3 rounded-sm border border-[var(--border-gold-strong)] bg-ivory px-4 py-3 text-sm">
+                  <div>
+                    <p className="text-[10px] uppercase tracking-[0.16em] text-[var(--text-gold-on-light)]">
+                      Requested Experience
+                    </p>
+                    <p className="font-serif text-lg font-medium text-espresso">
+                      {selectedOffer.title}
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => draft.selectOffer(null)}
+                    aria-label="Remove selected experience offer"
+                    className="flex h-9 w-9 items-center justify-center rounded-sm text-espresso hover:bg-cream cursor-pointer"
+                  >
+                    <X className="h-4 w-4" />
+                  </button>
+                </div>
+              )}
+
+              {/* Date, Time & Party Size */}
+              <div className="grid gap-5 sm:grid-cols-3">
+                <Field id="res-date" label="Date" required error={errors.date?.message}>
+                  <input
+                    id="res-date"
+                    type="date"
+                    min={minDateISO}
+                    max={maxDateISO}
+                    aria-invalid={Boolean(errors.date)}
+                    aria-describedby={errors.date ? 'res-date-error' : undefined}
+                    className={inputClass}
+                    disabled={submitState === 'submitting'}
+                    {...register('date')}
+                  />
+                </Field>
+
+                <Field id="res-time" label="Seating Time" required error={errors.time?.message}>
+                  <select
+                    id="res-time"
+                    aria-invalid={Boolean(errors.time)}
+                    aria-describedby={errors.time ? 'res-time-error' : undefined}
+                    className={inputClass}
+                    disabled={submitState === 'submitting'}
+                    {...register('time')}
+                  >
+                    {config.slots.map((slot) => (
+                      <option key={slot} value={slot}>
+                        {slot}
+                      </option>
+                    ))}
+                  </select>
+                </Field>
+
+                <Field id="res-guests" label="Guests" required error={errors.guests?.message}>
+                  <Stepper
+                    value={watched.guests}
+                    min={config.partySize.min}
+                    max={config.partySize.max}
+                    onIncrement={() =>
+                      setValue(
+                        'guests',
+                        Math.min(config.partySize.max, (watched.guests || 2) + 1),
+                        { shouldValidate: true },
+                      )
+                    }
+                    onDecrement={() =>
+                      setValue(
+                        'guests',
+                        Math.max(config.partySize.min, (watched.guests || 2) - 1),
+                        { shouldValidate: true },
+                      )
+                    }
+                    label="Number of guests"
+                    surface="light"
+                  />
+                </Field>
+              </div>
+
+              {/* Interactive SVG Floor Plan Seating Zone Selector */}
+              <div>
+                <SeatingFloorPlan
+                  options={config.seatingOptions}
+                  selected={watched.seating}
+                  guests={watched.guests}
+                  onSelect={(id) => {
+                    setValue('seating', id, { shouldValidate: true });
+                    draft.selectSeating(id);
+                  }}
+                />
+                {errors.seating?.message && (
+                  <p role="alert" className="mt-2 text-xs font-medium text-tomato">
+                    {errors.seating.message}
+                  </p>
+                )}
+              </div>
+
+              {/* Guest Contact Details */}
+              <div className="grid gap-5 sm:grid-cols-2">
+                <Field id="res-name" label="Full Name" required error={errors.name?.message}>
+                  <input
+                    id="res-name"
+                    type="text"
+                    autoComplete="name"
+                    placeholder="e.g. Ananya Rao"
+                    aria-invalid={Boolean(errors.name)}
+                    aria-describedby={errors.name ? 'res-name-error' : undefined}
+                    className={inputClass}
+                    disabled={submitState === 'submitting'}
+                    {...register('name')}
+                  />
+                </Field>
+
+                <Field
+                  id="res-phone"
+                  label="Mobile Number"
+                  required
+                  hint="India mobile (+91 or 10 digits)"
+                  error={errors.phone?.message}
+                >
+                  <input
+                    id="res-phone"
+                    type="tel"
+                    autoComplete="tel"
+                    placeholder="+91 98765 43210"
+                    aria-invalid={Boolean(errors.phone)}
+                    aria-describedby={errors.phone ? 'res-phone-error' : 'res-phone-hint'}
+                    className={inputClass}
+                    disabled={submitState === 'submitting'}
+                    {...register('phone')}
+                  />
+                </Field>
+              </div>
+
+              <Field id="res-email" label="Email Address" required error={errors.email?.message}>
+                <input
+                  id="res-email"
+                  type="email"
+                  autoComplete="email"
+                  placeholder="guest@example.com"
+                  aria-invalid={Boolean(errors.email)}
+                  aria-describedby={errors.email ? 'res-email-error' : undefined}
+                  className={inputClass}
+                  disabled={submitState === 'submitting'}
+                  {...register('email')}
+                />
+              </Field>
+
+              <Field
+                id="res-notes"
+                label="Special Requests (Optional)"
+                hint={`${(watched.specialRequests ?? '').length} / 500 characters`}
+                error={errors.specialRequests?.message}
+              >
+                <textarea
+                  id="res-notes"
+                  rows={3}
+                  maxLength={500}
+                  placeholder="Dietary preferences, milestone celebration, quiet corner request..."
+                  aria-invalid={Boolean(errors.specialRequests)}
+                  aria-describedby={errors.specialRequests ? 'res-notes-error' : 'res-notes-hint'}
+                  className="w-full rounded-sm border border-[var(--border-gold-strong)] bg-ivory px-3.5 py-2.5 text-sm text-espresso placeholder:text-[var(--text-on-light-muted)]/60"
+                  disabled={submitState === 'submitting'}
+                  {...register('specialRequests')}
+                />
+              </Field>
+
+              <Button
+                type="submit"
+                size="lg"
+                variant="primary"
+                disabled={submitState === 'submitting'}
+                className="w-full"
+              >
+                {submitState === 'submitting' ? (
+                  <>
+                    <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+                    Sending reservation request...
+                  </>
+                ) : (
+                  'Send reservation request'
+                )}
+              </Button>
+            </form>
+
+            {/* Live Perforated Reservation Ticket */}
+            <div className="lg:sticky lg:top-24">
+              <ReservationTicket
+                date={watched.date}
+                time={watched.time}
+                guests={watched.guests}
+                seatingOption={selectedSeatingObj}
+                name={watched.name}
+                specialRequests={watched.specialRequests}
+                selectedOffer={selectedOffer}
+                preorderLines={preorderLines}
+                preorderTotalINR={preorderTotalINR}
+              />
+            </div>
+          </div>
+        )}
+      </div>
+    </SectionShell>
+  );
+}
