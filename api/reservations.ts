@@ -1,0 +1,167 @@
+import { z } from 'zod';
+
+const reservationPayloadSchema = z.object({
+  date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'Invalid reservation date.'),
+  time: z.string().min(4, 'Invalid reservation time.'),
+  guests: z.number().int().min(1).max(12),
+  seating: z.enum(['intimate-table', 'window-seating', 'family-table', 'chefs-counter']),
+  name: z.string().trim().min(2).max(120),
+  email: z.string().trim().email().max(180),
+  phone: z.string().trim().min(10).max(24),
+  specialRequests: z.string().max(500).optional(),
+  selectedOfferId: z.string().max(80).nullable().optional(),
+  preorderItems: z
+    .array(
+      z.object({
+        dishId: z.string().min(1),
+        name: z.string().min(1),
+        quantity: z.number().int().min(1).max(99),
+        priceINR: z.number().int().min(0),
+      }),
+    )
+    .max(50),
+  preorderTotalINR: z.number().int().min(0),
+});
+
+function generateServerReference(): string {
+  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  let suffix = '';
+  for (let i = 0; i < 6; i++) {
+    suffix += chars[Math.floor(Math.random() * chars.length)]!;
+  }
+  return `REQ-${suffix}`;
+}
+
+function jsonResponse(body: Record<string, unknown>, status = 200): Response {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: {
+      'Content-Type': 'application/json; charset=utf-8',
+      'Cache-Control': 'no-store',
+    },
+  });
+}
+
+/**
+ * First-party Vercel Serverless endpoint: `POST /api/reservations`.
+ * Validates booking requests with Zod, returns a server-generated request reference,
+ * and optionally forwards notifications via free-tier Supabase or Resend env vars.
+ */
+export async function POST(request: Request): Promise<Response> {
+  let raw: unknown;
+  try {
+    raw = await request.json();
+  } catch {
+    return jsonResponse({ status: 'failed', message: 'Invalid JSON request body.' }, 400);
+  }
+
+  const parsed = reservationPayloadSchema.safeParse(raw);
+  if (!parsed.success) {
+    return jsonResponse(
+      {
+        status: 'failed',
+        message: 'Some reservation fields failed server validation.',
+      },
+      422,
+    );
+  }
+
+  const payload = parsed.data;
+  const reference = generateServerReference();
+  const createdAt = new Date().toISOString();
+
+  // Optional Supabase Postgres persistence (free tier)
+  const supabaseUrl = process.env.SUPABASE_URL;
+  const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  if (supabaseUrl && supabaseKey) {
+    const dbRes = await fetch(`${supabaseUrl}/rest/v1/reservations`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        apikey: supabaseKey,
+        Authorization: `Bearer ${supabaseKey}`,
+        Prefer: 'return=minimal',
+      },
+      body: JSON.stringify({
+        reference,
+        created_at: createdAt,
+        reservation_date: payload.date,
+        seating_time: payload.time,
+        guests: payload.guests,
+        seating_zone: payload.seating,
+        guest_name: payload.name,
+        guest_email: payload.email,
+        guest_phone: payload.phone,
+        special_requests: payload.specialRequests ?? null,
+        selected_offer_id: payload.selectedOfferId ?? null,
+        preorder_items: payload.preorderItems,
+        preorder_total_inr: payload.preorderTotalINR,
+        status: 'request_received',
+      }),
+    });
+
+    if (!dbRes.ok) {
+      return jsonResponse(
+        { status: 'failed', message: 'Unable to record reservation request right now.' },
+        502,
+      );
+    }
+  }
+
+  // Optional Resend email alert (free tier: 3,000 emails/mo)
+  const resendKey = process.env.RESEND_API_KEY;
+  const notifyTo = process.env.RESERVATION_NOTIFY_EMAIL || 'pastalicious@gmail.co.in';
+  if (resendKey) {
+    await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${resendKey}`,
+      },
+      body: JSON.stringify({
+        from: process.env.RESEND_FROM_EMAIL || 'Pastalicious Reservations <onboarding@resend.dev>',
+        to: [notifyTo],
+        reply_to: payload.email,
+        subject: `Pastalicious Table Request ${reference} — ${payload.date} (${payload.guests} guests)`,
+        text: [
+          `Reference: ${reference}`,
+          `Date & Time: ${payload.date} at ${payload.time}`,
+          `Guests: ${payload.guests} · Zone: ${payload.seating}`,
+          `Guest: ${payload.name} (${payload.phone}, ${payload.email})`,
+          payload.selectedOfferId ? `Requested Experience: ${payload.selectedOfferId}` : '',
+          payload.specialRequests ? `Notes: ${payload.specialRequests}` : '',
+          payload.preorderItems.length > 0
+            ? `Pre-order Wishlist (₹${payload.preorderTotalINR}):\n` +
+              payload.preorderItems.map((i) => `- ${i.quantity}x ${i.name}`).join('\n')
+            : 'No pre-order items attached.',
+        ]
+          .filter(Boolean)
+          .join('\n'),
+      }),
+    }).catch(() => undefined);
+  }
+
+  console.info(
+    JSON.stringify({
+      event: 'reservation_request_received',
+      reference,
+      date: payload.date,
+      time: payload.time,
+      guests: payload.guests,
+      seating: payload.seating,
+      preorderCount: payload.preorderItems.length,
+      createdAt,
+    }),
+  );
+
+  return jsonResponse(
+    {
+      status: 'request_received',
+      reference,
+      createdAt,
+      message:
+        'Your reservation request has been received. The restaurant will confirm with you directly.',
+    },
+    201,
+  );
+}
