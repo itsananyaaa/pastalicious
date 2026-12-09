@@ -102,12 +102,21 @@ test.describe('PASTALICIOUS Multi-Viewport & E2E Smoke QA', () => {
     await page.keyboard.press('Escape');
     await expect(page.getByRole('dialog')).toBeHidden();
 
-    // 2. Build Your Own Pasta Table + reload persistence
+    // 2. Build Your Own Pasta Table + reload persistence + 8-plate symmetric visual check
     await page.locator('#build-table').scrollIntoViewIfNeeded();
     await expect(page.getByTestId('preorder-total')).not.toHaveText('₹0');
     await page.reload({ waitUntil: 'networkidle' });
+    await page.getByTestId('curtain-loader').waitFor({ state: 'detached', timeout: 3500 }).catch(() => {});
     await page.locator('#build-table').scrollIntoViewIfNeeded();
     await expect(page.getByTestId('preorder-total')).not.toHaveText('₹0');
+
+    const addBtns = page.locator('#build-table button:has-text("Add"):visible');
+    for (let i = 0; i < 7; i++) {
+      const btn = addBtns.first();
+      if (await btn.count()) await btn.click();
+    }
+    await page.waitForTimeout(450);
+    await page.screenshot({ path: `${SCREENSHOT_DIR}/desktop-1440-build-table-8dishes.png` });
 
     // 3. Experience Gallery strip focus/click
     await page.locator('#experience-gallery').scrollIntoViewIfNeeded();
