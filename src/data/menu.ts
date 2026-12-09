@@ -26,7 +26,7 @@ export const DISHES: Dish[] = [
     category: 'signature-pasta',
     description: 'Hand-cut egg ribbons folded in cultured butter, aged Parmigiano, and cracked white pepper.',
     longDescription:
-      'Delicate hand-rolled tagliatelle ribbons glossed in an emulsion of sweet Normandy-style butter, 24-month aged Parmigiano pasta water, and freshly milled white pepper. Simple, silky, and deeply comforting.',
+      'Delicate hand-rolled tagliatelle ribbons glossed in an emulsion of sweet cultured butter, aged grating cheese pasta water, and freshly milled white pepper. Simple, silky, and deeply comforting.',
     priceINR: 790,
     ingredients: ['Fresh egg tagliatelle', 'Aged Parmigiano', 'Cultured butter', 'White pepper'],
     vegetarian: true,
@@ -42,7 +42,7 @@ export const DISHES: Dish[] = [
     category: 'signature-pasta',
     description: 'Bronze-extruded spaghetti, crisp cured pork jowl, tempered egg yolk, and Pecorino cream.',
     longDescription:
-      'Prepared strictly in the Roman tradition without cream: crisp rendered cured pork tossed with glossy bronze-die spaghetti, pasture-raised egg yolks, aged Pecorino, and toasted Tellicherry black pepper.',
+      'Prepared strictly in the Roman style without cream: crisp rendered cured pork tossed with bronze-die spaghetti, rich egg yolks, aged Pecorino, and cracked black pepper.',
     priceINR: 880,
     ingredients: ['Bronze-die spaghetti', 'Cured pork', 'Egg yolk', 'Aged Pecorino', 'Black pepper'],
     vegetarian: false,
@@ -57,7 +57,7 @@ export const DISHES: Dish[] = [
     name: 'Penne Arrabbiata',
     italianTag: 'Fuoco Gentile',
     category: 'signature-pasta',
-    description: 'Ridged penne in slow-simmered San Marzano tomato sauce, confit garlic, and Calabrian chilli.',
+    description: 'Ridged penne in slow-simmered plum tomato sauce, confit garlic, and red chilli.',
     longDescription:
       'Ridged penne rigate hugging a vibrant, blistered tomato sauce infused with slow-roasted garlic cloves, crushed red chilli flakes, cold-pressed olive oil, and torn sweet basil.',
     priceINR: 740,
@@ -108,7 +108,7 @@ export const DISHES: Dish[] = [
     category: 'signature-pasta',
     description: 'Seven gossamer spinach pasta sheets layered with slow-braised meat ragù and nutmeg béchamel.',
     longDescription:
-      'Oven-baked to golden, bubbling edges in individual terracotta dishes: paper-thin handmade pasta sheets alternating with six-hour aromatic ragù, nutmeg-kissed béchamel, and crisp parmesan crust.',
+      'Oven-baked to golden, bubbling edges in terracotta dishes: paper-thin handmade pasta sheets alternating with slow-simmered aromatic ragù, nutmeg-kissed béchamel, and crisp parmesan crust.',
     priceINR: 940,
     ingredients: ['Handmade pasta sheets', 'Slow-braised ragù', 'Nutmeg béchamel', 'Parmigiano'],
     vegetarian: false,
@@ -159,11 +159,11 @@ export const DISHES: Dish[] = [
     name: "Bucatini all'Amatriciana",
     italianTag: 'Cuore di Roma',
     category: 'handmade-pasta',
-    description: 'Hollow hand-extruded bucatini in San Marzano tomato sauce with crisp guanciale and Pecorino.',
+    description: 'Hollow hand-extruded bucatini in plum tomato sauce with crisp guanciale and Pecorino.',
     longDescription:
-      'Thick hollow bucatini ribbons clinging to a deeply savoury slow-simmered tomato ragù enriched with crisp rendered guanciale, fresh cracked pepper, and aged Pecorino Romano.',
+      'Thick hollow bucatini ribbons clinging to a deeply savoury slow-simmered tomato ragù enriched with crisp rendered guanciale, fresh cracked pepper, and aged Pecorino.',
     priceINR: 890,
-    ingredients: ['Hollow bucatini', 'San Marzano tomatoes', 'Crispy guanciale', 'Aged Pecorino'],
+    ingredients: ['Hollow bucatini', 'Plum tomatoes', 'Crispy guanciale', 'Aged Pecorino'],
     vegetarian: false,
     featured: { bookChapters: ['handmade-pasta', 'signature-creations'] },
     image: 'dish-bucatini-amatriciana',
@@ -208,11 +208,11 @@ export const DISHES: Dish[] = [
     name: 'Cacio e Pepe Tonnarelli',
     italianTag: 'Cacio & Pepe',
     category: 'handmade-pasta',
-    description: 'Square-cut artisan egg pasta emulsified with toasted Tellicherry pepper and aged Pecorino.',
+    description: 'Square-cut artisan egg pasta emulsified with toasted black pepper and aged Pecorino.',
     longDescription:
-      'Thick hand-cut Roman tonnarelli ribbons tossed vigorously off the flame with freshly cracked black peppercorns and sharp aged sheep-milk cheese.',
+      'Thick hand-cut tonnarelli ribbons tossed vigorously off the flame with freshly cracked black peppercorns and sharp aged sheep-milk cheese.',
     priceINR: 810,
-    ingredients: ['Fresh tonnarelli', 'Tellicherry pepper', 'Aged Pecorino', 'Pasta water'],
+    ingredients: ['Fresh tonnarelli', 'Black pepper', 'Aged Pecorino', 'Pasta water'],
     vegetarian: true,
     featured: { bookChapters: ['handmade-pasta'] },
     image: 'dish-cacio-e-pepe',
@@ -227,7 +227,7 @@ export const DISHES: Dish[] = [
     category: 'handmade-pasta',
     description: 'Hand-pinched pasta pockets filled with roasted sweet squash, sage brown butter, and hazelnuts.',
     longDescription:
-      'Piedmontese-style tiny pinched parcels enclosing caramelised honeyed squash and mascarpone, glazed in foaming sage butter and crushed roasted hazelnuts.',
+      'Tender small pinched parcels enclosing caramelised honeyed squash and mascarpone, glazed in foaming sage butter and crushed roasted hazelnuts.',
     priceINR: 920,
     ingredients: ['Pinched pasta', 'Roasted squash', 'Sage brown butter', 'Hazelnuts'],
     vegetarian: true,
@@ -245,7 +245,7 @@ export const DISHES: Dish[] = [
     longDescription:
       'Luminous golden saffron dough folded around cool stracciatella-burrata filling, bathed in light butter-herb emulsion and cracked white pepper.',
     priceINR: 960,
-    ingredients: ['Saffron pasta', 'Whipped burrata', 'Amalfi lemon zest', 'Fresh thyme'],
+    ingredients: ['Saffron pasta', 'Whipped burrata', 'Lemon zest', 'Fresh thyme'],
     vegetarian: true,
     featured: { bookChapters: ['handmade-pasta'] },
     image: 'dish-truffle-fettuccine-hero',
@@ -392,7 +392,7 @@ export const DISHES: Dish[] = [
     name: 'Garlic & Rosemary Focaccia',
     italianTag: 'Dal Forno',
     category: 'antipasti',
-    description: '48-hour fermented rosemary focaccia dimpled with olive oil, roasted garlic, and Maldon salt.',
+    description: 'Slow-fermented rosemary focaccia dimpled with olive oil, roasted garlic, and sea salt.',
     longDescription:
       'Pillowy, crisp-crusted focaccia baked fresh to order with golden olive oil pools, confit garlic cloves, fresh rosemary needles, and flaky sea salt.',
     priceINR: 420,
@@ -426,9 +426,9 @@ export const DISHES: Dish[] = [
     category: 'antipasti',
     description: 'Baked charred aubergine layered with basil tomato passata, melted fior di latte, and Parmigiano.',
     longDescription:
-      'Velvety roasted eggplant baked in terracotta with sweet San Marzano tomato sauce, torn sweet basil, and golden bubbling fior di latte.',
+      'Velvety roasted eggplant baked in terracotta with sweet plum tomato sauce, torn sweet basil, and golden bubbling fior di latte.',
     priceINR: 620,
-    ingredients: ['Charred aubergine', 'San Marzano tomato', 'Fior di latte', 'Sweet basil'],
+    ingredients: ['Charred aubergine', 'Plum tomato', 'Fior di latte', 'Sweet basil'],
     vegetarian: true,
     featured: { bookChapters: ['antipasti'] },
     image: 'antipasti-bruschetta',
@@ -477,7 +477,7 @@ export const DISHES: Dish[] = [
     name: 'Risotto ai Funghi Porcini',
     italianTag: 'Aromatica',
     category: 'risotto',
-    description: 'Acquerello rice slow-stirred with porcini broth, roasted woodland mushrooms, and parmesan.',
+    description: 'Carnaroli rice slow-stirred with porcini broth, roasted woodland mushrooms, and parmesan.',
     longDescription:
       'Aged Carnaroli grains coaxed into creamy perfection using roasted mushroom stock, finished off the heat with cold butter, aged Parmigiano, and thyme.',
     priceINR: 890,
@@ -493,7 +493,7 @@ export const DISHES: Dish[] = [
     name: 'Risotto alla Milanese',
     italianTag: 'Oro di Zafferano',
     category: 'risotto',
-    description: 'Luminous saffron-infused risotto finished with cultured butter and 24-month Parmigiano.',
+    description: 'Luminous saffron-infused risotto finished with cultured butter and aged Parmigiano.',
     longDescription:
       'Golden threads of steeped saffron perfume slow-simmered Carnaroli rice, folded with cold butter and Parmigiano for a luminous, velvety wave.',
     priceINR: 840,
@@ -509,7 +509,7 @@ export const DISHES: Dish[] = [
     name: 'Risotto al Limone e Asparagi',
     italianTag: 'Primavera',
     category: 'risotto',
-    description: 'Bright Amalfi-style lemon zest risotto with charred tender asparagus tips and mascarpone.',
+    description: 'Bright citrus lemon zest risotto with charred tender asparagus tips and mascarpone.',
     longDescription:
       'Crisp charred green asparagus spears folded into zesty lemon-scented risotto and finished with a whisper of sweet mascarpone and mint.',
     priceINR: 860,
@@ -527,7 +527,7 @@ export const DISHES: Dish[] = [
     category: 'risotto',
     description: 'Velvety roasted pumpkin risotto finished with crisp fried sage leaves and aged Parmigiano.',
     longDescription:
-      'Slow-simmered Carnaroli rice enriched with caramelised pumpkin purée, browned butter, crisp garden sage, and 24-month aged Parmigiano.',
+      'Slow-simmered Carnaroli rice enriched with caramelised pumpkin purée, browned butter, crisp garden sage, and aged Parmigiano.',
     priceINR: 850,
     ingredients: ['Carnaroli rice', 'Roasted pumpkin', 'Crisp sage', 'Aged Parmigiano'],
     vegetarian: true,
@@ -541,11 +541,11 @@ export const DISHES: Dish[] = [
     name: 'Risotto Cacio e Pepe',
     italianTag: 'Onda Bianca',
     category: 'risotto',
-    description: 'Slow-cooked Carnaroli grains whisked with aged Pecorino Romano cream and toasted peppercorns.',
+    description: 'Slow-cooked Carnaroli grains whisked with aged Pecorino cream and toasted peppercorns.',
     longDescription:
-      'Inspired by the Roman pantry: creamy Carnaroli rice mantecato with icy salted butter, freshly grated Pecorino, and fragrant cracked Tellicherry pepper.',
+      'Creamy Carnaroli rice mantecato with chilled salted butter, freshly grated Pecorino, and fragrant cracked black pepper.',
     priceINR: 870,
-    ingredients: ['Carnaroli rice', 'Aged Pecorino', 'Tellicherry pepper', 'Cold butter'],
+    ingredients: ['Carnaroli rice', 'Aged Pecorino', 'Cracked black pepper', 'Cold butter'],
     vegetarian: true,
     featured: { bookChapters: ['risotto-and-sides'] },
     image: 'risotto-cacio-e-pepe',
@@ -664,7 +664,7 @@ export const DISHES: Dish[] = [
     category: 'dolci',
     description: 'Espresso-soaked savoiardi layered under whipped mascarpone cloud and bitter cocoa dust.',
     longDescription:
-      'Our flagship dessert: delicate ladyfingers steeped in dark roasted single-origin espresso, layered with airy mascarpone zabaglione cream and finished with Dutch-process cocoa.',
+      'Our house dessert: delicate ladyfingers steeped in dark roasted espresso, layered with airy mascarpone zabaglione cream and finished with dark bitter cocoa.',
     priceINR: 540,
     ingredients: ['Savoiardi', 'Dark espresso', 'Whipped mascarpone', 'Bitter cocoa'],
     vegetarian: true,
@@ -679,7 +679,7 @@ export const DISHES: Dish[] = [
     name: 'Panna Cotta',
     italianTag: 'Velluto di Vaniglia',
     category: 'dolci',
-    description: 'Silky Madagascar vanilla cream set gently and crowned with macerated forest berries.',
+    description: 'Silky vanilla bean cream set gently and crowned with macerated forest berries.',
     longDescription:
       'Poised, trembling cream infused with split vanilla pods and sweet cream, served with tart berry coulis and crisp pistachio tuile.',
     priceINR: 480,
@@ -711,7 +711,7 @@ export const DISHES: Dish[] = [
     name: 'Sicilian Cannoli',
     italianTag: 'Croccante Siciliano',
     category: 'dolci',
-    description: 'Blistered pastry shells piped fresh with candied citrus ricotta and crushed Bronte pistachios.',
+    description: 'Blistered pastry shells piped fresh with candied citrus ricotta and crushed roasted pistachios.',
     longDescription:
       'Crisp cinnamon-kissed pastry shells filled to order with sweet strained ricotta, diced candied orange peel, dark chocolate nibs, and roasted pistachios.',
     priceINR: 490,
@@ -729,7 +729,7 @@ export const DISHES: Dish[] = [
     category: 'dolci',
     description: 'House-churned vanilla bean gelato drowned tableside in a hot double pull of dark espresso.',
     longDescription:
-      'Two velvety scoops of Madagascar vanilla gelato served in a chilled glass with a warm moka pot pour of freshly pulled espresso and hazelnut biscotto.',
+      'Two velvety scoops of house vanilla bean gelato served in a chilled glass with freshly pulled hot espresso and hazelnut biscotto.',
     priceINR: 450,
     ingredients: ['Vanilla gelato', 'Double espresso', 'Hazelnut biscotto'],
     vegetarian: true,
@@ -752,7 +752,7 @@ export const DISHES: Dish[] = [
     featured: { bookChapters: ['dolci'] },
     image: 'dessert-torta-caprese',
     topDownImage: 'dessert-torta-caprese',
-    pairingNote: 'Vibrant alongside Amalfi Lemon & Basil Cooler.',
+    pairingNote: 'Vibrant alongside Citrus Lemon & Basil Cooler.',
   },
   {
     id: 'torta-della-nonna',
@@ -768,7 +768,7 @@ export const DISHES: Dish[] = [
     featured: { bookChapters: ['dolci'] },
     image: 'dessert-lemon-tart',
     topDownImage: 'dessert-lemon-tart',
-    pairingNote: 'Delicate with Velvet Cappuccino or Amalfi Lemon & Basil Cooler.',
+    pairingNote: 'Delicate with Velvet Cappuccino or Citrus Lemon & Basil Cooler.',
   },
   {
     id: 'profiteroles-al-cioccolato',
@@ -824,7 +824,7 @@ export const DISHES: Dish[] = [
   },
   {
     id: 'amalfi-lemon-basil-cooler',
-    name: 'Amalfi Lemon & Basil Cooler',
+    name: 'Citrus Lemon & Basil Cooler',
     italianTag: 'Limone & Basilico',
     category: 'beverages',
     description: 'Pressed Meyer lemon juice muddled with garden basil leaves and crisp tonic fizz.',
@@ -862,7 +862,7 @@ export const DISHES: Dish[] = [
     longDescription:
       'Syrupy crema-crowned double espresso pulled at 9 bars, finished with expressed lemon oils along the rim.',
     priceINR: 220,
-    ingredients: ['Single-origin espresso', 'Fresh lemon twist'],
+    ingredients: ['Dark espresso', 'Fresh lemon twist'],
     vegetarian: true,
     featured: { bookChapters: ['beverages'] },
     image: 'drink-espresso-romano',
@@ -950,7 +950,7 @@ export const DISHES: Dish[] = [
     category: 'beverages',
     description: 'Slow-steeped dark roast cold brew topped with sweet mascarpone cold foam and cocoa.',
     longDescription:
-      '18-hour cold-extracted single-origin coffee layered beneath lightly salted mascarpone cream foam and bitter cocoa dusting. Zero alcohol.',
+      'Slow cold-extracted espresso layered beneath lightly salted mascarpone cream foam and bitter cocoa dusting. Zero alcohol.',
     priceINR: 330,
     ingredients: ['Cold brew coffee', 'Mascarpone foam', 'Bitter cocoa'],
     vegetarian: true,
@@ -965,7 +965,7 @@ export const DISHES: Dish[] = [
     category: 'beverages',
     description: 'Freshly pulled double espresso poured tableside over chilled tonic water and orange oils.',
     longDescription:
-      'Brisk zero-proof effervescent pick-me-up pairing bright single-origin espresso crema over crisp botanical tonic water and hand-cracked ice.',
+      'Brisk zero-proof effervescent pick-me-up pairing freshly pulled espresso crema over crisp botanical tonic water and hand-cracked ice.',
     priceINR: 310,
     ingredients: ['Fresh espresso', 'Botanical tonic', 'Hand-cracked ice', 'Orange peel'],
     vegetarian: true,
