@@ -27,7 +27,7 @@ export const PRIVACY_POLICY: PolicySectionBlock[] = [
     heading: '2. Zero Third-Party Tracking & SDK Audit',
     body: [
       'Pastalicious runs zero third-party analytics SDKs, ad pixels, session-replay trackers, social-media widgets, or external font/script beacons.',
-      'All typography (Cormorant Garamond, DM Sans, Pinyon Script) and images are self-hosted from this origin. Reservation drafts and pre-order wishlists are saved locally on your device only.',
+      'All typography (Cormorant Garamond, DM Sans, Pinyon Script) and images are self-hosted from this origin. Reservation drafts stay locally on your device, and submitted booking requests post strictly to our first-party `/api/reservations` serverless endpoint.',
     ],
   },
   {
