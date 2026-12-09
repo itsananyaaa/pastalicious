@@ -2,6 +2,7 @@ import { render, screen } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { PriceTag } from '@/components/ui/PriceTag';
 import { ATMOSPHERE_MOMENTS, GALLERY_STRIPS, KITCHEN_STEPS } from '@/data/editorial';
+import { IMAGE_LICENSES } from '@/data/imageLicenses';
 import { MEDIA_MANIFEST } from '@/data/media';
 import { BOOK_CHAPTERS, DISHES } from '@/data/menu';
 import { OFFERS } from '@/data/offers';
@@ -19,7 +20,9 @@ import { BuildTableSection } from '@/sections/02-build-table/BuildTableSection';
 import { PastaReelSection } from '@/sections/05-pasta-reel/PastaReelSection';
 import { MenuBookSection } from '@/sections/08-menu-book/MenuBookSection';
 import { LocalRequestAdapter } from '@/services/reservation/LocalRequestAdapter';
+import { CONSENT_STORAGE_KEY, useConsentStore } from '@/state/consent.store';
 import { PREORDER_STORAGE_KEY, usePreorderStore } from '@/state/preorder.store';
+import { RESERVATION_STORAGE_KEY, useReservationStore } from '@/state/reservation.store';
 
 describe('Centralised Data, Price Propagation & Stores', () => {
   beforeEach(() => {
@@ -133,5 +136,30 @@ describe('Centralised Data, Price Propagation & Stores', () => {
     expect(result.status).toBe('request_received');
     expect(result.reference).toMatch(/^REQ-[A-Z0-9]{6}$/);
     expect(result.message.toLowerCase()).not.toContain('booked');
+  });
+
+  it('provides stock image license attributions and supports complete user data deletion', () => {
+    expect(IMAGE_LICENSES.length).toBeGreaterThanOrEqual(25);
+    for (const lic of IMAGE_LICENSES) {
+      expect(lic.license.trim().length).toBeGreaterThan(2);
+      expect(lic.author.trim().length).toBeGreaterThan(1);
+    }
+
+    usePreorderStore.getState().addItem('tagliatelle-alfredo', 2);
+    useReservationStore.getState().updateDraft({ name: 'Kavya Nair', email: 'kavya@example.com' });
+    useConsentStore.getState().acceptAll();
+
+    expect(window.localStorage.getItem(PREORDER_STORAGE_KEY)).toBeTruthy();
+    expect(window.localStorage.getItem(RESERVATION_STORAGE_KEY)).toBeTruthy();
+    expect(window.localStorage.getItem(CONSENT_STORAGE_KEY)).toBeTruthy();
+
+    useConsentStore.getState().deleteAllUserData();
+
+    expect(usePreorderStore.getState().items).toEqual({});
+    expect(useReservationStore.getState().name).toBe('');
+    expect(window.localStorage.getItem(PREORDER_STORAGE_KEY)).toBeNull();
+    expect(window.localStorage.getItem(RESERVATION_STORAGE_KEY)).toBeNull();
+    expect(window.localStorage.getItem(CONSENT_STORAGE_KEY)).toBeNull();
+    expect(useConsentStore.getState().lastDeletedAt).toBeTruthy();
   });
 });
