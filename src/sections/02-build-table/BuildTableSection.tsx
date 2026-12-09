@@ -30,44 +30,106 @@ const TABS: { key: TabKey; label: string }[] = [
   { key: 'beverages', label: 'Drinks' },
 ];
 
-// 12 balanced, centered circular table seats inside the linen cloth (8 outer ring + 4 inner cluster)
-// Ordered symmetrically so 1, 2, 3, or 4 dishes always sit evenly balanced around the table!
-const OUTER_ANGLES = [-90, 90, 0, 180, -45, 135, 45, -135];
-const INNER_ANGLES = [-45, 135, 45, -135];
+interface PlacedTableSlot {
+  dish: Dish;
+  leftPct: number;
+  topPct: number;
+  sizeClass: string;
+}
 
-const TABLE_SLOTS: { leftPct: number; topPct: number; sizeClass: string }[] = [
-  ...OUTER_ANGLES.map((deg) => {
-    const rad = (deg * Math.PI) / 180;
-    return {
-      leftPct: 50 + 28 * Math.cos(rad),
-      topPct: 50 + 28 * Math.sin(rad),
-      sizeClass: 'h-16 w-16 sm:h-[5.25rem] sm:w-[5.25rem]',
-    };
-  }),
-  ...INNER_ANGLES.map((deg) => {
-    const rad = (deg * Math.PI) / 180;
-    return {
-      leftPct: 50 + 11 * Math.cos(rad),
-      topPct: 50 + 11 * Math.sin(rad),
-      sizeClass: 'h-14 w-14 sm:h-[4.25rem] sm:w-[4.25rem]',
-    };
-  }),
-];
+const LINEN_CENTER_X = 49.71;
+const LINEN_CENTER_Y = 50.0;
 
 /**
- * Maps each selected dish to a stable, symmetric slot on the linen table without overlap.
- * Same dish keeps a deterministic preferred seat while filling balanced positions first.
+ * Computes geometrically centered, non-overlapping circular coordinates around the measured
+ * center of the linen placemat `(49.71%, 50.0%)` for every dish count `1..12`.
  */
-function assignTableSlots(dishes: Dish[]): { placed: { dish: Dish; slotIdx: number }[]; overflow: number } {
-  const placed: { dish: Dish; slotIdx: number }[] = [];
-  const slice = dishes.slice(0, TABLE_SLOTS.length);
-  slice.forEach((dish, idx) => {
-    placed.push({ dish, slotIdx: idx });
+function assignTableSlots(dishes: Dish[]): { placed: PlacedTableSlot[]; overflow: number } {
+  const slice = dishes.slice(0, 12);
+  const n = slice.length;
+  const placed: PlacedTableSlot[] = [];
+
+  if (n === 1) {
+    placed.push({
+      dish: slice[0]!,
+      leftPct: LINEN_CENTER_X,
+      topPct: LINEN_CENTER_Y,
+      sizeClass: 'h-24 w-24 sm:h-32 sm:w-32',
+    });
+    return { placed, overflow: 0 };
+  }
+
+  if (n === 2) {
+    const r = 21.5;
+    slice.forEach((dish, idx) => {
+      const deg = idx === 0 ? 180 : 0;
+      const rad = (deg * Math.PI) / 180;
+      placed.push({
+        dish,
+        leftPct: LINEN_CENTER_X + r * Math.cos(rad),
+        topPct: LINEN_CENTER_Y + r * Math.sin(rad),
+        sizeClass: 'h-20 w-20 sm:h-28 sm:w-28',
+      });
+    });
+    return { placed, overflow: 0 };
+  }
+
+  if (n <= 8) {
+    const outerR = n <= 4 ? 24.5 : n <= 6 ? 26.5 : 27.5;
+    const sizeClass = n <= 5 ? 'h-18 w-18 sm:h-24 sm:w-24' : 'h-16 w-16 sm:h-[5.25rem] sm:w-[5.25rem]';
+    slice.forEach((dish, idx) => {
+      const deg = -90 + (idx * 360) / n;
+      const rad = (deg * Math.PI) / 180;
+      placed.push({
+        dish,
+        leftPct: LINEN_CENTER_X + outerR * Math.cos(rad),
+        topPct: LINEN_CENTER_Y + outerR * Math.sin(rad),
+        sizeClass,
+      });
+    });
+    return { placed, overflow: 0 };
+  }
+
+  // n = 9..12: 8 symmetric outer plates + centered inner cluster (1..4)
+  const outerR = 28.5;
+  slice.slice(0, 8).forEach((dish, idx) => {
+    const deg = -90 + idx * 45;
+    const rad = (deg * Math.PI) / 180;
+    placed.push({
+      dish,
+      leftPct: LINEN_CENTER_X + outerR * Math.cos(rad),
+      topPct: LINEN_CENTER_Y + outerR * Math.sin(rad),
+      sizeClass: 'h-16 w-16 sm:h-[5.25rem] sm:w-[5.25rem]',
+    });
   });
+
+  const innerDishes = slice.slice(8);
+  const m = innerDishes.length;
+  if (m === 1) {
+    placed.push({
+      dish: innerDishes[0]!,
+      leftPct: LINEN_CENTER_X,
+      topPct: LINEN_CENTER_Y,
+      sizeClass: 'h-14 w-14 sm:h-[4.5rem] sm:w-[4.5rem]',
+    });
+  } else {
+    const innerR = m === 2 ? 10.5 : 11.2;
+    const startDeg = m === 2 ? 180 : m === 3 ? -90 : -45;
+    innerDishes.forEach((dish, idx) => {
+      const deg = startDeg + (idx * 360) / m;
+      const rad = (deg * Math.PI) / 180;
+      placed.push({
+        dish,
+        leftPct: LINEN_CENTER_X + innerR * Math.cos(rad),
+        topPct: LINEN_CENTER_Y + innerR * Math.sin(rad),
+        sizeClass: 'h-14 w-14 sm:h-[4.25rem] sm:w-[4.25rem]',
+      });
+    });
+  }
 
   return {
     placed,
-    overflow: Math.max(0, dishes.length - TABLE_SLOTS.length),
+    overflow: Math.max(0, dishes.length - 12),
   };
 }
 
@@ -414,11 +476,13 @@ export function BuildTableSection() {
               {/* Centered linen placemat ring & subtle gold hairline alignment guides */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-[12%] rounded-full border border-gold/45"
+                style={{ left: `${LINEN_CENTER_X}%`, top: `${LINEN_CENTER_Y}%`, width: '76%', height: '76%' }}
+                className="pointer-events-none absolute -translate-x-1/2 -translate-y-1/2 rounded-full border border-gold/45"
               />
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-[13.5%] rounded-full border border-gold/20"
+                style={{ left: `${LINEN_CENTER_X}%`, top: `${LINEN_CENTER_Y}%`, width: '73%', height: '73%' }}
+                className="pointer-events-none absolute -translate-x-1/2 -translate-y-1/2 rounded-full border border-gold/20"
               />
 
               {placed.length === 0 && (
@@ -432,8 +496,7 @@ export function BuildTableSection() {
               )}
 
               <AnimatePresence>
-                {placed.map(({ dish, slotIdx }) => {
-                  const slot = TABLE_SLOTS[slotIdx]!;
+                {placed.map(({ dish, leftPct, topPct, sizeClass }) => {
                   const qty = items[dish.id] ?? 1;
                   const badge = qty > 9 ? '9+' : String(qty);
                   const hasOverheadPlate = Boolean(dish.topDownImage?.endsWith('-topdown'));
@@ -441,7 +504,7 @@ export function BuildTableSection() {
                   return (
                     <div
                       key={dish.id}
-                      style={{ left: `${slot.leftPct}%`, top: `${slot.topPct}%` }}
+                      style={{ left: `${leftPct}%`, top: `${topPct}%` }}
                       className="absolute -translate-x-1/2 -translate-y-1/2"
                     >
                       <motion.div
@@ -460,7 +523,7 @@ export function BuildTableSection() {
                             hasOverheadPlate
                               ? 'ring-1 ring-gold/65'
                               : 'border-[3.5px] border-cream bg-ivory p-0.5 ring-1 ring-gold/70',
-                            slot.sizeClass,
+                            sizeClass,
                           ].join(' ')}
                         >
                           <ResponsiveImage
