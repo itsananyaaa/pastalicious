@@ -654,12 +654,12 @@ export const MEDIA_MANIFEST: Record<ImageRef, MediaAsset> = {
     "id": "dessert-classic-tiramisu",
     "alt": "Classic Italian Tiramisu dusted with dark cocoa",
     "width": 960,
-    "height": 1200,
+    "height": 639,
     "focalPoint": {
       "x": 0.5,
       "y": 0.5
     },
-    "lqip": "data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAADQBACdASoUABkAPwF0slKrJqSiqAqpYCAJZQCzgA9eLbbanla9qosASdlV9j3IAAD+nulVd/sFTdzkrr8Xkc4BClZlmFySrH0+MrZVlgqf7U44QuM5But5Rrr3rQ0MSYfHODKBWMmAAA==",
+    "lqip": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAACwAwCdASoUAA0APwForE6rJaQiMAgBYCAJQBadBDde+WmJtcFbMAD+0ykdAUiNLqm5zI2sZLZHrsuw6zov9BbOzmpHjtzNqEM3mhneV+pLq4j5FqD0Yhzza4AAAA==",
     "srcSet": {
       "480": "/assets/images/desserts/dessert-classic-tiramisu-480.webp",
       "960": "/assets/images/desserts/dessert-classic-tiramisu-960.webp",
@@ -677,12 +677,12 @@ export const MEDIA_MANIFEST: Record<ImageRef, MediaAsset> = {
     "id": "dessert-panna-cotta",
     "alt": "Silky Vanilla Bean Panna Cotta with forest berries",
     "width": 960,
-    "height": 1200,
+    "height": 540,
     "focalPoint": {
       "x": 0.5,
       "y": 0.5
     },
-    "lqip": "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAADwBACdASoUABkAPwF0r1KrJqQiqAqpYCAJZQC2yA9jXEo2lhtRD/jiHi9vsWzjgAAA/p7pVXf7BKLap3S4OrdFr8/ur9/C7QyXC726/pdmPnCJUmzxLRmZWwH6qb7tiLWvGBaQxAA=",
+    "lqip": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAACwAwCdASoUAAsAPwFqrk8rJiQiMAgBYCAJQBOmUGMAB/6Lps6bwAD9sdT/t771hOupUGil/S3KHf43aeM+RCymOQBo0LcgAAA=",
     "srcSet": {
       "480": "/assets/images/desserts/dessert-panna-cotta-480.webp",
       "960": "/assets/images/desserts/dessert-panna-cotta-960.webp",
@@ -700,12 +700,12 @@ export const MEDIA_MANIFEST: Record<ImageRef, MediaAsset> = {
     "id": "dessert-chocolate-fondant",
     "alt": "Warm Dark Chocolate Fondant with vanilla gelato",
     "width": 960,
-    "height": 1200,
+    "height": 640,
     "focalPoint": {
       "x": 0.5,
       "y": 0.5
     },
-    "lqip": "data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAAAwBQCdASoUABkAPwF0s1IrJqSiqAqpYCAJZQCsM1XBf6Oco5vQa03NuV3dS7AxC+wAAAD+nulVd/sEqpn+VQ3+C1r3SzMIeBdLOuMY/5sz6YAPDn4Xzm81kzU8nhzXoYPcY1gaT+ACtQAA",
+    "lqip": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAADwAwCdASoUAA0APwFqrE8rJiQiMAgBYCAJYgCdMoACrzZVDe0aUPCAAP68FKy5VzDmm5qAfLo4tiDEW9IGjsbg7eiTogcfEe8EtMxChp7IdDeGwoi/RovlYqAofgaAAAA=",
     "srcSet": {
       "480": "/assets/images/desserts/dessert-chocolate-fondant-480.webp",
       "960": "/assets/images/desserts/dessert-chocolate-fondant-960.webp",
@@ -723,12 +723,12 @@ export const MEDIA_MANIFEST: Record<ImageRef, MediaAsset> = {
     "id": "dessert-sicilian-cannoli",
     "alt": "Crisp Sicilian Cannoli with ricotta and pistachios",
     "width": 960,
-    "height": 1200,
+    "height": 887,
     "focalPoint": {
       "x": 0.5,
       "y": 0.5
     },
-    "lqip": "data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAAAQBQCdASoUABkAPwF0sVKrJqSiqAqpYCAJYwCB4QPw6UpU4SlI0JtZgEeob/jGKCAAAP6e6VV3+wSqmf5RShdKRd7sj7GRen2TifMZ4aY6BttOAkRz2bIGutaQ/zMev3gRY9VbHLgAAA==",
+    "lqip": "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAADwBACdASoUABIAPv1ksE6rJSUiMBgMAWAfiWMAzNAM55IPtAosnTpsSbL8FYPhbAAA/oGm7gkgjLqupFtgLAXy5rN3Rr9p4rfgRjdgRKeJqW1Xy0me3U+xuK2cG1doim+aMAAA",
     "srcSet": {
       "480": "/assets/images/desserts/dessert-sicilian-cannoli-480.webp",
       "960": "/assets/images/desserts/dessert-sicilian-cannoli-960.webp",
@@ -746,12 +746,12 @@ export const MEDIA_MANIFEST: Record<ImageRef, MediaAsset> = {
     "id": "dessert-affogato",
     "alt": "Espresso Affogato over vanilla bean gelato",
     "width": 960,
-    "height": 1200,
+    "height": 723,
     "focalPoint": {
       "x": 0.5,
       "y": 0.5
     },
-    "lqip": "data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAABwBQCdASoUABkAPwF0slGrJqSiqAqpYCAJZQCuT2QBf4vuO0Ea2BI//bWavo+wwHswE8AAAP6e6VV3+wSjIj8JxwBgtSjvnRl6NbR4OY6fXP3+lype0BKtpcLf/MueVwZAd3viGeK2C8AA",
+    "lqip": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAAAwBACdASoUAA8APwFqrU6rJiQiMAgBYCAJYwCdACFMPpudTsDUGoBDPAAA/nDgE1SS2VcKS4pCs19Z8LjGNUhtgaLZVNZ4whFaZDgA",
     "srcSet": {
       "480": "/assets/images/desserts/dessert-affogato-480.webp",
       "960": "/assets/images/desserts/dessert-affogato-960.webp",
@@ -769,12 +769,12 @@ export const MEDIA_MANIFEST: Record<ImageRef, MediaAsset> = {
     "id": "drink-blood-orange-soda",
     "alt": "Sparkling Blood Orange Italian Soda with rosemary",
     "width": 960,
-    "height": 752,
+    "height": 1280,
     "focalPoint": {
       "x": 0.5,
       "y": 0.5
     },
-    "lqip": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAADQAwCdASoUABAAPwForE6rJaQiMAgBYCAJZgCdAB2OsWGiEm2cbAAA/tlrku2jydJB+jR6YN/J/fbiY9n2wlaK6q9EvsoEUT1aTVbuubf12a4BekwC8AAA",
+    "lqip": "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAADQBACdASoUABsAPvVoqE6qpiOiMAwBUB6JZADA3Bil6oXY5T4iENwW/cEqNaf0AAD+xxZL41ezDJ7xed96cfkrnJkiS96is8HDZXKfpgkSVNFqaA/enggpHQ0RL+HnYCEzzaCOHuEAft9jhlfEMy5ufleAAA==",
     "srcSet": {
       "480": "/assets/images/drinks/drink-blood-orange-soda-480.webp",
       "960": "/assets/images/drinks/drink-blood-orange-soda-960.webp",
@@ -792,12 +792,12 @@ export const MEDIA_MANIFEST: Record<ImageRef, MediaAsset> = {
     "id": "drink-lemon-basil-cooler",
     "alt": "Chilled Amalfi Lemon and Basil Cooler",
     "width": 960,
-    "height": 1439,
+    "height": 960,
     "focalPoint": {
       "x": 0.5,
       "y": 0.5
     },
-    "lqip": "data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAACQBQCdASoUAB4APwFssFErJaSisBgIAWAgCUATpfXgGjvxBRxqTVSGiExfkScemU2afJ30AAD+FiocAsEoWXvTRWnziTV02nrVJZNZEpVVTH+q5+blZmgNNgU9ANxsAbQ3muiyL7E8Aax654jiKC9/VTIyvdzTIoKVYAAA",
+    "lqip": "data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAADwBACdASoUABQAPwF2rlKrJyQiqAqpYCAJbACxFIAA7M8mDM3+YckHY+Lvl2rmsgAA/sM8iBkCFQM6iM1GAKhBafaWyDMsap9FFPXf/4vlXlOSGpPNciSu6WAHaZqw/UkNBTmPyOXjKkffg3A2g5mEjg0JEQAA",
     "srcSet": {
       "480": "/assets/images/drinks/drink-lemon-basil-cooler-480.webp",
       "960": "/assets/images/drinks/drink-lemon-basil-cooler-960.webp",
@@ -815,12 +815,12 @@ export const MEDIA_MANIFEST: Record<ImageRef, MediaAsset> = {
     "id": "drink-peach-spritz",
     "alt": "Zero-proof White Peach Botanical Spritz",
     "width": 960,
-    "height": 1079,
+    "height": 720,
     "focalPoint": {
       "x": 0.5,
       "y": 0.5
     },
-    "lqip": "data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAADwBACdASoUABcAPwFosFErJSSisBgIAWAgCWMAtOgM9DuE1ULF4efbvrfe9jOr74AA/uNoIWr54KC18ydYy4XsqVuvuIxqGI8M6xgZBejJ3QXPj1dULwDnUFS2JZ0w+tlclNc/ldgLvCbRaI6pBAlgAAA=",
+    "lqip": "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAADQAwCdASoUAA8APwFsrU8rJiQiMAgBYCAJbACdMoMYADBaEvQlvwAA/o74mpucZqryBc0+N8/x+mKObe1zJDBGFLNge0eN3ZvBdI4FIv3aPR08azei7dWQP1acAAAA",
     "srcSet": {
       "480": "/assets/images/drinks/drink-peach-spritz-480.webp",
       "960": "/assets/images/drinks/drink-peach-spritz-960.webp",
@@ -838,12 +838,12 @@ export const MEDIA_MANIFEST: Record<ImageRef, MediaAsset> = {
     "id": "drink-espresso-romano",
     "alt": "Dark Espresso Romano with lemon twist",
     "width": 960,
-    "height": 926,
+    "height": 1002,
     "focalPoint": {
       "x": 0.5,
       "y": 0.5
     },
-    "lqip": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAABwBACdASoUABMAPvVop06qpiOiMAwBUB6JZQDA3BrbyfgDntsMxCWX7JYKAAD9H4s/pS6onp9xGGjUJuwp9C7HaaLsLfNu85ASmmLeD4AAAA==",
+    "lqip": "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAACwBACdASoUABUAPv1irE6rJSQiN/VYAWAfiUAZg4GGrsD/0F7TheNC0zzqhscAAO+67dLt+kwJY4pNIeGrnRf5MRvu3exe/2tqECef4mOTmkYhWrN0Pf7vThQBFjI3qTCvUgAA",
     "srcSet": {
       "480": "/assets/images/drinks/drink-espresso-romano-480.webp",
       "960": "/assets/images/drinks/drink-espresso-romano-960.webp",
@@ -861,12 +861,12 @@ export const MEDIA_MANIFEST: Record<ImageRef, MediaAsset> = {
     "id": "drink-cappuccino",
     "alt": "Velvet Italian Cappuccino in ceramic cup",
     "width": 960,
-    "height": 1081,
+    "height": 720,
     "focalPoint": {
       "x": 0.5,
       "y": 0.5
     },
-    "lqip": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAACQBACdASoUABcAPwFyslGrJqSiqAqpYCAJZQC/7A7oG1rIjp/pZLAMOIWG1AAA/gRzkwTAKiilDk/WP/lmE8qwgGpSF3MAqVYqhZr/ZlhqRSLxb01gnHqAAAA=",
+    "lqip": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAACwAwCdASoUAA8APwForE6rJaQiMAgBYCAJYgCw7BhxW9YZS/4wAAD+wNHAkQiCDr3j9xpbAHQC/g6UrSNOQd1dnfD+AoWQr9MZ8lOgmxDJXAAA",
     "srcSet": {
       "480": "/assets/images/drinks/drink-cappuccino-480.webp",
       "960": "/assets/images/drinks/drink-cappuccino-960.webp",
@@ -884,12 +884,12 @@ export const MEDIA_MANIFEST: Record<ImageRef, MediaAsset> = {
     "id": "drink-iced-shakerato",
     "alt": "Frothy Iced Caffè Shakerato in chilled coupe",
     "width": 960,
-    "height": 1180,
+    "height": 1061,
     "focalPoint": {
       "x": 0.5,
       "y": 0.5
     },
-    "lqip": "data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAADQBACdASoUABkAPwFurk8rJqQiMAgBYCAJYwCnFCIBa9r6g4CDeC/WdKqgde44AAD+IkOhsxDuhqEtd1xL3ZEj+yqkh0HfENNepI+WU6OAIz5U2mkCvJiQDVQ2VL5g7R2ZTC6qAercpnfs0AA=",
+    "lqip": "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAACQBACdASoUABYAPv1kq06rJSQiN/VYAWAfiUAToAHdhzrzcaZxDmLeXhK7gmAA/ZmZSnNcDC8cwJNH/tILTmVnx0B6gdvelBb4auX+NqpR/eBxGYUcwd95j2BrCEgA",
     "srcSet": {
       "480": "/assets/images/drinks/drink-iced-shakerato-480.webp",
       "960": "/assets/images/drinks/drink-iced-shakerato-960.webp",
@@ -907,12 +907,12 @@ export const MEDIA_MANIFEST: Record<ImageRef, MediaAsset> = {
     "id": "drink-pomegranate-sage",
     "alt": "Ruby Pomegranate and Sage Mocktail",
     "width": 960,
-    "height": 1216,
+    "height": 720,
     "focalPoint": {
       "x": 0.5,
       "y": 0.5
     },
-    "lqip": "data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAACwBACdASoUABkAPwFysFIrJqS3KAqq4CAJYgC1G2QBqJRzzTmWth+WOKfiYPEAAP7Lg203JECJFLGfhtj5HVMaBBJk9hM2YnwBoKLQx2m5Q0cVX+qa3un+eS2PDDHwB/k8dQ5fl4lpTVWAAAA=",
+    "lqip": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAABQBACdASoUAA8APwFqrU8rJiQiMAgBYCAJagCdL1ABnEoQMgwmkdQ4J1nAAP7rCuajuy23bSLEtVf7ESF+e0XnwhC+0gwvJlH1cYLWb7qfipf3e+LM/02NnxU4AA==",
     "srcSet": {
       "480": "/assets/images/drinks/drink-pomegranate-sage-480.webp",
       "960": "/assets/images/drinks/drink-pomegranate-sage-960.webp",
@@ -930,12 +930,12 @@ export const MEDIA_MANIFEST: Record<ImageRef, MediaAsset> = {
     "id": "drink-strawberry-hibiscus",
     "alt": "Strawberry Hibiscus sparkling cooler",
     "width": 960,
-    "height": 1007,
+    "height": 1275,
     "focalPoint": {
       "x": 0.5,
       "y": 0.5
     },
-    "lqip": "data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAAAwBQCdASoUABUAPwFurlCrJiQiqA1RYCAJYgCdM0LBqhIoSXkKvOvIWNMS1mdUyYYgAAD+FIy1SZAzh4twBEyuAv58I1w+5TyzDW/Upd+QzLN+RCx5wpp12gkTUZm5Rf1GR/80yaPcVDEcDnl45Zp6JGH4owAA",
+    "lqip": "data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAAAQBQCdASoUABsAPwFwrk8rJqQiMAgBYCAJQBbZBDrwcQB0qiTPXDE6r7MMvDZ5u2eAAPocz3e8O9kItleZIoQScAJb32bV1HJDcREwyQzI0/3spphs4WiIjYvmoTNO6WVXTWzBVECnxYOy2miSDcsa6Iy9wQAA",
     "srcSet": {
       "480": "/assets/images/drinks/drink-strawberry-hibiscus-480.webp",
       "960": "/assets/images/drinks/drink-strawberry-hibiscus-960.webp",
@@ -953,12 +953,12 @@ export const MEDIA_MANIFEST: Record<ImageRef, MediaAsset> = {
     "id": "drink-cioccolato-calda",
     "alt": "Thick Italian Dark Cioccolato Calda",
     "width": 960,
-    "height": 1215,
+    "height": 640,
     "focalPoint": {
       "x": 0.5,
       "y": 0.5
     },
-    "lqip": "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAACwAwCdASoUABoAPwFsrU6rJiQiMAgBYCAJZwDA3CHfd+D/retzYAD+6MbhXMNgrH12RrMZ+y21xciyInQAAA==",
+    "lqip": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAADwAwCdASoUAA0APwFsrU8rJiQiMAgBYCAJZQCdAB4Gy2wkHN9xEfWEAOEXCwHVJpF64TU922LsufZsQzsV+9YVS5s8sgAA",
     "srcSet": {
       "480": "/assets/images/drinks/drink-cioccolato-calda-480.webp",
       "960": "/assets/images/drinks/drink-cioccolato-calda-960.webp",
@@ -1363,12 +1363,12 @@ export const MEDIA_MANIFEST: Record<ImageRef, MediaAsset> = {
     "id": "dessert-torta-caprese",
     "alt": "Lemon and toasted almond Torta Caprese with whipped cream",
     "width": 960,
-    "height": 1200,
+    "height": 723,
     "focalPoint": {
       "x": 0.5,
       "y": 0.5
     },
-    "lqip": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAAAQBQCdASoUABkAPwFysFIrJqSiqAqpYCAJYwDCs2QBf5zFRQMYgaqZx630KeOahQAAAP6e6VV3+wSi2qc9SaC4ZFEV851OFuxGZRJId4dvzwk5ylv+oaWrtvjzwPmEAAA=",
+    "lqip": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAAAQBACdASoUAA8APwForE6rJaQiMAgBYCAJZQDG9BQcXQnDeSP8OU1bwADhwLMSPqwFz/lTJIAkpKWFmMhPILZmRXvcC8EXaLLJf7JKC0K+dTgAAAA=",
     "srcSet": {
       "480": "/assets/images/desserts/dessert-torta-caprese-480.webp",
       "960": "/assets/images/desserts/dessert-torta-caprese-960.webp",
