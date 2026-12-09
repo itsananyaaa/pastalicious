@@ -65,6 +65,9 @@ export function DrinksSection() {
               <button
                 type="button"
                 onClick={() => scrollByCard(-1)}
+                onKeyDown={(e) => {
+                  if (e.key === 'ArrowRight') scrollByCard(1);
+                }}
                 aria-label="Previous beverage"
                 className="flex h-11 w-11 items-center justify-center rounded-full border border-[var(--border-gold-strong)] text-espresso transition-colors hover:bg-cream cursor-pointer"
               >
@@ -73,6 +76,9 @@ export function DrinksSection() {
               <button
                 type="button"
                 onClick={() => scrollByCard(1)}
+                onKeyDown={(e) => {
+                  if (e.key === 'ArrowLeft') scrollByCard(-1);
+                }}
                 aria-label="Next beverage"
                 className="flex h-11 w-11 items-center justify-center rounded-full border border-[var(--border-gold-strong)] text-espresso transition-colors hover:bg-cream cursor-pointer"
               >
