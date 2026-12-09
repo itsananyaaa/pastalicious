@@ -1,4 +1,5 @@
 import { lazy, useCallback, useEffect, useState } from 'react';
+import { CurtainLoader } from '@/components/layout/CurtainLoader';
 import { LazySection } from '@/components/layout/LazySection';
 import { Nav } from '@/components/layout/Nav';
 import { ProgressRail } from '@/components/layout/ProgressRail';
@@ -115,6 +116,7 @@ export function App() {
 
   return (
     <div className="relative min-h-screen bg-wine text-ivory">
+      <CurtainLoader />
       <div className="atelier-grain" aria-hidden="true" />
       <SkipLink />
       <Nav activeSectionId={activeSectionId} />
