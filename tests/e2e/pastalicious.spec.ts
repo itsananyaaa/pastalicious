@@ -30,13 +30,18 @@ test.describe('PASTALICIOUS Multi-Viewport & E2E Smoke QA', () => {
 
       await page.setViewportSize({ width: vp.width, height: vp.height });
       await page.goto('/', { waitUntil: 'domcontentloaded' });
+      await expect(page.getByTestId('curtain-loader')).toBeVisible();
       if (vp.name === 'desktop-1440') {
-        await page.waitForTimeout(120);
+        await page.waitForTimeout(400);
         await page.screenshot({ path: `${SCREENSHOT_DIR}/00-curtain-loader.png` });
       }
       await page.waitForLoadState('networkidle');
       await page.evaluate(() => document.fonts.ready);
-      await page.getByTestId('curtain-loader').waitFor({ state: 'detached', timeout: 3500 }).catch(() => {});
+      const enterBtn = page.getByTestId('curtain-enter-btn');
+      if (await enterBtn.isVisible().catch(() => false)) {
+        await enterBtn.click();
+      }
+      await page.getByTestId('curtain-loader').waitFor({ state: 'detached', timeout: 4500 }).catch(() => {});
 
       const overflowTop = await page.evaluate(
         () => document.documentElement.scrollWidth > window.innerWidth,
@@ -91,6 +96,11 @@ test.describe('PASTALICIOUS Multi-Viewport & E2E Smoke QA', () => {
 
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/', { waitUntil: 'networkidle' });
+    await expect(page.getByTestId('curtain-loader')).toBeVisible();
+    await page.waitForTimeout(1000);
+    await expect(page.getByTestId('curtain-loader')).toBeVisible();
+    await page.getByTestId('curtain-enter-btn').click();
+    await page.getByTestId('curtain-loader').waitFor({ state: 'detached', timeout: 4500 });
 
     // 1. Hero rotation + Discover Dish modal + Escape restore
     const initialDish = await page.locator('#hero h2').textContent();
@@ -106,7 +116,11 @@ test.describe('PASTALICIOUS Multi-Viewport & E2E Smoke QA', () => {
     await page.locator('#build-table').scrollIntoViewIfNeeded();
     await expect(page.getByTestId('preorder-total')).not.toHaveText('₹0');
     await page.reload({ waitUntil: 'networkidle' });
-    await page.getByTestId('curtain-loader').waitFor({ state: 'detached', timeout: 3500 }).catch(() => {});
+    const enterAfterReload = page.getByTestId('curtain-enter-btn');
+    if (await enterAfterReload.isVisible().catch(() => false)) {
+      await enterAfterReload.click();
+    }
+    await page.getByTestId('curtain-loader').waitFor({ state: 'detached', timeout: 4500 }).catch(() => {});
     await page.locator('#build-table').scrollIntoViewIfNeeded();
     await expect(page.getByTestId('preorder-total')).not.toHaveText('₹0');
 
