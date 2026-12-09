@@ -198,6 +198,15 @@ async function processImage(rawPath: string, folder: string, id: string): Promis
     const avifPath = path.join(targetFolder, avifFile);
 
     await pipeline.clone().webp({ quality: 78, alphaQuality: 85 }).toFile(webpPath);
+    const maxBytes = (isFullBleed ? 560 : 370) * 1024;
+    let stat = await fs.stat(webpPath);
+    if (stat.size > maxBytes) {
+      await pipeline.clone().webp({ quality: 62, alphaQuality: 80 }).toFile(webpPath);
+      stat = await fs.stat(webpPath);
+      if (stat.size > maxBytes) {
+        await pipeline.clone().webp({ quality: 50, alphaQuality: 75 }).toFile(webpPath);
+      }
+    }
     await pipeline.clone().avif({ quality: 52 }).toFile(avifPath);
 
     srcSet[w] = `/assets/images/${folder}/${webpFile}`;
