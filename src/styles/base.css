@@ -241,6 +241,6 @@
 
 .curtain-progress-fill {
   transform-origin: left center;
-  animation: curtain-progress-bar 6200ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: curtain-progress-bar 3200ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
