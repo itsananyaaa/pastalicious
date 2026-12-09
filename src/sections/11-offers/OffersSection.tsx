@@ -3,7 +3,6 @@ import { Sparkles } from 'lucide-react';
 import { SectionShell } from '@/components/layout/SectionShell';
 import { ResponsiveImage } from '@/components/media/ResponsiveImage';
 import { Button } from '@/components/ui/Button';
-import { Pill } from '@/components/ui/Pill';
 import { useReducedMotion } from '@/lib/motion';
 import { getActiveOffers } from '@/lib/selectors';
 import { useReservationStore } from '@/state/reservation.store';
@@ -31,10 +30,6 @@ export function OffersSection() {
               Special Experiences &amp; Offers
             </h2>
           </div>
-
-          {import.meta.env.DEV && (
-            <Pill tone="accent">Sample offer — configure before launch</Pill>
-          )}
         </div>
 
         <div className="mt-12 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
