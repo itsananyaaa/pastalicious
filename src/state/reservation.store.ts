@@ -68,7 +68,9 @@ export const useReservationStore = create<ReservationState>()(
     {
       name: RESERVATION_STORAGE_KEY,
       version: 1,
-      storage: createJSONStorage(() => createValidatedStorage(reservationDraftSchema)),
+      storage: createJSONStorage(() =>
+        createValidatedStorage(reservationDraftSchema, { optionalConsentGated: true }),
+      ),
       partialize: (state) => ({
         date: state.date,
         time: state.time,
