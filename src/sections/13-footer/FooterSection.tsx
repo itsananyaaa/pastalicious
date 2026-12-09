@@ -53,10 +53,10 @@ export function FooterSection() {
             </ul>
           </div>
 
-          {/* Dining Hours (Sample) */}
+          {/* Dining Hours */}
           <div>
             <p className="text-xs font-sans uppercase tracking-[0.18em] text-gold">
-              Hours (Sample)
+              Dining Hours
             </p>
             {restaurant.hours && restaurant.hours.length > 0 ? (
               <ul className="mt-4 space-y-2.5 text-sm text-cream">
@@ -122,7 +122,7 @@ export function FooterSection() {
           <p>
             &copy; {currentYear} {restaurant.name}. All rights reserved.
           </p>
-          <p>{restaurant.dataNotice}</p>
+          {restaurant.dataNotice && <p>{restaurant.dataNotice}</p>}
         </div>
       </div>
     </footer>
