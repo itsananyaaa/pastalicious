@@ -55,7 +55,7 @@ export const OFFERS: Offer[] = [
     title: 'Dessert Pairing Experience',
     italianSubtitle: 'Dolci e Caffè',
     summary:
-      'An intimate sweet finale pairing warm chocolate fondant and tiramisu with single-origin espresso and chilled citrus coolers.',
+      'An intimate sweet finale pairing warm chocolate fondant and tiramisu with freshly pulled espresso and chilled citrus coolers.',
     imageRef: 'dessert-classic-tiramisu',
     terms: 'Available after 20:30 on request.',
     enabled: true,
