@@ -16,6 +16,7 @@ import {
   getReservationConfig,
 } from '@/lib/selectors';
 import { reservationAdapter, type ReservationResult } from '@/services/reservation';
+import { useConsentStore } from '@/state/consent.store';
 import { usePreorderStore } from '@/state/preorder.store';
 import { useReservationStore } from '@/state/reservation.store';
 import { ReservationTicket } from './ReservationTicket';
@@ -33,6 +34,7 @@ export function ReservationsSection() {
   const offers = useMemo(() => getActiveOffers(), []);
 
   const draft = useReservationStore();
+  const openLegalTab = useConsentStore((s) => s.openLegalTab);
   const items = usePreorderStore((s) => s.items);
   const preorderLines = useMemo(() => getPreorderLines(items), [items]);
   const preorderTotalINR = useMemo(() => calcPreorderTotal(items), [items]);
@@ -74,6 +76,15 @@ export function ReservationsSection() {
             .string()
             .max(500, 'Special requests must be 500 characters or fewer.')
             .optional(),
+          acceptPolicies: z
+            .boolean()
+            .refine((v) => v === true, 'Please review and accept the Privacy Policy & Terms of Service.'),
+          confirmAge: z
+            .boolean()
+            .refine(
+              (v) => v === true,
+              'Please confirm you are 18+ or submitting with a parent or guardian’s consent.',
+            ),
         })
         .superRefine((vals, ctx) => {
           if (config.closedDates.includes(vals.date)) {
@@ -133,6 +144,8 @@ export function ReservationsSection() {
       email: draft.email,
       phone: draft.phone,
       specialRequests: draft.specialRequests,
+      acceptPolicies: false,
+      confirmAge: false,
     },
   });
 
@@ -210,6 +223,8 @@ export function ReservationsSection() {
         email: '',
         phone: '',
         specialRequests: '',
+        acceptPolicies: false,
+        confirmAge: false,
       });
     } catch {
       setSubmitState('error');
@@ -404,8 +419,12 @@ export function ReservationsSection() {
                 )}
               </div>
 
-              {/* Guest Contact Details */}
-              <div className="grid gap-5 sm:grid-cols-2">
+              {/* Guest Contact Details (Minimal data required to confirm booking) */}
+              <div className="space-y-4">
+                <p className="text-xs text-[var(--text-on-light-muted)]">
+                  Data minimisation: we collect only your name, phone, and email to respond to your seating request.
+                </p>
+                <div className="grid gap-5 sm:grid-cols-2">
                 <Field id="res-name" label="Full Name" required error={errors.name?.message}>
                   <input
                     id="res-name"
@@ -440,6 +459,7 @@ export function ReservationsSection() {
                   />
                 </Field>
               </div>
+              </div>
 
               <Field id="res-email" label="Email Address" required error={errors.email?.message}>
                 <input
@@ -473,6 +493,93 @@ export function ReservationsSection() {
                   {...register('specialRequests')}
                 />
               </Field>
+
+              {/* Explicit Unchecked Form Consents + Age / Guardian Confirmation */}
+              <fieldset className="space-y-3 rounded-sm border border-[var(--border-gold-subtle)] bg-ivory/80 p-4">
+                <legend className="px-1 text-[11px] font-sans uppercase tracking-[0.14em] text-[var(--text-gold-on-light)]">
+                  Required Consents &amp; Age Eligibility
+                </legend>
+
+                <div>
+                  <div className="flex items-start gap-3">
+                    <input
+                      id="res-accept-policies"
+                      type="checkbox"
+                      aria-invalid={Boolean(errors.acceptPolicies)}
+                      aria-describedby={
+                        errors.acceptPolicies ? 'res-accept-policies-error' : undefined
+                      }
+                      className="mt-1 h-4 w-4 shrink-0 accent-[var(--wine)]"
+                      disabled={submitState === 'submitting'}
+                      {...register('acceptPolicies')}
+                    />
+                    <div className="text-xs leading-relaxed text-espresso">
+                      <label htmlFor="res-accept-policies" className="cursor-pointer">
+                        I consent to Pastalicious using these details solely to handle my table request under the{' '}
+                      </label>
+                      <button
+                        type="button"
+                        onClick={() => openLegalTab('privacy')}
+                        className="font-medium text-[var(--text-accent-on-light)] underline underline-offset-2 cursor-pointer"
+                      >
+                        Privacy Policy
+                      </button>
+                      ,{' '}
+                      <button
+                        type="button"
+                        onClick={() => openLegalTab('terms')}
+                        className="font-medium text-[var(--text-accent-on-light)] underline underline-offset-2 cursor-pointer"
+                      >
+                        Terms of Service
+                      </button>
+                      {' & '}
+                      <button
+                        type="button"
+                        onClick={() => openLegalTab('refund')}
+                        className="font-medium text-[var(--text-accent-on-light)] underline underline-offset-2 cursor-pointer"
+                      >
+                        Refund Policy
+                      </button>
+                      .
+                    </div>
+                  </div>
+                  {errors.acceptPolicies?.message && (
+                    <p
+                      id="res-accept-policies-error"
+                      role="alert"
+                      className="mt-1.5 text-xs font-medium text-[var(--text-accent-on-light)]"
+                    >
+                      {errors.acceptPolicies.message}
+                    </p>
+                  )}
+                </div>
+
+                <div>
+                  <div className="flex items-start gap-3">
+                    <input
+                      id="res-confirm-age"
+                      type="checkbox"
+                      aria-invalid={Boolean(errors.confirmAge)}
+                      aria-describedby={errors.confirmAge ? 'res-confirm-age-error' : undefined}
+                      className="mt-1 h-4 w-4 shrink-0 accent-[var(--wine)]"
+                      disabled={submitState === 'submitting'}
+                      {...register('confirmAge')}
+                    />
+                    <label htmlFor="res-confirm-age" className="cursor-pointer text-xs leading-relaxed text-espresso">
+                      I confirm that I am 18 years of age or older, or submitting with a parent or guardian’s consent (required for minor guests).
+                    </label>
+                  </div>
+                  {errors.confirmAge?.message && (
+                    <p
+                      id="res-confirm-age-error"
+                      role="alert"
+                      className="mt-1.5 text-xs font-medium text-[var(--text-accent-on-light)]"
+                    >
+                      {errors.confirmAge.message}
+                    </p>
+                  )}
+                </div>
+              </fieldset>
 
               <Button
                 type="submit"
