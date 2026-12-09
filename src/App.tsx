@@ -1,5 +1,7 @@
 import { lazy, useCallback, useEffect, useState } from 'react';
 import { CurtainLoader } from '@/components/layout/CurtainLoader';
+import { CookieConsentBanner } from '@/components/legal/CookieConsentBanner';
+import { LegalHubDialog } from '@/components/legal/LegalHubDialog';
 import { LazySection } from '@/components/layout/LazySection';
 import { Nav } from '@/components/layout/Nav';
 import { ProgressRail } from '@/components/layout/ProgressRail';
@@ -162,6 +164,9 @@ export function App() {
       <LazySection id="footer" fallbackHeightClass="min-h-[40vh] bg-espresso">
         <FooterSection />
       </LazySection>
+
+      <CookieConsentBanner />
+      <LegalHubDialog />
     </div>
   );
 }
