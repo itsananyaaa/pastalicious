@@ -189,7 +189,7 @@ export function BuildTableSection() {
                   type="button"
                   onClick={() => removeItem(dish.id)}
                   aria-label={`Remove ${dish.name} from wishlist`}
-                  className="flex h-8 w-8 items-center justify-center rounded-sm text-[var(--text-on-light-muted)] hover:bg-cream hover:text-tomato cursor-pointer"
+                  className="flex h-8 w-8 items-center justify-center rounded-sm text-[var(--text-on-light-muted)] hover:bg-cream hover:text-[var(--text-accent-on-light)] cursor-pointer"
                 >
                   ×
                 </button>
@@ -213,20 +213,25 @@ export function BuildTableSection() {
           <button
             type="button"
             onClick={() => addItem(pairingSuggestion.id, 1)}
-            className="min-h-[36px] shrink-0 rounded-sm border border-tomato px-2.5 py-1 text-[11px] font-medium uppercase tracking-[0.1em] text-tomato hover:bg-tomato hover:text-[var(--text-on-tomato)] cursor-pointer"
+            className="min-h-[36px] shrink-0 rounded-sm border border-[var(--text-accent-on-light)] px-2.5 py-1 text-[11px] font-medium uppercase tracking-[0.1em] text-[var(--text-accent-on-light)] hover:bg-tomato hover:text-[var(--text-on-tomato)] cursor-pointer"
           >
             + Pair
           </button>
         </div>
       )}
 
-      <div className="flex items-center justify-between border-t border-[var(--border-gold-strong)] pt-3">
-        <span className="text-xs font-sans uppercase tracking-[0.16em] text-[var(--text-on-light-muted)]">
-          Estimated Wishlist Total
-        </span>
-        <span className="font-serif text-2xl font-medium text-espresso tabular-nums" data-testid="preorder-total">
-          {formatINR(totalINR)}
-        </span>
+      <div className="space-y-1 border-t border-[var(--border-gold-strong)] pt-3">
+        <div className="flex items-center justify-between">
+          <span className="text-xs font-sans uppercase tracking-[0.16em] text-[var(--text-on-light-muted)]">
+            Estimated Wishlist Total
+          </span>
+          <span className="font-serif text-2xl font-medium text-espresso tabular-nums" data-testid="preorder-total">
+            {formatINR(totalINR)}
+          </span>
+        </div>
+        <p className="text-[11px] text-[var(--text-on-light-muted)]">
+          ₹0 online booking or platform fee · Statutory GST applies on your in-dining bill.
+        </p>
       </div>
 
       <div className="flex flex-col gap-2">
@@ -251,7 +256,7 @@ export function BuildTableSection() {
             <a
               href="#reservations"
               onClick={() => setMobileSheetOpen(false)}
-              className="font-medium text-tomato underline underline-offset-4"
+              className="font-medium text-[var(--text-accent-on-light)] underline underline-offset-4"
             >
               Reserve without pre-order
             </a>
@@ -284,7 +289,7 @@ export function BuildTableSection() {
         {/* Category Tabs + Vegetarian Toggle */}
         <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-b border-[var(--border-gold-subtle)] pb-4">
           <div role="tablist" aria-label="Menu categories" className="flex flex-wrap gap-2">
-            {TABS.map((tab) => {
+            {TABS.map((tab, idx) => {
               const active = activeTab === tab.key;
               return (
                 <button
@@ -293,6 +298,15 @@ export function BuildTableSection() {
                   role="tab"
                   aria-selected={active}
                   onClick={() => setActiveTab(tab.key)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'ArrowRight') {
+                      e.preventDefault();
+                      setActiveTab(TABS[(idx + 1) % TABS.length]!.key);
+                    } else if (e.key === 'ArrowLeft') {
+                      e.preventDefault();
+                      setActiveTab(TABS[(idx - 1 + TABS.length) % TABS.length]!.key);
+                    }
+                  }}
                   className={[
                     'min-h-[44px] rounded-sm border px-4 py-2 text-xs font-sans uppercase tracking-[0.14em] transition-colors cursor-pointer',
                     active
