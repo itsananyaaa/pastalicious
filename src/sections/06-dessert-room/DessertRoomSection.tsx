@@ -28,7 +28,7 @@ export function DessertRoomSection() {
             </h2>
           </div>
           <p className="max-w-md text-sm leading-relaxed text-cream">
-            Whispers of espresso, toasted Bronte pistachios, and warm dark chocolate. Hover or tap
+            Whispers of dark espresso, toasted pistachios, and warm dark chocolate. Hover or tap
             a dolce to reveal its pairing note.
           </p>
         </div>
