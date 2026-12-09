@@ -1,7 +1,7 @@
 import type { Offer } from './types';
 
 /**
- * Sample experiences & offers — replace or toggle `enabled` before launch.
+ * Pastalicious experiences & seasonal evening offerings.
  */
 export const OFFERS: Offer[] = [
   {
@@ -11,8 +11,8 @@ export const OFFERS: Offer[] = [
     summary:
       'A curated tasting sequence of three handmade shapes paired with house focaccia and a seasonal non-alcoholic botanical spritz.',
     imageRef: 'interior-chefs-counter',
-    priceLabel: 'Sample pricing on request',
-    terms: 'Sample offer — timings and inclusions subject to confirmation.',
+    priceLabel: 'Pricing on request',
+    terms: 'Timings and inclusions tailored to your table.',
     enabled: true,
     suggestedSeating: 'chefs-counter',
   },
@@ -23,8 +23,8 @@ export const OFFERS: Offer[] = [
     summary:
       'Candlelit corner table for two featuring shared burrata antipasti, two signature pastas, classic tiramisu, and espresso.',
     imageRef: 'interior-intimate-table',
-    priceLabel: 'Sample pricing on request',
-    terms: 'Sample offer — advance request recommended.',
+    priceLabel: 'Pricing on request',
+    terms: 'Advance table request recommended.',
     enabled: true,
     suggestedSeating: 'intimate-table',
   },
@@ -35,7 +35,7 @@ export const OFFERS: Offer[] = [
     summary:
       'Limited-batch stuffed pasta crafted around seasonal market produce, served exclusively at the evening counter.',
     imageRef: 'kitchen-plating',
-    terms: 'Sample offer — limited portions each evening.',
+    terms: 'Limited portions prepared each evening.',
     enabled: true,
     suggestedSeating: 'chefs-counter',
   },
@@ -46,7 +46,7 @@ export const OFFERS: Offer[] = [
     summary:
       'Unhurried weekend table for groups sharing antipasti boards, baked lasagna, slow-simmered sauces, and warm dolci.',
     imageRef: 'interior-family-table',
-    terms: 'Sample offer — ideal for 4 to 10 guests.',
+    terms: 'Ideal for 4 to 10 guests.',
     enabled: true,
     suggestedSeating: 'family-table',
   },
@@ -57,7 +57,7 @@ export const OFFERS: Offer[] = [
     summary:
       'An intimate sweet finale pairing warm chocolate fondant and tiramisu with single-origin espresso and chilled citrus coolers.',
     imageRef: 'dessert-classic-tiramisu',
-    terms: 'Sample offer — available after 20:30 on request.',
+    terms: 'Available after 20:30 on request.',
     enabled: true,
     suggestedSeating: 'window-seating',
   },
