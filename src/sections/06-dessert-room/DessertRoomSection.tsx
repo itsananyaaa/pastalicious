@@ -14,7 +14,8 @@ export function DessertRoomSection() {
   const [revealedId, setRevealedId] = useState<string | null>(null);
 
   const feature = desserts[0];
-  const supporting = desserts.slice(1, 5);
+  const supportingTop = desserts.slice(1, 5);
+  const supportingMore = desserts.slice(5);
 
   return (
     <SectionShell id="dessert-room" tone="dessert" ariaLabelledBy="dessert-heading">
@@ -116,7 +117,7 @@ export function DessertRoomSection() {
 
           {/* 4 Staggered Supporting Desserts */}
           <div className="grid gap-8 sm:grid-cols-2 lg:col-span-6">
-            {supporting.map((dish, idx) => {
+            {supportingTop.map((dish, idx) => {
               const count = items[dish.id] ?? 0;
               const isOffset = idx % 2 === 1;
               const isOpen = revealedId === dish.id;
@@ -199,6 +200,89 @@ export function DessertRoomSection() {
               );
             })}
           </div>
+
+          {supportingMore.length > 0 && (
+            <div className="mt-4 grid gap-8 border-t border-[var(--border-gold-subtle)] pt-10 sm:grid-cols-2 lg:col-span-12 lg:grid-cols-4">
+              {supportingMore.map((dish, idx) => {
+                const count = items[dish.id] ?? 0;
+                const isOpen = revealedId === dish.id;
+                return (
+                  <article key={dish.id} className="group">
+                    <div
+                      role="button"
+                      tabIndex={0}
+                      aria-expanded={isOpen}
+                      onClick={() => setRevealedId((prev) => (prev === dish.id ? null : dish.id))}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                          e.preventDefault();
+                          setRevealedId((prev) => (prev === dish.id ? null : dish.id));
+                        }
+                      }}
+                      className="relative cursor-pointer overflow-hidden rounded-sm border border-[var(--border-gold-subtle)] bg-espresso shadow-warm transition-transform duration-500 ease-atelier md:group-hover:-translate-y-2"
+                    >
+                      <div className="aspect-[4/5] w-full overflow-hidden">
+                        <ResponsiveImage
+                          imageRef={dish.image}
+                          alt={dish.name}
+                          sizes="(max-width: 768px) 90vw, 280px"
+                          className="h-full w-full"
+                          imgClassName="h-full w-full object-cover transition-transform duration-700 ease-atelier md:group-hover:scale-[1.04]"
+                        />
+                      </div>
+                      <div
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-espresso/90 via-transparent to-transparent"
+                      />
+                      <span className="absolute left-4 top-3 font-serif text-2xl text-gold tabular-nums">
+                        {String(idx + 6).padStart(2, '0')}
+                      </span>
+
+                      {dish.pairingNote && (
+                        <div
+                          className={[
+                            'absolute inset-x-0 bottom-0 p-3.5 transition-opacity duration-500',
+                            isOpen ? 'opacity-100' : 'opacity-0 md:group-hover:opacity-100',
+                          ].join(' ')}
+                        >
+                          <p className="rounded-sm border border-[var(--border-gold-strong)] bg-espresso/95 px-3 py-2 text-xs italic text-cream">
+                            {dish.pairingNote}
+                          </p>
+                        </div>
+                      )}
+                    </div>
+
+                    <div className="mt-4">
+                      <h3 className="font-serif text-2xl italic text-ivory">{dish.name}</h3>
+                      <p className="mt-1 text-xs leading-relaxed text-cream/90">
+                        {dish.description}
+                      </p>
+                      <div className="mt-3 flex items-center justify-between gap-2">
+                        <PriceTag priceINR={dish.priceINR} className="text-xl text-ivory" />
+                        <Button
+                          size="sm"
+                          variant={count > 0 ? 'secondary' : 'primary'}
+                          onClick={() => addItem(dish.id, 1)}
+                        >
+                          {count > 0 ? (
+                            <>
+                              <Check className="h-4 w-4" aria-hidden="true" />
+                              Added ({count})
+                            </>
+                          ) : (
+                            <>
+                              <Plus className="h-4 w-4" aria-hidden="true" />
+                              Add
+                            </>
+                          )}
+                        </Button>
+                      </div>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          )}
         </div>
       </div>
     </SectionShell>
