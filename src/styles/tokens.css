@@ -27,12 +27,15 @@
   --surface-light-warm: var(--cream);
 
   --text-on-dark: var(--ivory);
-  --text-on-dark-muted: var(--cream);
+  --text-on-dark-muted: color-mix(in srgb, var(--cream) 92%, var(--ivory));
+  --text-gold-on-dark: color-mix(in srgb, var(--gold) 74%, var(--ivory));
   --text-on-light: var(--espresso);
-  --text-on-light-muted: color-mix(in srgb, var(--espresso) 78%, var(--ivory));
+  --text-on-light-muted: color-mix(in srgb, var(--espresso) 84%, var(--ivory));
   --text-on-tomato: #ffffff;
-  --text-gold-on-light: color-mix(in srgb, var(--gold) 52%, var(--espresso));
-  --text-sage-on-dark: color-mix(in srgb, var(--sage) 75%, var(--ivory));
+  --text-tomato-btn: color-mix(in srgb, var(--tomato) 90%, var(--espresso));
+  --text-accent-on-light: color-mix(in srgb, var(--tomato) 70%, var(--espresso));
+  --text-gold-on-light: color-mix(in srgb, var(--gold) 38%, var(--espresso));
+  --text-sage-on-dark: color-mix(in srgb, var(--sage) 78%, var(--ivory));
 
   --border-gold-subtle: color-mix(in srgb, var(--gold) 32%, transparent);
   --border-gold-strong: color-mix(in srgb, var(--gold) 68%, transparent);
