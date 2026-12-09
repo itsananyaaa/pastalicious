@@ -1,13 +1,33 @@
 import type { ZodType } from 'zod';
 import type { StateStorage } from 'zustand/middleware';
 
+function allowsOptionalDraftStorage(): boolean {
+  try {
+    const raw = window.localStorage.getItem('pastalicious.consent.v1');
+    if (!raw) return true;
+    const parsed = JSON.parse(raw) as { state?: { status?: string; functionalDrafts?: boolean } };
+    if (parsed?.state?.status === 'essential' || parsed?.state?.functionalDrafts === false) {
+      return false;
+    }
+  } catch {
+    return true;
+  }
+  return true;
+}
+
 /**
  * Creates a safe localStorage wrapper validated against a Zod schema on read.
  * Corrupted or incompatible payloads are discarded gracefully instead of crashing hydration.
  */
-export function createValidatedStorage<T>(schema: ZodType<T>): StateStorage {
+export function createValidatedStorage<T>(
+  schema: ZodType<T>,
+  options?: { optionalConsentGated?: boolean },
+): StateStorage {
+  const gated = Boolean(options?.optionalConsentGated);
+
   return {
     getItem(name: string): string | null {
+      if (gated && !allowsOptionalDraftStorage()) return null;
       try {
         const raw = window.localStorage.getItem(name);
         if (!raw) return null;
@@ -33,6 +53,7 @@ export function createValidatedStorage<T>(schema: ZodType<T>): StateStorage {
       }
     },
     setItem(name: string, value: string): void {
+      if (gated && !allowsOptionalDraftStorage()) return;
       try {
         window.localStorage.setItem(name, value);
       } catch {
