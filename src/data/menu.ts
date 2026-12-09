@@ -1,7 +1,7 @@
 import type { BookChapter, CategoryId, Dish } from './types';
 
 /**
- * Sample data — replace before launch.
+ * Pastalicious Atelier Menu Catalogue.
  * Every dish price (`priceINR`) lives exclusively here as integer Indian Rupees.
  * All beverages are 100% non-alcoholic.
  */
@@ -152,8 +152,41 @@ export const DISHES: Dish[] = [
   },
 
   // =====================================================================
-  // HANDMADE PASTA ADDITIONS (dedicated atelier shapes in book)
+  // HANDMADE PASTA ADDITIONS (dedicated atelier shapes in book & table)
   // =====================================================================
+  {
+    id: 'bucatini-all-amatriciana',
+    name: "Bucatini all'Amatriciana",
+    italianTag: 'Cuore di Roma',
+    category: 'handmade-pasta',
+    description: 'Hollow hand-extruded bucatini in San Marzano tomato sauce with crisp guanciale and Pecorino.',
+    longDescription:
+      'Thick hollow bucatini ribbons clinging to a deeply savoury slow-simmered tomato ragù enriched with crisp rendered guanciale, fresh cracked pepper, and aged Pecorino Romano.',
+    priceINR: 890,
+    ingredients: ['Hollow bucatini', 'San Marzano tomatoes', 'Crispy guanciale', 'Aged Pecorino'],
+    vegetarian: false,
+    featured: { bookChapters: ['handmade-pasta', 'signature-creations'] },
+    image: 'dish-bucatini-amatriciana',
+    topDownImage: 'dish-bucatini-amatriciana',
+    spiceLevel: 1,
+    badge: 'Roman classic',
+  },
+  {
+    id: 'gnocchi-gorgonzola-noci',
+    name: 'Gnocchi al Gorgonzola e Noci',
+    italianTag: 'Morbidi & Cremosi',
+    category: 'handmade-pasta',
+    description: 'Pillowy potato gnocchi folded in melted Dolce Gorgonzola cream and toasted walnuts.',
+    longDescription:
+      'Feather-light potato gnocchi rolled off cedar boards each morning, bathed in warm aged Gorgonzola cream, cracked pepper, and roasted walnut halves.',
+    priceINR: 840,
+    ingredients: ['Hand-rolled gnocchi', 'Dolce Gorgonzola', 'Toasted walnuts', 'Fresh parsley'],
+    vegetarian: true,
+    featured: { bookChapters: ['handmade-pasta'] },
+    image: 'dish-gnocchi-gorgonzola',
+    topDownImage: 'dish-gnocchi-gorgonzola',
+    spiceLevel: 0,
+  },
   {
     id: 'pappardelle-pomodoro-burrata',
     name: 'Pappardelle al Pomodoro',
@@ -182,8 +215,8 @@ export const DISHES: Dish[] = [
     ingredients: ['Fresh tonnarelli', 'Tellicherry pepper', 'Aged Pecorino', 'Pasta water'],
     vegetarian: true,
     featured: { bookChapters: ['handmade-pasta'] },
-    image: 'dish-spaghetti-carbonara-hero',
-    topDownImage: 'dish-spaghetti-carbonara-topdown',
+    image: 'dish-cacio-e-pepe',
+    topDownImage: 'dish-cacio-e-pepe',
     spiceLevel: 1,
     badge: 'Atelier classic',
   },
@@ -236,9 +269,58 @@ export const DISHES: Dish[] = [
     topDownImage: 'dish-pesto-linguine-topdown',
     spiceLevel: 1,
   },
+  {
+    id: 'cavatelli-alla-norma',
+    name: 'Cavatelli alla Norma',
+    italianTag: 'Sole di Sicilia',
+    category: 'handmade-pasta',
+    description: 'Hand-pressed semolina shells with blistered aubergine, rich basil tomato, and ricotta salata.',
+    longDescription:
+      'Rolled Sicilian cavatelli coated in velvety plum tomato sauce studded with golden roasted eggplant cubes, torn sweet basil, and snow-like grated salted ricotta.',
+    priceINR: 820,
+    ingredients: ['Hand-pressed cavatelli', 'Blistered aubergine', 'Plum tomatoes', 'Ricotta salata', 'Sweet basil'],
+    vegetarian: true,
+    featured: { bookChapters: ['handmade-pasta'] },
+    image: 'dish-penne-arrabbiata-hero',
+    topDownImage: 'dish-penne-arrabbiata-topdown',
+    spiceLevel: 1,
+  },
+  {
+    id: 'mezzaluna-tartufo-ricotta',
+    name: 'Mezzaluna Tartufo e Ricotta',
+    italianTag: 'Luna Piena',
+    category: 'handmade-pasta',
+    description: 'Half-moon pasta pockets stuffed with smoked sheep ricotta, truffle paste, and sage butter.',
+    longDescription:
+      'Fine saffron-gold half-moon parcels enveloping whipped smoked ricotta and black summer truffle, finished in brown butter with crisp garden sage.',
+    priceINR: 980,
+    ingredients: ['Fresh pasta parcels', 'Smoked ricotta', 'Black truffle', 'Brown sage butter'],
+    vegetarian: true,
+    featured: { bookChapters: ['handmade-pasta', 'signature-creations'] },
+    image: 'dish-ravioli-ricotta-hero',
+    topDownImage: 'dish-ravioli-ricotta-topdown',
+    spiceLevel: 0,
+    badge: "Chef's pick",
+  },
+  {
+    id: 'malloreddus-allo-zafferano',
+    name: 'Malloreddus allo Zafferano',
+    italianTag: 'Sardegna Antica',
+    category: 'handmade-pasta',
+    description: 'Ridged saffron-scented Sardinian gnocchetti with roasted porcini, thyme butter, and Pecorino.',
+    longDescription:
+      'Textured semolina pasta ridges tinged golden with saffron, glazed in aromatic roasted mushroom and thyme emulsion and finished tableside with aged cheese.',
+    priceINR: 870,
+    ingredients: ['Saffron gnocchetti', 'Roasted porcini', 'Lemon thyme', 'Aged Pecorino'],
+    vegetarian: true,
+    featured: { bookChapters: ['handmade-pasta'] },
+    image: 'dish-mushroom-rigatoni-hero',
+    topDownImage: 'dish-mushroom-rigatoni-topdown',
+    spiceLevel: 0,
+  },
 
   // =====================================================================
-  // ANTIPASTI (5)
+  // ANTIPASTI
   // =====================================================================
   {
     id: 'bruschetta-al-pomodoro',
@@ -353,9 +435,42 @@ export const DISHES: Dish[] = [
     topDownImage: 'antipasti-bruschetta',
     spiceLevel: 0,
   },
+  {
+    id: 'crostini-ricotta-pomodorini',
+    name: 'Crostini al Pomodoro e Timo',
+    italianTag: 'Caldo & Croccante',
+    category: 'antipasti',
+    description: 'Oven-crisped country bread piled with sweet diced tomatoes, herbs, and garlic olive oil.',
+    longDescription:
+      'Crisp olive-oil-brushed artisan bread rounds topped high with marinated cherry tomatoes, red onion, crushed oregano, and cold-pressed Tuscan oil.',
+    priceINR: 440,
+    ingredients: ['Artisan crostini', 'Marinated tomatoes', 'Dried oregano', 'Tuscan olive oil'],
+    vegetarian: true,
+    featured: { bookChapters: ['antipasti'] },
+    image: 'antipasti-crostini',
+    topDownImage: 'antipasti-crostini',
+    spiceLevel: 0,
+  },
+  {
+    id: 'tartina-caprino-barbabietola',
+    name: 'Tartina di Caprino & Barbabietola',
+    italianTag: 'Giardino d’Autunno',
+    category: 'antipasti',
+    description: 'Warm puff tartlet of whipped goat cheese layered over roasted beetroot and candied walnuts.',
+    longDescription:
+      'Flaky golden pastry crowned with baked chèvre, roasted ruby beetroot coins, baby greens, and aged balsamic-walnut vinaigrette.',
+    priceINR: 590,
+    ingredients: ['Baked goat cheese', 'Roasted beetroot', 'Candied walnuts', 'Aged balsamic'],
+    vegetarian: true,
+    featured: { bookChapters: ['antipasti'] },
+    image: 'antipasti-beetroot-carpaccio',
+    topDownImage: 'antipasti-beetroot-carpaccio',
+    spiceLevel: 0,
+    badge: 'Atelier pairing',
+  },
 
   // =====================================================================
-  // RISOTTO (3)
+  // RISOTTO
   // =====================================================================
   {
     id: 'risotto-ai-funghi-porcini',
@@ -421,9 +536,26 @@ export const DISHES: Dish[] = [
     topDownImage: 'risotto-milanese',
     spiceLevel: 0,
   },
+  {
+    id: 'risotto-cacio-e-pepe',
+    name: 'Risotto Cacio e Pepe',
+    italianTag: 'Onda Bianca',
+    category: 'risotto',
+    description: 'Slow-cooked Carnaroli grains whisked with aged Pecorino Romano cream and toasted peppercorns.',
+    longDescription:
+      'Inspired by the Roman pantry: creamy Carnaroli rice mantecato with icy salted butter, freshly grated Pecorino, and fragrant cracked Tellicherry pepper.',
+    priceINR: 870,
+    ingredients: ['Carnaroli rice', 'Aged Pecorino', 'Tellicherry pepper', 'Cold butter'],
+    vegetarian: true,
+    featured: { bookChapters: ['risotto-and-sides'] },
+    image: 'risotto-cacio-e-pepe',
+    topDownImage: 'risotto-cacio-e-pepe',
+    spiceLevel: 1,
+    badge: 'House favourite',
+  },
 
   // =====================================================================
-  // SIDES (3, vegetarian)
+  // SIDES
   // =====================================================================
   {
     id: 'truffle-parmesan-polenta-fries',
@@ -505,9 +637,25 @@ export const DISHES: Dish[] = [
     topDownImage: 'side-broccolini',
     spiceLevel: 0,
   },
+  {
+    id: 'fagiolini-limone-mandorle',
+    name: 'Fagiolini al Limone e Mandorle',
+    italianTag: 'Croccante Verde',
+    category: 'sides',
+    description: 'Blistered crisp French green beans tossed with toasted almond flakes and lemon oil.',
+    longDescription:
+      'High-heat blistered haricots verts brightened with grated Meyer lemon zest, sea salt flakes, and golden sliced almonds.',
+    priceINR: 400,
+    ingredients: ['French green beans', 'Toasted almonds', 'Lemon oil', 'Sea salt'],
+    vegetarian: true,
+    featured: { bookChapters: ['risotto-and-sides'] },
+    image: 'side-broccolini',
+    topDownImage: 'side-broccolini',
+    spiceLevel: 0,
+  },
 
   // =====================================================================
-  // DOLCI (5)
+  // DOLCI
   // =====================================================================
   {
     id: 'classic-tiramisu',
@@ -606,9 +754,58 @@ export const DISHES: Dish[] = [
     topDownImage: 'dessert-torta-caprese',
     pairingNote: 'Vibrant alongside Amalfi Lemon & Basil Cooler.',
   },
+  {
+    id: 'torta-della-nonna',
+    name: 'Torta della Nonna',
+    italianTag: 'Pasticcera & Pinoli',
+    category: 'dolci',
+    description: 'Tuscan shortcrust tart baked with lemon-vanilla custard and toasted Mediterranean pine nuts.',
+    longDescription:
+      'A nostalgic golden Tuscan pastry filled with fragrant lemon-zested crema pasticcera and crowned with toasted golden pine nuts and powdered sugar.',
+    priceINR: 490,
+    ingredients: ['Butter shortcrust', 'Lemon crema', 'Toasted pine nuts', 'Vanilla bean'],
+    vegetarian: true,
+    featured: { bookChapters: ['dolci'] },
+    image: 'dessert-lemon-tart',
+    topDownImage: 'dessert-lemon-tart',
+    pairingNote: 'Delicate with Velvet Cappuccino or Amalfi Lemon & Basil Cooler.',
+  },
+  {
+    id: 'profiteroles-al-cioccolato',
+    name: 'Profiteroles al Cioccolato',
+    italianTag: 'Nuvole di Cacao',
+    category: 'dolci',
+    description: 'Crisp choux puffs filled with cold vanilla bean cream beneath warm dark chocolate ganache.',
+    longDescription:
+      'Three light, golden choux pastries filled to order with sweet vanilla crema and drenched in warm dark chocolate glaze with flaked roasted almonds.',
+    priceINR: 530,
+    ingredients: ['Crisp choux pastry', 'Vanilla gelato cream', 'Dark chocolate ganache', 'Flaked almonds'],
+    vegetarian: true,
+    featured: { bookChapters: ['dolci'] },
+    image: 'dessert-profiteroles',
+    topDownImage: 'dessert-profiteroles',
+    badge: 'Table favourite',
+    pairingNote: 'Matches wonderfully with Espresso Romano or Iced Shakerato.',
+  },
+  {
+    id: 'semifreddo-noci-cioccolato',
+    name: 'Semifreddo alle Noci & Cacao',
+    italianTag: 'Velluto Ghiacciato',
+    category: 'dolci',
+    description: 'Silky hazelnut-chocolate stracciatella semifreddo over warm cocoa sauce and candied walnuts.',
+    longDescription:
+      'Whipped mascarpone-cream semifreddo flecked with dark chocolate shards, resting over crisp biscuit base, warm cocoa emulsion, and caramelised walnuts.',
+    priceINR: 520,
+    ingredients: ['Mascarpone semifreddo', 'Dark chocolate flakes', 'Candied walnuts', 'Cocoa sauce'],
+    vegetarian: true,
+    featured: { bookChapters: ['dolci'] },
+    image: 'dessert-semifreddo',
+    topDownImage: 'dessert-semifreddo',
+    pairingNote: 'Rich alongside Tiramisu Cold Brew Cream.',
+  },
 
   // =====================================================================
-  // BEVERAGES (9 — 100% NON-ALCOHOLIC)
+  // BEVERAGES (100% NON-ALCOHOLIC)
   // =====================================================================
   {
     id: 'blood-orange-italian-soda',
@@ -758,23 +955,69 @@ export const DISHES: Dish[] = [
     ingredients: ['Cold brew coffee', 'Mascarpone foam', 'Bitter cocoa'],
     vegetarian: true,
     featured: { bookChapters: ['beverages'] },
-    image: 'drink-iced-shakerato',
-    topDownImage: 'drink-iced-shakerato',
+    image: 'drink-tiramisu-cold-brew',
+    topDownImage: 'drink-tiramisu-cold-brew',
   },
   {
-    id: 'ginger-rosemary-tonico',
-    name: 'Rosemary & Ginger Botanical Tonico',
-    italianTag: 'Tonico Naturale',
+    id: 'espresso-botanical-tonico',
+    name: 'Espresso Botanical Tonico',
+    italianTag: 'Tonico & Caffè',
     category: 'beverages',
-    description: 'Cold-pressed ginger root, charred rosemary sprig, botanical tonic, and orange peel.',
+    description: 'Freshly pulled double espresso poured tableside over chilled tonic water and orange oils.',
     longDescription:
-      'Brisk zero-proof botanical cooler combining pressed fresh ginger juice, aromatic rosemary oil, quinine-kissed tonic water, and orange twist.',
+      'Brisk zero-proof effervescent pick-me-up pairing bright single-origin espresso crema over crisp botanical tonic water and hand-cracked ice.',
     priceINR: 310,
-    ingredients: ['Fresh ginger', 'Rosemary sprig', 'Botanical tonic', 'Orange peel'],
+    ingredients: ['Fresh espresso', 'Botanical tonic', 'Hand-cracked ice', 'Orange peel'],
     vegetarian: true,
     featured: { bookChapters: ['beverages'] },
-    image: 'drink-lemon-basil-cooler',
-    topDownImage: 'drink-lemon-basil-cooler',
+    image: 'drink-rosemary-tonico',
+    topDownImage: 'drink-rosemary-tonico',
+  },
+  {
+    id: 'chinotto-bitter-spritz-zero',
+    name: 'Chinotto Botanical Spritz (Zero-Proof)',
+    italianTag: 'Agrumi di Liguria',
+    category: 'beverages',
+    description: 'Bittersweet Sicilian chinotto citrus reduction over crystal ice with charred orange wheel.',
+    longDescription:
+      'An amber zero-proof Italian aperitivo balancing dark caramelised chinotto myrtle-leaf citrus, gentian root botanicals, and brisk sparkling soda.',
+    priceINR: 350,
+    ingredients: ['Chinotto extract', 'Sparkling water', 'Gentian root', 'Fresh orange wheel'],
+    vegetarian: true,
+    featured: { bookChapters: ['beverages'] },
+    image: 'drink-chinotto-spritz',
+    topDownImage: 'drink-chinotto-spritz',
+    badge: 'Zero-proof',
+  },
+  {
+    id: 'limone-lime-melissa-fizz',
+    name: 'Lemon Balm & Lime Zero-Proof Fizz',
+    italianTag: 'Menta & Limone',
+    category: 'beverages',
+    description: 'Crushed garden lemon balm, pressed key lime, raw cane fizz, and fine crushed ice.',
+    longDescription:
+      'Tall frosted palate cleanser combining muddled fresh herbs, bright squeezed lime juice, and sparkling mineral water over crisp crushed ice.',
+    priceINR: 290,
+    ingredients: ['Fresh lemon balm', 'Pressed lime', 'Cane nectar', 'Crushed ice'],
+    vegetarian: true,
+    featured: { bookChapters: ['beverages'] },
+    image: 'drink-mint-lime-fizz',
+    topDownImage: 'drink-mint-lime-fizz',
+  },
+  {
+    id: 'sicilian-fruit-granita-trio',
+    name: 'Sicilian Fruit Granita Cooler',
+    italianTag: 'Sole di Messina',
+    category: 'beverages',
+    description: 'Slow-churned iced almond, mandarin, and crimson berry granita served with sweet cream.',
+    longDescription:
+      'Chilled crystalline Sicilian granita shaved fine from pressed orchard mandarin, alpine strawberries, and sweet roasted almonds.',
+    priceINR: 340,
+    ingredients: ['Orchard mandarin', 'Strawberry crush', 'Toasted almond milk', 'Shaved ice'],
+    vegetarian: true,
+    featured: { bookChapters: ['beverages'] },
+    image: 'drink-mandarin-granita',
+    topDownImage: 'drink-mandarin-granita',
   },
 ];
 
