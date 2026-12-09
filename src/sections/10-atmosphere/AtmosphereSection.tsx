@@ -1,5 +1,5 @@
 import { useMemo, useRef, useState } from 'react';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import { SectionShell } from '@/components/layout/SectionShell';
 import { ResponsiveImage } from '@/components/media/ResponsiveImage';
 import { useReducedMotion } from '@/lib/motion';
@@ -34,15 +34,43 @@ export function AtmosphereSection() {
               The Pastalicious Experience
             </h2>
           </div>
-          <p className="max-w-md text-sm leading-relaxed text-[var(--text-on-light-muted)]">
-            Every corner of the dining room holds a different tempo. Drag across the room and
-            reserve the mood that suits your evening.
-          </p>
+          <div className="flex flex-col gap-4 md:items-end">
+            <p className="max-w-md text-sm leading-relaxed text-[var(--text-on-light-muted)]">
+              Every corner of the dining room holds a different tempo. Drag, scroll, or use the
+              arrows to reserve the mood that suits your evening.
+            </p>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => trackRef.current?.scrollBy({ left: -380, behavior: 'smooth' })}
+                onKeyDown={(e) => {
+                  if (e.key === 'ArrowRight') trackRef.current?.scrollBy({ left: 380, behavior: 'smooth' });
+                }}
+                aria-label="Previous dining room moment"
+                className="flex h-11 w-11 items-center justify-center rounded-full border border-[var(--border-gold-strong)] text-espresso transition-colors hover:bg-ivory cursor-pointer"
+              >
+                <ChevronLeft className="h-5 w-5" aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                onClick={() => trackRef.current?.scrollBy({ left: 380, behavior: 'smooth' })}
+                onKeyDown={(e) => {
+                  if (e.key === 'ArrowLeft') trackRef.current?.scrollBy({ left: -380, behavior: 'smooth' });
+                }}
+                aria-label="Next dining room moment"
+                className="flex h-11 w-11 items-center justify-center rounded-full border border-[var(--border-gold-strong)] text-espresso transition-colors hover:bg-ivory cursor-pointer"
+              >
+                <ChevronRight className="h-5 w-5" aria-hidden="true" />
+              </button>
+            </div>
+          </div>
         </div>
       </div>
 
       <div
         ref={trackRef}
+        role="region"
+        aria-label="Pastalicious dining room atmosphere moments"
         onPointerDown={(e) => {
           if ((e.target as HTMLElement).closest('button, a')) return;
           const el = trackRef.current;
@@ -118,7 +146,7 @@ export function AtmosphereSection() {
                   <button
                     type="button"
                     onClick={() => handleReserveMood(moment.seatingId)}
-                    className="inline-flex min-h-[44px] items-center gap-2 text-xs font-sans font-medium uppercase tracking-[0.14em] text-tomato hover:underline underline-offset-4 cursor-pointer"
+                    className="inline-flex min-h-[44px] items-center gap-2 text-xs font-sans font-medium uppercase tracking-[0.14em] text-[var(--text-accent-on-light)] hover:underline underline-offset-4 cursor-pointer"
                   >
                     Reserve this mood
                     <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
