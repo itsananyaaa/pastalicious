@@ -57,15 +57,18 @@ export function MenuBookSection({ requestedChapter }: MenuBookSectionProps) {
     if (!wrapper || !coverLeaf || !flipLeaf || !flipShadow) return;
 
     const totalStages = spreads.length + 1; // stage 0..1 = cover open; subsequent = spreads
+    const LEAD_IN = 0.09; // Stay settled until entire Menu Book stage is cleanly in frame
+    const TAIL_OUT = 0.06;
 
     const ctx = gsap.context(() => {
       const st = ScrollTrigger.create({
         trigger: wrapper,
-        start: 'top top',
+        start: 'top 76px',
         end: 'bottom bottom',
         scrub: 0.45,
         onUpdate: (self) => {
-          const p = self.progress;
+          const rawP = self.progress;
+          const p = Math.max(0, Math.min(1, (rawP - LEAD_IN) / (1 - LEAD_IN - TAIL_OUT)));
           const stageFloat = p * totalStages;
 
           // Stage 0 -> 1: Leather cover rotates open 0deg -> -165deg
@@ -106,7 +109,12 @@ export function MenuBookSection({ requestedChapter }: MenuBookSectionProps) {
       stRef.current = st;
     }, wrapper);
 
+    const rafRefresh = requestAnimationFrame(() => {
+      ScrollTrigger.refresh();
+    });
+
     return () => {
+      cancelAnimationFrame(rafRefresh);
       stRef.current = null;
       ctx.revert();
     };
@@ -126,8 +134,11 @@ export function MenuBookSection({ requestedChapter }: MenuBookSectionProps) {
 
       if (isDesktop && !reducedMotion && stRef.current) {
         const totalStages = spreads.length + 1;
-        // Target center of the chosen spread so cover is open and spread rests flat
-        const progress = Math.min(0.98, (targetSpread + 1.05) / totalStages);
+        const LEAD_IN = 0.09;
+        const TAIL_OUT = 0.06;
+        // Target center of the chosen spread within the active framed scroll span
+        const stageProgress = Math.min(0.98, (targetSpread + 1.05) / totalStages);
+        const progress = LEAD_IN + stageProgress * (1 - LEAD_IN - TAIL_OUT);
         const y = stRef.current.start + (stRef.current.end - stRef.current.start) * progress;
         window.scrollTo({ top: y, behavior: 'smooth' });
       }
@@ -265,13 +276,13 @@ export function MenuBookSection({ requestedChapter }: MenuBookSectionProps) {
         <div
           className={
             isDesktop && !reducedMotion
-              ? 'sticky top-0 flex min-h-screen w-full flex-col justify-center py-20'
+              ? 'sticky top-[var(--nav-height)] flex h-[calc(100dvh-var(--nav-height))] w-full flex-col justify-center overflow-hidden py-3 lg:py-4'
               : 'mx-auto max-w-7xl px-4 sm:px-6 lg:px-10'
           }
         >
           <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-10">
             {/* Header + Accessible Non-Scroll Menu Toggle */}
-            <div className="flex flex-col gap-4 border-b border-[var(--border-gold-subtle)] pb-6 lg:flex-row lg:items-end lg:justify-between">
+            <div className="flex flex-col gap-3 border-b border-[var(--border-gold-subtle)] pb-3 lg:flex-row lg:items-end lg:justify-between">
               <div>
                 <p className="font-script-accent text-gold">Il Libro del Menu</p>
                 <h2 id="menu-book-heading" className="mt-1 font-serif text-h2 text-ivory">
@@ -297,7 +308,7 @@ export function MenuBookSection({ requestedChapter }: MenuBookSectionProps) {
             <div
               role="tablist"
               aria-label="Menu book chapters"
-              className="mt-5 flex flex-wrap gap-2"
+              className="mt-3 flex flex-wrap gap-2"
             >
               {chapters.map((ch) => {
                 const active = activeSpread.chapterId === ch.id;
@@ -324,9 +335,9 @@ export function MenuBookSection({ requestedChapter }: MenuBookSectionProps) {
 
             {/* Desktop Open Book Spread (resting text in flat non-transformed layer) */}
             {isDesktop ? (
-              <div className="relative mx-auto mt-8 max-w-5xl" style={{ perspective: '2200px' }}>
+              <div className="relative mx-auto mt-4 max-w-5xl" style={{ perspective: '2200px' }}>
                 <div
-                  className="relative grid min-h-[540px] grid-cols-2 overflow-hidden rounded-sm border-2 border-gold/50 bg-ivory shadow-[0_32px_70px_-14px_rgba(10,4,5,0.85)]"
+                  className="relative grid h-[clamp(370px,54dvh,515px)] grid-cols-2 overflow-hidden rounded-sm border-2 border-gold/50 bg-ivory shadow-[0_32px_70px_-14px_rgba(10,4,5,0.85)]"
                   style={{ transformStyle: 'preserve-3d' }}
                 >
                   {/* Archival paper grain across both open pages */}
@@ -350,12 +361,12 @@ export function MenuBookSection({ requestedChapter }: MenuBookSectionProps) {
                   />
 
                   {/* Left Resting Page (flat transform: none for crisp type) */}
-                  <div className="relative z-10 border-r border-[var(--border-gold-subtle)]">
+                  <div className="relative z-10 h-full overflow-y-auto border-r border-[var(--border-gold-subtle)]">
                     {renderPageContent(activeSpread.left, 'left')}
                   </div>
 
                   {/* Right Resting Page (flat transform: none for crisp type) */}
-                  <div className="relative z-10">
+                  <div className="relative z-10 h-full overflow-y-auto">
                     {renderPageContent(activeSpread.right, 'right')}
                   </div>
 
