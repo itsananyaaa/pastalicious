@@ -105,20 +105,29 @@ async function keyLightBackdrop(inputBuffer: Buffer): Promise<Buffer> {
     if (y + 1 < height) pushIfBg(x, y + 1);
   }
 
-  // Soft 1px feather on border pixels adjacent to transparent background
-  for (let y = 1; y < height - 1; y++) {
-    for (let x = 1; x < width - 1; x++) {
-      const p = y * width + x;
-      if (out[p * 4 + 3] === 0) continue;
-      const neighborsZero =
-        out[(p - 1) * 4 + 3] === 0 ||
-        out[(p + 1) * 4 + 3] === 0 ||
-        out[(p - width) * 4 + 3] === 0 ||
-        out[(p + width) * 4 + 3] === 0;
-      if (neighborsZero) {
-        const minC = Math.min(out[p * 4]!, out[p * 4 + 1]!, out[p * 4 + 2]!);
-        if (minC > 185) {
-          out[p * 4 + 3] = Math.round(out[p * 4 + 3]! * 0.45);
+  // Trim pale studio edge halo pixels adjacent to transparent background (2 passes)
+  for (let pass = 0; pass < 2; pass++) {
+    const zeroPixels = new Uint8Array(width * height);
+    for (let i = 0; i < width * height; i++) {
+      if (out[i * 4 + 3] === 0) zeroPixels[i] = 1;
+    }
+    for (let y = 1; y < height - 1; y++) {
+      for (let x = 1; x < width - 1; x++) {
+        const p = y * width + x;
+        if (zeroPixels[p]) continue;
+        const neighborsZero =
+          zeroPixels[p - 1] || zeroPixels[p + 1] || zeroPixels[p - width] || zeroPixels[p + width];
+        if (neighborsZero) {
+          const r = out[p * 4]!;
+          const g = out[p * 4 + 1]!;
+          const b = out[p * 4 + 2]!;
+          const minC = Math.min(r, g, b);
+          const maxC = Math.max(r, g, b);
+          if (minC > 135 && maxC - minC < 38) {
+            out[p * 4 + 3] = 0;
+          } else {
+            out[p * 4 + 3] = Math.round(out[p * 4 + 3]! * 0.65);
+          }
         }
       }
     }
