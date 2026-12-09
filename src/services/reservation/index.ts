@@ -1,4 +1,4 @@
-import { LocalRequestAdapter } from './LocalRequestAdapter';
+import { ApiReservationAdapter } from './ApiReservationAdapter';
 import type { ReservationAdapter } from './ReservationAdapter';
 
 export type {
@@ -7,12 +7,13 @@ export type {
   ReservationRequest,
   ReservationResult,
 } from './ReservationAdapter';
+export { ApiReservationAdapter } from './ApiReservationAdapter';
 export { LocalRequestAdapter } from './LocalRequestAdapter';
 export { MailtoAdapter } from './MailtoAdapter';
 
 /**
  * Active reservation adapter instance.
- * Replace `LocalRequestAdapter` with a backend API adapter (e.g. `ApiReservationAdapter`)
- * before launch when live confirmation is available.
+ * Posts to the first-party Vercel Serverless endpoint (`/api/reservations`),
+ * with automatic offline fallback to `LocalRequestAdapter` on static previews.
  */
-export const reservationAdapter: ReservationAdapter = new LocalRequestAdapter();
+export const reservationAdapter: ReservationAdapter = new ApiReservationAdapter();
