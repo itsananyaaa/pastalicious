@@ -48,6 +48,11 @@ function jsonResponse(body: Record<string, unknown>, status = 200): Response {
  * and optionally forwards notifications via free-tier Supabase or Resend env vars.
  */
 export async function POST(request: Request): Promise<Response> {
+  const contentLength = Number(request.headers.get('content-length') ?? 0);
+  if (Number.isFinite(contentLength) && contentLength > 16384) {
+    return jsonResponse({ status: 'failed', message: 'Reservation payload too large.' }, 413);
+  }
+
   let raw: unknown;
   try {
     raw = await request.json();
@@ -70,10 +75,10 @@ export async function POST(request: Request): Promise<Response> {
   const reference = generateServerReference();
   const createdAt = new Date().toISOString();
 
-  // Optional Supabase Postgres persistence (free tier)
+  // Optional Supabase Postgres persistence (free tier) — requires TLS HTTPS URL
   const supabaseUrl = process.env.SUPABASE_URL;
   const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
-  if (supabaseUrl && supabaseKey) {
+  if (supabaseUrl && supabaseKey && supabaseUrl.startsWith('https://')) {
     const dbRes = await fetch(`${supabaseUrl}/rest/v1/reservations`, {
       method: 'POST',
       headers: {
