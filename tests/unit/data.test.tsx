@@ -1,6 +1,7 @@
 import { act, render, screen } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { CurtainLoader, CURTAIN_HOLD_MS, CURTAIN_OPEN_MS } from '@/components/layout/CurtainLoader';
+import { POST as submitReservationHandler } from '../../api/reservations';
 import { PriceTag } from '@/components/ui/PriceTag';
 import { ATMOSPHERE_MOMENTS, GALLERY_STRIPS, KITCHEN_STEPS } from '@/data/editorial';
 import { IMAGE_LICENSES } from '@/data/imageLicenses';
@@ -181,5 +182,37 @@ describe('Centralised Data, Price Propagation & Stores', () => {
     expect(screen.queryByTestId('curtain-loader')).toBeNull();
     vi.useRealTimers();
     unmount();
+  });
+
+  it('validates and returns request_received from Vercel serverless POST /api/reservations handler', async () => {
+    const req = new Request('http://localhost/api/reservations', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        date: '2026-12-20',
+        time: '19:15',
+        guests: 2,
+        seating: 'intimate-table',
+        name: 'Aarav Mehta',
+        email: 'aarav@example.com',
+        phone: '+91 98765 43210',
+        preorderItems: [],
+        preorderTotalINR: 0,
+      }),
+    });
+
+    const res = await submitReservationHandler(req);
+    expect(res.status).toBe(201);
+    const body = (await res.json()) as { status: string; reference: string };
+    expect(body.status).toBe('request_received');
+    expect(body.reference).toMatch(/^REQ-[A-Z0-9]{6}$/);
+
+    const badReq = new Request('http://localhost/api/reservations', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name: 'X' }),
+    });
+    const badRes = await submitReservationHandler(badReq);
+    expect(badRes.status).toBe(422);
   });
 });
