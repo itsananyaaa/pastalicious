@@ -4,13 +4,13 @@ import { useReducedMotion } from '@/lib/motion';
 
 type CurtainPhase = 'closed' | 'opening' | 'done';
 
-export const CURTAIN_HOLD_MS = 6200;
-export const CURTAIN_OPEN_MS = 2400;
+export const CURTAIN_HOLD_MS = 3200;
+export const CURTAIN_OPEN_MS = 1800;
 
 /**
  * Theatrical silk red curtain entrance loader.
- * Holds for ~6.2s so the entrance crest can be enjoyed clearly, then glides apart smoothly
- * over 2.4s (>8.6s total) on the GPU compositor without blocking interactions below once parting.
+ * Holds for 3.2s and parts smoothly over 1.8s (5.0s total sequence) on the GPU compositor
+ * without blocking pointer interactions below once parting begins.
  */
 export function CurtainLoader() {
   const reducedMotion = useReducedMotion();
