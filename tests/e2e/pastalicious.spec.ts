@@ -134,7 +134,7 @@ test.describe('PASTALICIOUS Multi-Viewport & E2E Smoke QA', () => {
     await page.locator('#offers button:has-text("Request this experience")').first().click();
     await page.waitForTimeout(300);
 
-    // 7. Reservations validation -> valid submission -> honest request_received
+    // 7. Reservations validation -> requires policy & age consent -> valid submission -> honest request_received
     await page.locator('#reservations').scrollIntoViewIfNeeded();
     await page.click('button:has-text("Send reservation request")');
     await expect(page.locator('#reservations [role="alert"]').first()).toBeVisible();
@@ -143,12 +143,37 @@ test.describe('PASTALICIOUS Multi-Viewport & E2E Smoke QA', () => {
     await page.fill('#res-phone', '+91 9876543210');
     await page.fill('#res-email', 'ananya@example.com');
     await page.click('button:has-text("Send reservation request")');
+    // Unchecked consents must block submission
+    await expect(page.locator('#res-accept-policies-error')).toBeVisible();
+    await expect(page.locator('#res-confirm-age-error')).toBeVisible();
+
+    await page.check('#res-accept-policies');
+    await page.check('#res-confirm-age');
+    await page.click('button:has-text("Send reservation request")');
 
     const successRegion = page.locator('#reservations [role="status"]');
     await expect(successRegion).toBeVisible({ timeout: 5000 });
     await expect(successRegion).toContainText(
       'Your reservation request has been received. The restaurant will confirm with you directly.',
     );
+
+    // 8. Cookie Consent Banner, Legal Hub Dialog & Data Deletion Control
+    await expect(page.getByTestId('cookie-consent-banner')).toBeVisible();
+    await page.click('[data-testid="cookie-accept-btn"]');
+    await expect(page.getByTestId('cookie-consent-banner')).toBeHidden();
+
+    await page.locator('#footer').scrollIntoViewIfNeeded();
+    await page.screenshot({ path: `${SCREENSHOT_DIR}/desktop-1440-13-footer.png` });
+    await page.click('[data-testid="footer-delete-data-btn"]');
+    await expect(page.getByTestId('legal-hub-dialog')).toBeVisible();
+    await page.screenshot({ path: `${SCREENSHOT_DIR}/desktop-1440-legal-dialog.png` });
+    await page.click('[data-testid="delete-all-user-data-btn"]');
+    await expect(page.getByTestId('data-deleted-confirmation')).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(page.getByTestId('legal-hub-dialog')).toBeHidden();
+    await expect(page.getByTestId('cookie-consent-banner')).toBeVisible();
+    await page.click('[data-testid="cookie-reject-btn"]');
+    await expect(page.getByTestId('cookie-consent-banner')).toBeHidden();
     expect(errors).toEqual([]);
   });
 });
