@@ -135,7 +135,7 @@ export function DishDetailDialog({
 
                 <div className="mt-6">
                   <p className="text-xs font-sans uppercase tracking-[0.16em] text-[var(--text-gold-on-light)]">
-                    Key Ingredients (Sample)
+                    Key Ingredients
                   </p>
                   <div className="mt-2.5 flex flex-wrap gap-2">
                     {dish.ingredients.map((ing) => (
