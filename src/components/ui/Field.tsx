@@ -21,7 +21,7 @@ export function Field({ id, label, required, error, hint, children }: FieldProps
       >
         {label}
         {required && (
-          <span className="ml-1 text-tomato" aria-hidden="true">
+          <span className="ml-1 text-[var(--text-accent-on-light)]" aria-hidden="true">
             *
           </span>
         )}
@@ -33,7 +33,7 @@ export function Field({ id, label, required, error, hint, children }: FieldProps
         </p>
       )}
       {error && (
-        <p id={errorId} role="alert" className="text-xs font-medium text-tomato">
+        <p id={errorId} role="alert" className="text-xs font-medium text-[var(--text-accent-on-light)]">
           {error}
         </p>
       )}
