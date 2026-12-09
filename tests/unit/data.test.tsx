@@ -1,5 +1,6 @@
-import { render, screen } from '@testing-library/react';
+import { act, render, screen } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { CurtainLoader, CURTAIN_HOLD_MS, CURTAIN_OPEN_MS } from '@/components/layout/CurtainLoader';
 import { PriceTag } from '@/components/ui/PriceTag';
 import { ATMOSPHERE_MOMENTS, GALLERY_STRIPS, KITCHEN_STEPS } from '@/data/editorial';
 import { IMAGE_LICENSES } from '@/data/imageLicenses';
@@ -161,5 +162,24 @@ describe('Centralised Data, Price Propagation & Stores', () => {
     expect(window.localStorage.getItem(RESERVATION_STORAGE_KEY)).toBeNull();
     expect(window.localStorage.getItem(CONSENT_STORAGE_KEY)).toBeNull();
     expect(useConsentStore.getState().lastDeletedAt).toBeTruthy();
+  });
+
+  it('keeps the silk curtain entrance visible for >= 8 seconds before smoothly unmounting', async () => {
+    vi.useFakeTimers();
+    const { unmount } = render(<CurtainLoader />);
+    expect(screen.getByTestId('curtain-loader')).toBeInTheDocument();
+    expect(CURTAIN_HOLD_MS + CURTAIN_OPEN_MS).toBeGreaterThanOrEqual(8000);
+
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(7000);
+    });
+    expect(screen.getByTestId('curtain-loader')).toBeInTheDocument();
+
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(2800);
+    });
+    expect(screen.queryByTestId('curtain-loader')).toBeNull();
+    vi.useRealTimers();
+    unmount();
   });
 });
