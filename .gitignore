@@ -1,0 +1,7 @@
+node_modules/
+dist/
+public/assets/raw/
+playwright-report/
+test-results/
+.DS_Store
+*.tsbuildinfo
