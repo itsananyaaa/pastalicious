@@ -39,17 +39,17 @@ const TABLE_SLOTS: { leftPct: number; topPct: number; sizeClass: string }[] = [
   ...OUTER_ANGLES.map((deg) => {
     const rad = (deg * Math.PI) / 180;
     return {
-      leftPct: 50 + 29.5 * Math.cos(rad),
-      topPct: 50 + 29.5 * Math.sin(rad),
-      sizeClass: 'h-20 w-20 sm:h-24 sm:w-24',
+      leftPct: 50 + 28 * Math.cos(rad),
+      topPct: 50 + 28 * Math.sin(rad),
+      sizeClass: 'h-16 w-16 sm:h-[5.25rem] sm:w-[5.25rem]',
     };
   }),
   ...INNER_ANGLES.map((deg) => {
     const rad = (deg * Math.PI) / 180;
     return {
-      leftPct: 50 + 11.5 * Math.cos(rad),
-      topPct: 50 + 11.5 * Math.sin(rad),
-      sizeClass: 'h-16 w-16 sm:h-20 sm:w-20',
+      leftPct: 50 + 11 * Math.cos(rad),
+      topPct: 50 + 11 * Math.sin(rad),
+      sizeClass: 'h-14 w-14 sm:h-[4.25rem] sm:w-[4.25rem]',
     };
   }),
 ];
@@ -436,39 +436,46 @@ export function BuildTableSection() {
                   const slot = TABLE_SLOTS[slotIdx]!;
                   const qty = items[dish.id] ?? 1;
                   const badge = qty > 9 ? '9+' : String(qty);
+                  const hasOverheadPlate = Boolean(dish.topDownImage?.endsWith('-topdown'));
 
                   return (
-                    <motion.div
+                    <div
                       key={dish.id}
-                      initial={reducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.65 }}
-                      animate={{ opacity: 1, scale: 1 }}
-                      exit={reducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.6 }}
-                      transition={{ duration: reducedMotion ? 0 : 0.4, ease: ATELIER_EASE }}
                       style={{ left: `${slot.leftPct}%`, top: `${slot.topPct}%` }}
                       className="absolute -translate-x-1/2 -translate-y-1/2"
                     >
-                      <button
-                        type="button"
-                        onClick={() => decrement(dish.id)}
-                        title={`${dish.name} (${qty}) — click to remove one`}
-                        aria-label={`${dish.name}, quantity ${qty}. Click to decrease.`}
-                        className={[
-                          'relative rounded-full shadow-plate ring-2 ring-gold/75 cursor-pointer',
-                          slot.sizeClass,
-                        ].join(' ')}
+                      <motion.div
+                        initial={reducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.65 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        exit={reducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.6 }}
+                        transition={{ duration: reducedMotion ? 0 : 0.4, ease: ATELIER_EASE }}
                       >
-                        <ResponsiveImage
-                          imageRef={dish.topDownImage ?? dish.image}
-                          alt={dish.name}
-                          sizes="110px"
-                          className="h-full w-full rounded-full"
-                          imgClassName="h-full w-full rounded-full object-cover"
-                        />
-                        <span className="absolute -right-1 -top-1 flex h-6 min-w-[24px] items-center justify-center rounded-full border border-ivory bg-tomato px-1.5 text-[11px] font-bold text-[var(--text-on-tomato)] tabular-nums shadow-warm">
-                          {badge}
-                        </span>
-                      </button>
-                    </motion.div>
+                        <button
+                          type="button"
+                          onClick={() => decrement(dish.id)}
+                          title={`${dish.name} (${qty}) — click to remove one`}
+                          aria-label={`${dish.name}, quantity ${qty}. Click to decrease.`}
+                          className={[
+                            'relative rounded-full shadow-plate cursor-pointer',
+                            hasOverheadPlate
+                              ? 'ring-1 ring-gold/65'
+                              : 'border-[3.5px] border-cream bg-ivory p-0.5 ring-1 ring-gold/70',
+                            slot.sizeClass,
+                          ].join(' ')}
+                        >
+                          <ResponsiveImage
+                            imageRef={dish.topDownImage ?? dish.image}
+                            alt={dish.name}
+                            sizes="110px"
+                            className="h-full w-full rounded-full"
+                            imgClassName="h-full w-full rounded-full object-cover"
+                          />
+                          <span className="absolute -right-1 -top-1 flex h-6 min-w-[24px] items-center justify-center rounded-full border border-ivory bg-tomato px-1.5 text-[11px] font-bold text-[var(--text-on-tomato)] tabular-nums shadow-warm">
+                            {badge}
+                          </span>
+                        </button>
+                      </motion.div>
+                    </div>
                   );
                 })}
               </AnimatePresence>
