@@ -5,3 +5,14 @@ playwright-report/
 test-results/
 .DS_Store
 *.tsbuildinfo
+
+# Secrets, environment files & Vercel local state — NEVER commit
+.env
+.env.*
+!.env.example
+.vercel
+*.pem
+*.key
+*.p12
+*.secret
+secrets/
