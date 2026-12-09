@@ -244,7 +244,7 @@ export function MenuBookSection({ requestedChapter }: MenuBookSectionProps) {
             side === 'right' ? 'text-right' : 'text-left',
           ].join(' ')}
         >
-          Sample menu · Replace before launch
+          Hand-rolled daily · Pastalicious Atelier
         </p>
       </div>
     );
@@ -551,7 +551,7 @@ export function MenuBookSection({ requestedChapter }: MenuBookSectionProps) {
           className="mx-auto max-w-7xl border-t border-[var(--border-gold-strong)] bg-ivory px-4 py-12 text-espresso sm:px-6 lg:px-10"
         >
           <h3 className="font-serif text-h3 text-espresso">
-            Complete Printable &amp; Accessible Menu List (Sample Data)
+            Complete Printable &amp; Accessible Menu List
           </h3>
           <div className="mt-8 grid gap-10 md:grid-cols-2">
             {chapters.map((chapter) => {
