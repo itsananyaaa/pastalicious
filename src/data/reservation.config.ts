@@ -1,7 +1,7 @@
 import type { ReservationConfig } from './types';
 
 /**
- * Sample reservation configuration — configure slots, advance rules, and closed dates before launch.
+ * Reservation configuration for Pastalicious.
  */
 export const RESERVATION_CONFIG: ReservationConfig = {
   minAdvanceHours: 3,

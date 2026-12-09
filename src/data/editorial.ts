@@ -2,7 +2,6 @@ import type { AtmosphereMoment, GalleryStripItem, KitchenStep } from './types';
 
 /**
  * Editorial storytelling collections for Sections 03, 04, and 10.
- * Sample data — replace before launch.
  */
 export const KITCHEN_STEPS: KitchenStep[] = [
   {
