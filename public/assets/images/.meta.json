@@ -1,0 +1,1140 @@
+{
+  "antipasti-arancini": {
+    "id": "antipasti-arancini",
+    "folder": "antipasti",
+    "width": 960,
+    "height": 960,
+    "lqip": "data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAAAQBQCdASoUABQAPwFwrFGrJiQiqA1RYCAJZACdMoRwABY9LGobvj/jKYWiaNJFtvTAAPxh9nSm4FOoLI4YI/c2jdyUbPdUCe9XZnB1N+4gnNo67FMsfjwMNEcv/EyTElYstodY7NQj43OKcy0E+6iQgAA=",
+    "srcSet": {
+      "480": "/assets/images/antipasti/antipasti-arancini-480.webp",
+      "960": "/assets/images/antipasti/antipasti-arancini-960.webp",
+      "1600": "/assets/images/antipasti/antipasti-arancini-1600.webp"
+    },
+    "avifSrcSet": {
+      "480": "/assets/images/antipasti/antipasti-arancini-480.avif",
+      "960": "/assets/images/antipasti/antipasti-arancini-960.avif",
+      "1600": "/assets/images/antipasti/antipasti-arancini-1600.avif"
+    },
+    "defaultSrc": "/assets/images/antipasti/antipasti-arancini-960.webp",
+    "fullBleed": false
+  },
+  "antipasti-bruschetta": {
+    "id": "antipasti-bruschetta",
+    "folder": "antipasti",
+    "width": 960,
+    "height": 721,
+    "lqip": "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAACQBACdASoUAA8APwFsrU8rJiQiMAgBYCAJagCdMoRwIr+AW/MS95FSf/4+xQAA8KnG48vnr/5GBK152PXhtOu6nd3RD0q+gXnmV9rWscM36lTMZksLGM/OwfUbgAAA",
+    "srcSet": {
+      "480": "/assets/images/antipasti/antipasti-bruschetta-480.webp",
+      "960": "/assets/images/antipasti/antipasti-bruschetta-960.webp",
+      "1600": "/assets/images/antipasti/antipasti-bruschetta-1600.webp"
+    },
+    "avifSrcSet": {
+      "480": "/assets/images/antipasti/antipasti-bruschetta-480.avif",
+      "960": "/assets/images/antipasti/antipasti-bruschetta-960.avif",
+      "1600": "/assets/images/antipasti/antipasti-bruschetta-1600.avif"
+    },
+    "defaultSrc": "/assets/images/antipasti/antipasti-bruschetta-960.webp",
+    "fullBleed": false
+  },
+  "antipasti-burrata": {
+    "id": "antipasti-burrata",
+    "folder": "antipasti",
+    "width": 960,
+    "height": 721,
+    "lqip": "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAADwAwCdASoUAA8APwFqrU6rJiQiMAgBYCAJQBOmUABcbN0yJx0KfTlAAPYCVzhGXWSQffJT/4O4vzR7SvqML5gezx8jYvoWU1UseC2m2FGbUCcq3yAAAA==",
+    "srcSet": {
+      "480": "/assets/images/antipasti/antipasti-burrata-480.webp",
+      "960": "/assets/images/antipasti/antipasti-burrata-960.webp",
+      "1600": "/assets/images/antipasti/antipasti-burrata-1600.webp"
+    },
+    "avifSrcSet": {
+      "480": "/assets/images/antipasti/antipasti-burrata-480.avif",
+      "960": "/assets/images/antipasti/antipasti-burrata-960.avif",
+      "1600": "/assets/images/antipasti/antipasti-burrata-1600.avif"
+    },
+    "defaultSrc": "/assets/images/antipasti/antipasti-burrata-960.webp",
+    "fullBleed": false
+  },
+  "antipasti-caprese": {
+    "id": "antipasti-caprese",
+    "folder": "antipasti",
+    "width": 960,
+    "height": 960,
+    "lqip": "data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAAAwBQCdASoUABQAPwF4tFQrJyUjKAgBYCAJagCdOUFSHhiATrnE8BuoRHAUBR1AEcYHgAD8qyjYSjAeePHfabJPbZgd/WLZZwHH3Vr+BaQegFQx5ByPQhM2ZY77FN8bh+pv2n3QCfL1TiBJKN1A2UHRTbl6SGJE7xmpAAAA",
+    "srcSet": {
+      "480": "/assets/images/antipasti/antipasti-caprese-480.webp",
+      "960": "/assets/images/antipasti/antipasti-caprese-960.webp",
+      "1600": "/assets/images/antipasti/antipasti-caprese-1600.webp"
+    },
+    "avifSrcSet": {
+      "480": "/assets/images/antipasti/antipasti-caprese-480.avif",
+      "960": "/assets/images/antipasti/antipasti-caprese-960.avif",
+      "1600": "/assets/images/antipasti/antipasti-caprese-1600.avif"
+    },
+    "defaultSrc": "/assets/images/antipasti/antipasti-caprese-960.webp",
+    "fullBleed": false
+  },
+  "antipasti-focaccia": {
+    "id": "antipasti-focaccia",
+    "folder": "antipasti",
+    "width": 960,
+    "height": 791,
+    "lqip": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAAAwBACdASoUABAAPwFqrU8rJiQiMAgBYCAJQBadBH/FNBhRFXM6Qwcy7RAA/H9gpY4ISpJovVeYntkKegfh3IirprLUELgBPz6OK8+9lM/AAAAA",
+    "srcSet": {
+      "480": "/assets/images/antipasti/antipasti-focaccia-480.webp",
+      "960": "/assets/images/antipasti/antipasti-focaccia-960.webp",
+      "1600": "/assets/images/antipasti/antipasti-focaccia-1600.webp"
+    },
+    "avifSrcSet": {
+      "480": "/assets/images/antipasti/antipasti-focaccia-480.avif",
+      "960": "/assets/images/antipasti/antipasti-focaccia-960.avif",
+      "1600": "/assets/images/antipasti/antipasti-focaccia-1600.avif"
+    },
+    "defaultSrc": "/assets/images/antipasti/antipasti-focaccia-960.webp",
+    "fullBleed": false
+  },
+  "dessert-affogato": {
+    "id": "dessert-affogato",
+    "folder": "desserts",
+    "width": 960,
+    "height": 1200,
+    "lqip": "data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAABwBQCdASoUABkAPwF0slGrJqSiqAqpYCAJZQCuT2QBf4vuO0Ea2BI//bWavo+wwHswE8AAAP6e6VV3+wSjIj8JxwBgtSjvnRl6NbR4OY6fXP3+lype0BKtpcLf/MueVwZAd3viGeK2C8AA",
+    "srcSet": {
+      "480": "/assets/images/desserts/dessert-affogato-480.webp",
+      "960": "/assets/images/desserts/dessert-affogato-960.webp",
+      "1600": "/assets/images/desserts/dessert-affogato-1600.webp"
+    },
+    "avifSrcSet": {
+      "480": "/assets/images/desserts/dessert-affogato-480.avif",
+      "960": "/assets/images/desserts/dessert-affogato-960.avif",
+      "1600": "/assets/images/desserts/dessert-affogato-1600.avif"
+    },
+    "defaultSrc": "/assets/images/desserts/dessert-affogato-960.webp",
+    "fullBleed": false
+  },
+  "dessert-chocolate-fondant": {
+    "id": "dessert-chocolate-fondant",
+    "folder": "desserts",
+    "width": 960,
+    "height": 1200,
+    "lqip": "data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAAAwBQCdASoUABkAPwF0s1IrJqSiqAqpYCAJZQCsM1XBf6Oco5vQa03NuV3dS7AxC+wAAAD+nulVd/sEqpn+VQ3+C1r3SzMIeBdLOuMY/5sz6YAPDn4Xzm81kzU8nhzXoYPcY1gaT+ACtQAA",
+    "srcSet": {
+      "480": "/assets/images/desserts/dessert-chocolate-fondant-480.webp",
+      "960": "/assets/images/desserts/dessert-chocolate-fondant-960.webp",
+      "1600": "/assets/images/desserts/dessert-chocolate-fondant-1600.webp"
+    },
+    "avifSrcSet": {
+      "480": "/assets/images/desserts/dessert-chocolate-fondant-480.avif",
+      "960": "/assets/images/desserts/dessert-chocolate-fondant-960.avif",
+      "1600": "/assets/images/desserts/dessert-chocolate-fondant-1600.avif"
+    },
+    "defaultSrc": "/assets/images/desserts/dessert-chocolate-fondant-960.webp",
+    "fullBleed": false
+  },
+  "dessert-classic-tiramisu": {
+    "id": "dessert-classic-tiramisu",
+    "folder": "desserts",
+    "width": 960,
+    "height": 1200,
+    "lqip": "data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAADQBACdASoUABkAPwF0slKrJqSiqAqpYCAJZQCzgA9eLbbanla9qosASdlV9j3IAAD+nulVd/sFTdzkrr8Xkc4BClZlmFySrH0+MrZVlgqf7U44QuM5But5Rrr3rQ0MSYfHODKBWMmAAA==",
+    "srcSet": {
+      "480": "/assets/images/desserts/dessert-classic-tiramisu-480.webp",
+      "960": "/assets/images/desserts/dessert-classic-tiramisu-960.webp",
+      "1600": "/assets/images/desserts/dessert-classic-tiramisu-1600.webp"
+    },
+    "avifSrcSet": {
+      "480": "/assets/images/desserts/dessert-classic-tiramisu-480.avif",
+      "960": "/assets/images/desserts/dessert-classic-tiramisu-960.avif",
+      "1600": "/assets/images/desserts/dessert-classic-tiramisu-1600.avif"
+    },
+    "defaultSrc": "/assets/images/desserts/dessert-classic-tiramisu-960.webp",
+    "fullBleed": false
+  },
+  "dessert-panna-cotta": {
+    "id": "dessert-panna-cotta",
+    "folder": "desserts",
+    "width": 960,
+    "height": 1200,
+    "lqip": "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAADwBACdASoUABkAPwF0r1KrJqQiqAqpYCAJZQC2yA9jXEo2lhtRD/jiHi9vsWzjgAAA/p7pVXf7BKLap3S4OrdFr8/ur9/C7QyXC726/pdmPnCJUmzxLRmZWwH6qb7tiLWvGBaQxAA=",
+    "srcSet": {
+      "480": "/assets/images/desserts/dessert-panna-cotta-480.webp",
+      "960": "/assets/images/desserts/dessert-panna-cotta-960.webp",
+      "1600": "/assets/images/desserts/dessert-panna-cotta-1600.webp"
+    },
+    "avifSrcSet": {
+      "480": "/assets/images/desserts/dessert-panna-cotta-480.avif",
+      "960": "/assets/images/desserts/dessert-panna-cotta-960.avif",
+      "1600": "/assets/images/desserts/dessert-panna-cotta-1600.avif"
+    },
+    "defaultSrc": "/assets/images/desserts/dessert-panna-cotta-960.webp",
+    "fullBleed": false
+  },
+  "dessert-sicilian-cannoli": {
+    "id": "dessert-sicilian-cannoli",
+    "folder": "desserts",
+    "width": 960,
+    "height": 1200,
+    "lqip": "data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAAAQBQCdASoUABkAPwF0sVKrJqSiqAqpYCAJYwCB4QPw6UpU4SlI0JtZgEeob/jGKCAAAP6e6VV3+wSqmf5RShdKRd7sj7GRen2TifMZ4aY6BttOAkRz2bIGutaQ/zMev3gRY9VbHLgAAA==",
+    "srcSet": {
+      "480": "/assets/images/desserts/dessert-sicilian-cannoli-480.webp",
+      "960": "/assets/images/desserts/dessert-sicilian-cannoli-960.webp",
+      "1600": "/assets/images/desserts/dessert-sicilian-cannoli-1600.webp"
+    },
+    "avifSrcSet": {
+      "480": "/assets/images/desserts/dessert-sicilian-cannoli-480.avif",
+      "960": "/assets/images/desserts/dessert-sicilian-cannoli-960.avif",
+      "1600": "/assets/images/desserts/dessert-sicilian-cannoli-1600.avif"
+    },
+    "defaultSrc": "/assets/images/desserts/dessert-sicilian-cannoli-960.webp",
+    "fullBleed": false
+  },
+  "dessert-torta-caprese": {
+    "id": "dessert-torta-caprese",
+    "folder": "desserts",
+    "width": 960,
+    "height": 1200,
+    "lqip": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAAAQBQCdASoUABkAPwFysFIrJqSiqAqpYCAJYwDCs2QBf5zFRQMYgaqZx630KeOahQAAAP6e6VV3+wSi2qc9SaC4ZFEV851OFuxGZRJId4dvzwk5ylv+oaWrtvjzwPmEAAA=",
+    "srcSet": {
+      "480": "/assets/images/desserts/dessert-torta-caprese-480.webp",
+      "960": "/assets/images/desserts/dessert-torta-caprese-960.webp",
+      "1600": "/assets/images/desserts/dessert-torta-caprese-1600.webp"
+    },
+    "avifSrcSet": {
+      "480": "/assets/images/desserts/dessert-torta-caprese-480.avif",
+      "960": "/assets/images/desserts/dessert-torta-caprese-960.avif",
+      "1600": "/assets/images/desserts/dessert-torta-caprese-1600.avif"
+    },
+    "defaultSrc": "/assets/images/desserts/dessert-torta-caprese-960.webp",
+    "fullBleed": false
+  },
+  "dish-lasagna-bolognese-hero": {
+    "id": "dish-lasagna-bolognese-hero",
+    "folder": "dishes",
+    "width": 960,
+    "height": 720,
+    "lqip": "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAABQBACdASoUAA8APwFqrU6rJiQiMAgBYCAJaACdMoMYAEjXuQw1teqEG1AAAPg37Dx1TG7RFa/ivmYhrH1x19CEKSa5bkou1fcAP2WYAOBKVWOlK9gTZtax+ytoQAAA",
+    "srcSet": {
+      "480": "/assets/images/dishes/dish-lasagna-bolognese-hero-480.webp",
+      "960": "/assets/images/dishes/dish-lasagna-bolognese-hero-960.webp",
+      "1600": "/assets/images/dishes/dish-lasagna-bolognese-hero-1600.webp"
+    },
+    "avifSrcSet": {
+      "480": "/assets/images/dishes/dish-lasagna-bolognese-hero-480.avif",
+      "960": "/assets/images/dishes/dish-lasagna-bolognese-hero-960.avif",
+      "1600": "/assets/images/dishes/dish-lasagna-bolognese-hero-1600.avif"
+    },
+    "defaultSrc": "/assets/images/dishes/dish-lasagna-bolognese-hero-960.webp",
+    "fullBleed": false
+  },
+  "dish-lasagna-bolognese-topdown": {
+    "id": "dish-lasagna-bolognese-topdown",
+    "folder": "dishes",
+    "width": 960,
+    "height": 960,
+    "lqip": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAAAQBQCdASoUABQAPwFsr0+rJaQiKA1RYCAJaACdMoABevDQqIvDCB28qe7OXa8y/owAAN+ngQGqRSEFCpRuDg9AyP98fLI1vOFyIan01bLuwGToXppsmU1BKhBp6Z68AAA=",
+    "srcSet": {
+      "480": "/assets/images/dishes/dish-lasagna-bolognese-topdown-480.webp",
+      "960": "/assets/images/dishes/dish-lasagna-bolognese-topdown-960.webp",
+      "1600": "/assets/images/dishes/dish-lasagna-bolognese-topdown-1600.webp"
+    },
+    "avifSrcSet": {
+      "480": "/assets/images/dishes/dish-lasagna-bolognese-topdown-480.avif",
+      "960": "/assets/images/dishes/dish-lasagna-bolognese-topdown-960.avif",
+      "1600": "/assets/images/dishes/dish-lasagna-bolognese-topdown-1600.avif"
+    },
+    "defaultSrc": "/assets/images/dishes/dish-lasagna-bolognese-topdown-960.webp",
+    "fullBleed": false
+  },
+  "dish-mushroom-rigatoni-hero": {
+    "id": "dish-mushroom-rigatoni-hero",
+    "folder": "dishes",
+    "width": 960,
+    "height": 720,
+    "lqip": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAACQAwCdASoUAA8APwForE6rJaQiMAgBYCAJQBYdglPX57bh8lIAAN+AUKPOiePvE73Px1AMf0F7l+mMi0d3HiQvFg65nghxaLkXsN7HNsq83AAA",
+    "srcSet": {
+      "480": "/assets/images/dishes/dish-mushroom-rigatoni-hero-480.webp",
+      "960": "/assets/images/dishes/dish-mushroom-rigatoni-hero-960.webp",
+      "1600": "/assets/images/dishes/dish-mushroom-rigatoni-hero-1600.webp"
+    },
+    "avifSrcSet": {
+      "480": "/assets/images/dishes/dish-mushroom-rigatoni-hero-480.avif",
+      "960": "/assets/images/dishes/dish-mushroom-rigatoni-hero-960.avif",
+      "1600": "/assets/images/dishes/dish-mushroom-rigatoni-hero-1600.avif"
+    },
+    "defaultSrc": "/assets/images/dishes/dish-mushroom-rigatoni-hero-960.webp",
+    "fullBleed": false
+  },
+  "dish-mushroom-rigatoni-topdown": {
+    "id": "dish-mushroom-rigatoni-topdown",
+    "folder": "dishes",
+    "width": 960,
+    "height": 960,
+    "lqip": "data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAAAQBQCdASoUABQAPwFurlCrJiQiqA1RYCAJQBdgAkcucG7/1Vcy8E3od3/+lf3kVk9AAP7VzynQddvOFBBby4qHYjUPqJvnirzUmK83g9Flshe0kI/BuDCVfurchWJc4AAAAA==",
+    "srcSet": {
+      "480": "/assets/images/dishes/dish-mushroom-rigatoni-topdown-480.webp",
+      "960": "/assets/images/dishes/dish-mushroom-rigatoni-topdown-960.webp",
+      "1600": "/assets/images/dishes/dish-mushroom-rigatoni-topdown-1600.webp"
+    },
+    "avifSrcSet": {
+      "480": "/assets/images/dishes/dish-mushroom-rigatoni-topdown-480.avif",
+      "960": "/assets/images/dishes/dish-mushroom-rigatoni-topdown-960.avif",
+      "1600": "/assets/images/dishes/dish-mushroom-rigatoni-topdown-1600.avif"
+    },
+    "defaultSrc": "/assets/images/dishes/dish-mushroom-rigatoni-topdown-960.webp",
+    "fullBleed": false
+  },
+  "dish-penne-arrabbiata-hero": {
+    "id": "dish-penne-arrabbiata-hero",
+    "folder": "dishes",
+    "width": 960,
+    "height": 720,
+    "lqip": "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAAAwBACdASoUAA8APwFqrU8rJiQiMAgBYCAJYgCdMoAC2Ho8xh+EGOm0bXAA/HdBl4tGCbN/Udn2ERAowwlyU3/HuUv86UEVl+Zrci3/e8/LppJb1QIAAA==",
+    "srcSet": {
+      "480": "/assets/images/dishes/dish-penne-arrabbiata-hero-480.webp",
+      "960": "/assets/images/dishes/dish-penne-arrabbiata-hero-960.webp",
+      "1600": "/assets/images/dishes/dish-penne-arrabbiata-hero-1600.webp"
+    },
+    "avifSrcSet": {
+      "480": "/assets/images/dishes/dish-penne-arrabbiata-hero-480.avif",
+      "960": "/assets/images/dishes/dish-penne-arrabbiata-hero-960.avif",
+      "1600": "/assets/images/dishes/dish-penne-arrabbiata-hero-1600.avif"
+    },
+    "defaultSrc": "/assets/images/dishes/dish-penne-arrabbiata-hero-960.webp",
+    "fullBleed": false
+  },
+  "dish-penne-arrabbiata-topdown": {
+    "id": "dish-penne-arrabbiata-topdown",
+    "folder": "dishes",
+    "width": 960,
+    "height": 960,
+    "lqip": "data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAADwBACdASoUABQAPwFurlCrJiQiqA1RYCAJZgCsAA25rcEfQquULOFOVFnN+DFYEAAA/tWQKE3eSJs+gHAnA0pk73SZeCShwEa0Q5fCMFfRNnYx/1rv/Mx+0UDDH3gdqO2dnDnaplrUgA2AAAA=",
+    "srcSet": {
+      "480": "/assets/images/dishes/dish-penne-arrabbiata-topdown-480.webp",
+      "960": "/assets/images/dishes/dish-penne-arrabbiata-topdown-960.webp",
+      "1600": "/assets/images/dishes/dish-penne-arrabbiata-topdown-1600.webp"
+    },
+    "avifSrcSet": {
+      "480": "/assets/images/dishes/dish-penne-arrabbiata-topdown-480.avif",
+      "960": "/assets/images/dishes/dish-penne-arrabbiata-topdown-960.avif",
+      "1600": "/assets/images/dishes/dish-penne-arrabbiata-topdown-1600.avif"
+    },
+    "defaultSrc": "/assets/images/dishes/dish-penne-arrabbiata-topdown-960.webp",
+    "fullBleed": false
+  },
+  "dish-pesto-linguine-hero": {
+    "id": "dish-pesto-linguine-hero",
+    "folder": "dishes",
+    "width": 960,
+    "height": 702,
+    "lqip": "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAACwAwCdASoUAA8APwFqrE6rJiQiMAgBYCAJYgC06CB4se9BXn+OwAD92qMWx+mwtFTIKXDrB2pXMx8JybktyJVQsQ/U585tf283BFwjRb2s26nIQJSAAA==",
+    "srcSet": {
+      "480": "/assets/images/dishes/dish-pesto-linguine-hero-480.webp",
+      "960": "/assets/images/dishes/dish-pesto-linguine-hero-960.webp",
+      "1600": "/assets/images/dishes/dish-pesto-linguine-hero-1600.webp"
+    },
+    "avifSrcSet": {
+      "480": "/assets/images/dishes/dish-pesto-linguine-hero-480.avif",
+      "960": "/assets/images/dishes/dish-pesto-linguine-hero-960.avif",
+      "1600": "/assets/images/dishes/dish-pesto-linguine-hero-1600.avif"
+    },
+    "defaultSrc": "/assets/images/dishes/dish-pesto-linguine-hero-960.webp",
+    "fullBleed": false
+  },
+  "dish-pesto-linguine-topdown": {
+    "id": "dish-pesto-linguine-topdown",
+    "folder": "dishes",
+    "width": 960,
+    "height": 960,
+    "lqip": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAADwBACdASoUABQAPvVoqU6qpiOiN/VYAVAeiWQAyJgQquhBxm8L0UrBHh8NFtfRNAAA/lHtTJ8vsNgQf4SpECfsDXnwET1y2QzK2xn2b/nEKeZlVzfUgKkK5t7gUTwAAAA=",
+    "srcSet": {
+      "480": "/assets/images/dishes/dish-pesto-linguine-topdown-480.webp",
+      "960": "/assets/images/dishes/dish-pesto-linguine-topdown-960.webp",
+      "1600": "/assets/images/dishes/dish-pesto-linguine-topdown-1600.webp"
+    },
+    "avifSrcSet": {
+      "480": "/assets/images/dishes/dish-pesto-linguine-topdown-480.avif",
+      "960": "/assets/images/dishes/dish-pesto-linguine-topdown-960.avif",
+      "1600": "/assets/images/dishes/dish-pesto-linguine-topdown-1600.avif"
+    },
+    "defaultSrc": "/assets/images/dishes/dish-pesto-linguine-topdown-960.webp",
+    "fullBleed": false
+  },
+  "dish-ravioli-ricotta-hero": {
+    "id": "dish-ravioli-ricotta-hero",
+    "folder": "dishes",
+    "width": 960,
+    "height": 720,
+    "lqip": "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAAAQBACdASoUAA8APwFqrU8rJiQiMAgBYCAJQBOmUABdYkbgG325BlSEyADJRpBmqS8f99YAuvBaqo9olgcC1vMaYBhzXrNqIf+K+PPHvlJGm2uzNiaEAA==",
+    "srcSet": {
+      "480": "/assets/images/dishes/dish-ravioli-ricotta-hero-480.webp",
+      "960": "/assets/images/dishes/dish-ravioli-ricotta-hero-960.webp",
+      "1600": "/assets/images/dishes/dish-ravioli-ricotta-hero-1600.webp"
+    },
+    "avifSrcSet": {
+      "480": "/assets/images/dishes/dish-ravioli-ricotta-hero-480.avif",
+      "960": "/assets/images/dishes/dish-ravioli-ricotta-hero-960.avif",
+      "1600": "/assets/images/dishes/dish-ravioli-ricotta-hero-1600.avif"
+    },
+    "defaultSrc": "/assets/images/dishes/dish-ravioli-ricotta-hero-960.webp",
+    "fullBleed": false
+  },
+  "dish-ravioli-ricotta-topdown": {
+    "id": "dish-ravioli-ricotta-topdown",
+    "folder": "dishes",
+    "width": 960,
+    "height": 960,
+    "lqip": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAAAwBQCdASoUABQAPvlmqk6qpaOiN/VYAVAfCWIAnTMOgWzDQSfDNPKAazRTiQBIVGtSgAD+04go6BaHIlYAnb1cfWEJmLAsKTrvIkCJ1TIVgRQUIG/69aqb+rsDUR5/CAA=",
+    "srcSet": {
+      "480": "/assets/images/dishes/dish-ravioli-ricotta-topdown-480.webp",
+      "960": "/assets/images/dishes/dish-ravioli-ricotta-topdown-960.webp",
+      "1600": "/assets/images/dishes/dish-ravioli-ricotta-topdown-1600.webp"
+    },
+    "avifSrcSet": {
+      "480": "/assets/images/dishes/dish-ravioli-ricotta-topdown-480.avif",
+      "960": "/assets/images/dishes/dish-ravioli-ricotta-topdown-960.avif",
+      "1600": "/assets/images/dishes/dish-ravioli-ricotta-topdown-1600.avif"
+    },
+    "defaultSrc": "/assets/images/dishes/dish-ravioli-ricotta-topdown-960.webp",
+    "fullBleed": false
+  },
+  "dish-spaghetti-carbonara-hero": {
+    "id": "dish-spaghetti-carbonara-hero",
+    "folder": "dishes",
+    "width": 960,
+    "height": 720,
+    "lqip": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAADwAwCdASoUAA8APwFqrU8rJiQiMAgBYCAJQBOmUI4AAmdL4oHMHvJgAPhYTEKA1u8RRH1jsYJCUOzV2Zu61OJDcNjZtxZbmEPhYnh93r/i7lqHw6Fg0SmV4AA=",
+    "srcSet": {
+      "480": "/assets/images/dishes/dish-spaghetti-carbonara-hero-480.webp",
+      "960": "/assets/images/dishes/dish-spaghetti-carbonara-hero-960.webp",
+      "1600": "/assets/images/dishes/dish-spaghetti-carbonara-hero-1600.webp"
+    },
+    "avifSrcSet": {
+      "480": "/assets/images/dishes/dish-spaghetti-carbonara-hero-480.avif",
+      "960": "/assets/images/dishes/dish-spaghetti-carbonara-hero-960.avif",
+      "1600": "/assets/images/dishes/dish-spaghetti-carbonara-hero-1600.avif"
+    },
+    "defaultSrc": "/assets/images/dishes/dish-spaghetti-carbonara-hero-960.webp",
+    "fullBleed": false
+  },
+  "dish-spaghetti-carbonara-topdown": {
+    "id": "dish-spaghetti-carbonara-topdown",
+    "folder": "dishes",
+    "width": 960,
+    "height": 960,
+    "lqip": "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAADwBACdASoUABQAPwFur1ArJiQiqA1RYCAJYgCw7BI/Y+r7vlkIN5rNuafMJvb7XAAA/tXPK1tXlP0Zp0tWzjrUMc3yXoGA0u4vdYxdw6SYsILSBYEQKg1HFbLIeppfgQrvtANmAAA=",
+    "srcSet": {
+      "480": "/assets/images/dishes/dish-spaghetti-carbonara-topdown-480.webp",
+      "960": "/assets/images/dishes/dish-spaghetti-carbonara-topdown-960.webp",
+      "1600": "/assets/images/dishes/dish-spaghetti-carbonara-topdown-1600.webp"
+    },
+    "avifSrcSet": {
+      "480": "/assets/images/dishes/dish-spaghetti-carbonara-topdown-480.avif",
+      "960": "/assets/images/dishes/dish-spaghetti-carbonara-topdown-960.avif",
+      "1600": "/assets/images/dishes/dish-spaghetti-carbonara-topdown-1600.avif"
+    },
+    "defaultSrc": "/assets/images/dishes/dish-spaghetti-carbonara-topdown-960.webp",
+    "fullBleed": false
+  },
+  "dish-tagliatelle-alfredo-hero": {
+    "id": "dish-tagliatelle-alfredo-hero",
+    "folder": "dishes",
+    "width": 960,
+    "height": 720,
+    "lqip": "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAAAQBACdASoUAA8APwFqrU8rJiQiMAgBYCAJQBOmUI4AAzxLd+DM+pZ1AAD+j0d3kbAIQD+ZmK7DNzldkrh/zIzN3MkaIBkNG5K8ePcf6Cd1/ZaQT0QAAA==",
+    "srcSet": {
+      "480": "/assets/images/dishes/dish-tagliatelle-alfredo-hero-480.webp",
+      "960": "/assets/images/dishes/dish-tagliatelle-alfredo-hero-960.webp",
+      "1600": "/assets/images/dishes/dish-tagliatelle-alfredo-hero-1600.webp"
+    },
+    "avifSrcSet": {
+      "480": "/assets/images/dishes/dish-tagliatelle-alfredo-hero-480.avif",
+      "960": "/assets/images/dishes/dish-tagliatelle-alfredo-hero-960.avif",
+      "1600": "/assets/images/dishes/dish-tagliatelle-alfredo-hero-1600.avif"
+    },
+    "defaultSrc": "/assets/images/dishes/dish-tagliatelle-alfredo-hero-960.webp",
+    "fullBleed": false
+  },
+  "dish-tagliatelle-alfredo-topdown": {
+    "id": "dish-tagliatelle-alfredo-topdown",
+    "folder": "dishes",
+    "width": 960,
+    "height": 960,
+    "lqip": "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAABQBQCdASoUABQAPwFsr0+rJiQiKA1RYCAJZACdMoABgr557ynAX8UQKWPqsVop91V7MwAA/scNHTmlPbbz1LFDs9hKgi0U5Q+8Ys45pYx93wXfxIawFAVbdSzkwVXZMLqcAAAA",
+    "srcSet": {
+      "480": "/assets/images/dishes/dish-tagliatelle-alfredo-topdown-480.webp",
+      "960": "/assets/images/dishes/dish-tagliatelle-alfredo-topdown-960.webp",
+      "1600": "/assets/images/dishes/dish-tagliatelle-alfredo-topdown-1600.webp"
+    },
+    "avifSrcSet": {
+      "480": "/assets/images/dishes/dish-tagliatelle-alfredo-topdown-480.avif",
+      "960": "/assets/images/dishes/dish-tagliatelle-alfredo-topdown-960.avif",
+      "1600": "/assets/images/dishes/dish-tagliatelle-alfredo-topdown-1600.avif"
+    },
+    "defaultSrc": "/assets/images/dishes/dish-tagliatelle-alfredo-topdown-960.webp",
+    "fullBleed": false
+  },
+  "dish-truffle-fettuccine-hero": {
+    "id": "dish-truffle-fettuccine-hero",
+    "folder": "dishes",
+    "width": 960,
+    "height": 702,
+    "lqip": "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAAAwBACdASoUAA8APwFqrU6rJiQiMAgBYCAJQBOmUABwWAO3nkYc2KI2tAAA8nJt/TolQwR3RQFsBQ89qGkqrt4afDOIF/MClLcLLjBnS9ZZHwhLCwAAAA==",
+    "srcSet": {
+      "480": "/assets/images/dishes/dish-truffle-fettuccine-hero-480.webp",
+      "960": "/assets/images/dishes/dish-truffle-fettuccine-hero-960.webp",
+      "1600": "/assets/images/dishes/dish-truffle-fettuccine-hero-1600.webp"
+    },
+    "avifSrcSet": {
+      "480": "/assets/images/dishes/dish-truffle-fettuccine-hero-480.avif",
+      "960": "/assets/images/dishes/dish-truffle-fettuccine-hero-960.avif",
+      "1600": "/assets/images/dishes/dish-truffle-fettuccine-hero-1600.avif"
+    },
+    "defaultSrc": "/assets/images/dishes/dish-truffle-fettuccine-hero-960.webp",
+    "fullBleed": false
+  },
+  "dish-truffle-fettuccine-topdown": {
+    "id": "dish-truffle-fettuccine-topdown",
+    "folder": "dishes",
+    "width": 960,
+    "height": 960,
+    "lqip": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAABQBACdASoUABQAPulkp06pJiOiN/qoASAdCUATpmmIM5+B7dlgiXDtJzbYAP3Osif3MrMOM/szIh2Q3jMqKFmWnLcMW6wIS7L82SH2rbaaTJbXjKiawesMAAA=",
+    "srcSet": {
+      "480": "/assets/images/dishes/dish-truffle-fettuccine-topdown-480.webp",
+      "960": "/assets/images/dishes/dish-truffle-fettuccine-topdown-960.webp",
+      "1600": "/assets/images/dishes/dish-truffle-fettuccine-topdown-1600.webp"
+    },
+    "avifSrcSet": {
+      "480": "/assets/images/dishes/dish-truffle-fettuccine-topdown-480.avif",
+      "960": "/assets/images/dishes/dish-truffle-fettuccine-topdown-960.avif",
+      "1600": "/assets/images/dishes/dish-truffle-fettuccine-topdown-1600.avif"
+    },
+    "defaultSrc": "/assets/images/dishes/dish-truffle-fettuccine-topdown-960.webp",
+    "fullBleed": false
+  },
+  "risotto-limone": {
+    "id": "risotto-limone",
+    "folder": "dishes",
+    "width": 960,
+    "height": 960,
+    "lqip": "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAACwBACdASoUABQAPwFisE8rJSSmsBgMAWAgCWYAnTKAAB/ySNJVi+Gq93LoNXYAAP6vi9ZIua8wsCJsMaIPQ5TNPA5kZ5KtnyBc52l6RRL7fTR+NraeEVjP2a6mcxkcZVmYQgAA",
+    "srcSet": {
+      "480": "/assets/images/dishes/risotto-limone-480.webp",
+      "960": "/assets/images/dishes/risotto-limone-960.webp",
+      "1600": "/assets/images/dishes/risotto-limone-1600.webp"
+    },
+    "avifSrcSet": {
+      "480": "/assets/images/dishes/risotto-limone-480.avif",
+      "960": "/assets/images/dishes/risotto-limone-960.avif",
+      "1600": "/assets/images/dishes/risotto-limone-1600.avif"
+    },
+    "defaultSrc": "/assets/images/dishes/risotto-limone-960.webp",
+    "fullBleed": false
+  },
+  "risotto-milanese": {
+    "id": "risotto-milanese",
+    "folder": "dishes",
+    "width": 960,
+    "height": 960,
+    "lqip": "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAAAQBQCdASoUABQAPwF4tFQrJyUjKAgBYCAJaGHgTLZwmAANtJthmUjo1429KGPtKzYAAP7gj5D3+pduZVTA7iKo7NC+kP+/8cJ052AoPru29+r/4sTDoR0JVK5zxPq4sXMTo671auTedGCkMlwgHfAgAOxgAA==",
+    "srcSet": {
+      "480": "/assets/images/dishes/risotto-milanese-480.webp",
+      "960": "/assets/images/dishes/risotto-milanese-960.webp",
+      "1600": "/assets/images/dishes/risotto-milanese-1600.webp"
+    },
+    "avifSrcSet": {
+      "480": "/assets/images/dishes/risotto-milanese-480.avif",
+      "960": "/assets/images/dishes/risotto-milanese-960.avif",
+      "1600": "/assets/images/dishes/risotto-milanese-1600.avif"
+    },
+    "defaultSrc": "/assets/images/dishes/risotto-milanese-960.webp",
+    "fullBleed": false
+  },
+  "risotto-porcini": {
+    "id": "risotto-porcini",
+    "folder": "dishes",
+    "width": 960,
+    "height": 960,
+    "lqip": "data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAADwBACdASoUABQAPwF4s1OrJySiqAgBYCAJQBYj0I4AAiqQViAQTmpBEoVidGIMN8gA/l+4ujjvBNKFsN9ceKLbwR/P782ZRFFCDjwDsaP07ZwbMlWTvAPfRRE+VACQqWkAAA==",
+    "srcSet": {
+      "480": "/assets/images/dishes/risotto-porcini-480.webp",
+      "960": "/assets/images/dishes/risotto-porcini-960.webp",
+      "1600": "/assets/images/dishes/risotto-porcini-1600.webp"
+    },
+    "avifSrcSet": {
+      "480": "/assets/images/dishes/risotto-porcini-480.avif",
+      "960": "/assets/images/dishes/risotto-porcini-960.avif",
+      "1600": "/assets/images/dishes/risotto-porcini-1600.avif"
+    },
+    "defaultSrc": "/assets/images/dishes/risotto-porcini-960.webp",
+    "fullBleed": false
+  },
+  "side-broccolini": {
+    "id": "side-broccolini",
+    "folder": "dishes",
+    "width": 960,
+    "height": 798,
+    "lqip": "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAABQBACdASoUABEAPwFqsE8rJiUjKA1RYCAJYwAAE9cUNmkCemm1dfn5vJsgAP6YDVr4nKwwv7nRYo/d/9/ZAP+5uv87hAy408/azZo8LWUlO18Mycn4aYl9EIamAAAA",
+    "srcSet": {
+      "480": "/assets/images/dishes/side-broccolini-480.webp",
+      "960": "/assets/images/dishes/side-broccolini-960.webp",
+      "1600": "/assets/images/dishes/side-broccolini-1600.webp"
+    },
+    "avifSrcSet": {
+      "480": "/assets/images/dishes/side-broccolini-480.avif",
+      "960": "/assets/images/dishes/side-broccolini-960.avif",
+      "1600": "/assets/images/dishes/side-broccolini-1600.avif"
+    },
+    "defaultSrc": "/assets/images/dishes/side-broccolini-960.webp",
+    "fullBleed": false
+  },
+  "side-olives-grissini": {
+    "id": "side-olives-grissini",
+    "folder": "dishes",
+    "width": 960,
+    "height": 934,
+    "lqip": "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAADwBACdASoUABMAPwFyrlErJyQiqA1RYCAJZQCdMw6BxVrIOiQ09l07B0WQLP6tGIAA/ZjEgFtEvMj4d/dFStyYTOulQ7kZ2PO0ugpP+WOIgNY8Opj6CGg3a/4FgAAA",
+    "srcSet": {
+      "480": "/assets/images/dishes/side-olives-grissini-480.webp",
+      "960": "/assets/images/dishes/side-olives-grissini-960.webp",
+      "1600": "/assets/images/dishes/side-olives-grissini-1600.webp"
+    },
+    "avifSrcSet": {
+      "480": "/assets/images/dishes/side-olives-grissini-480.avif",
+      "960": "/assets/images/dishes/side-olives-grissini-960.avif",
+      "1600": "/assets/images/dishes/side-olives-grissini-1600.avif"
+    },
+    "defaultSrc": "/assets/images/dishes/side-olives-grissini-960.webp",
+    "fullBleed": false
+  },
+  "side-polenta-fries": {
+    "id": "side-polenta-fries",
+    "folder": "dishes",
+    "width": 960,
+    "height": 798,
+    "lqip": "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAACwBACdASoUABEAPwFsrlArJiQiqA1RYCAJQBdgAWtsrSeuvQp5Gc5j+aecuzsIAPnVoNhqLYiRh8IIY7QeT6Um4uG1ueH0ru/sLBbkgAZiah8p3RYnF21Iso3wW+rwCwhPdQAA",
+    "srcSet": {
+      "480": "/assets/images/dishes/side-polenta-fries-480.webp",
+      "960": "/assets/images/dishes/side-polenta-fries-960.webp",
+      "1600": "/assets/images/dishes/side-polenta-fries-1600.webp"
+    },
+    "avifSrcSet": {
+      "480": "/assets/images/dishes/side-polenta-fries-480.avif",
+      "960": "/assets/images/dishes/side-polenta-fries-960.avif",
+      "1600": "/assets/images/dishes/side-polenta-fries-1600.avif"
+    },
+    "defaultSrc": "/assets/images/dishes/side-polenta-fries-960.webp",
+    "fullBleed": false
+  },
+  "drink-blood-orange-soda": {
+    "id": "drink-blood-orange-soda",
+    "folder": "drinks",
+    "width": 960,
+    "height": 752,
+    "lqip": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAADQAwCdASoUABAAPwForE6rJaQiMAgBYCAJZgCdAB2OsWGiEm2cbAAA/tlrku2jydJB+jR6YN/J/fbiY9n2wlaK6q9EvsoEUT1aTVbuubf12a4BekwC8AAA",
+    "srcSet": {
+      "480": "/assets/images/drinks/drink-blood-orange-soda-480.webp",
+      "960": "/assets/images/drinks/drink-blood-orange-soda-960.webp",
+      "1600": "/assets/images/drinks/drink-blood-orange-soda-1600.webp"
+    },
+    "avifSrcSet": {
+      "480": "/assets/images/drinks/drink-blood-orange-soda-480.avif",
+      "960": "/assets/images/drinks/drink-blood-orange-soda-960.avif",
+      "1600": "/assets/images/drinks/drink-blood-orange-soda-1600.avif"
+    },
+    "defaultSrc": "/assets/images/drinks/drink-blood-orange-soda-960.webp",
+    "fullBleed": false
+  },
+  "drink-cappuccino": {
+    "id": "drink-cappuccino",
+    "folder": "drinks",
+    "width": 960,
+    "height": 1081,
+    "lqip": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAACQBACdASoUABcAPwFyslGrJqSiqAqpYCAJZQC/7A7oG1rIjp/pZLAMOIWG1AAA/gRzkwTAKiilDk/WP/lmE8qwgGpSF3MAqVYqhZr/ZlhqRSLxb01gnHqAAAA=",
+    "srcSet": {
+      "480": "/assets/images/drinks/drink-cappuccino-480.webp",
+      "960": "/assets/images/drinks/drink-cappuccino-960.webp",
+      "1600": "/assets/images/drinks/drink-cappuccino-1600.webp"
+    },
+    "avifSrcSet": {
+      "480": "/assets/images/drinks/drink-cappuccino-480.avif",
+      "960": "/assets/images/drinks/drink-cappuccino-960.avif",
+      "1600": "/assets/images/drinks/drink-cappuccino-1600.avif"
+    },
+    "defaultSrc": "/assets/images/drinks/drink-cappuccino-960.webp",
+    "fullBleed": false
+  },
+  "drink-cioccolato-calda": {
+    "id": "drink-cioccolato-calda",
+    "folder": "drinks",
+    "width": 960,
+    "height": 1215,
+    "lqip": "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAACwAwCdASoUABoAPwFsrU6rJiQiMAgBYCAJZwDA3CHfd+D/retzYAD+6MbhXMNgrH12RrMZ+y21xciyInQAAA==",
+    "srcSet": {
+      "480": "/assets/images/drinks/drink-cioccolato-calda-480.webp",
+      "960": "/assets/images/drinks/drink-cioccolato-calda-960.webp",
+      "1600": "/assets/images/drinks/drink-cioccolato-calda-1600.webp"
+    },
+    "avifSrcSet": {
+      "480": "/assets/images/drinks/drink-cioccolato-calda-480.avif",
+      "960": "/assets/images/drinks/drink-cioccolato-calda-960.avif",
+      "1600": "/assets/images/drinks/drink-cioccolato-calda-1600.avif"
+    },
+    "defaultSrc": "/assets/images/drinks/drink-cioccolato-calda-960.webp",
+    "fullBleed": false
+  },
+  "drink-espresso-romano": {
+    "id": "drink-espresso-romano",
+    "folder": "drinks",
+    "width": 960,
+    "height": 926,
+    "lqip": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAABwBACdASoUABMAPvVop06qpiOiMAwBUB6JZQDA3BrbyfgDntsMxCWX7JYKAAD9H4s/pS6onp9xGGjUJuwp9C7HaaLsLfNu85ASmmLeD4AAAA==",
+    "srcSet": {
+      "480": "/assets/images/drinks/drink-espresso-romano-480.webp",
+      "960": "/assets/images/drinks/drink-espresso-romano-960.webp",
+      "1600": "/assets/images/drinks/drink-espresso-romano-1600.webp"
+    },
+    "avifSrcSet": {
+      "480": "/assets/images/drinks/drink-espresso-romano-480.avif",
+      "960": "/assets/images/drinks/drink-espresso-romano-960.avif",
+      "1600": "/assets/images/drinks/drink-espresso-romano-1600.avif"
+    },
+    "defaultSrc": "/assets/images/drinks/drink-espresso-romano-960.webp",
+    "fullBleed": false
+  },
+  "drink-iced-shakerato": {
+    "id": "drink-iced-shakerato",
+    "folder": "drinks",
+    "width": 960,
+    "height": 1180,
+    "lqip": "data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAADQBACdASoUABkAPwFurk8rJqQiMAgBYCAJYwCnFCIBa9r6g4CDeC/WdKqgde44AAD+IkOhsxDuhqEtd1xL3ZEj+yqkh0HfENNepI+WU6OAIz5U2mkCvJiQDVQ2VL5g7R2ZTC6qAercpnfs0AA=",
+    "srcSet": {
+      "480": "/assets/images/drinks/drink-iced-shakerato-480.webp",
+      "960": "/assets/images/drinks/drink-iced-shakerato-960.webp",
+      "1600": "/assets/images/drinks/drink-iced-shakerato-1600.webp"
+    },
+    "avifSrcSet": {
+      "480": "/assets/images/drinks/drink-iced-shakerato-480.avif",
+      "960": "/assets/images/drinks/drink-iced-shakerato-960.avif",
+      "1600": "/assets/images/drinks/drink-iced-shakerato-1600.avif"
+    },
+    "defaultSrc": "/assets/images/drinks/drink-iced-shakerato-960.webp",
+    "fullBleed": false
+  },
+  "drink-lemon-basil-cooler": {
+    "id": "drink-lemon-basil-cooler",
+    "folder": "drinks",
+    "width": 960,
+    "height": 1439,
+    "lqip": "data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAACQBQCdASoUAB4APwFssFErJaSisBgIAWAgCUATpfXgGjvxBRxqTVSGiExfkScemU2afJ30AAD+FiocAsEoWXvTRWnziTV02nrVJZNZEpVVTH+q5+blZmgNNgU9ANxsAbQ3muiyL7E8Aax654jiKC9/VTIyvdzTIoKVYAAA",
+    "srcSet": {
+      "480": "/assets/images/drinks/drink-lemon-basil-cooler-480.webp",
+      "960": "/assets/images/drinks/drink-lemon-basil-cooler-960.webp",
+      "1600": "/assets/images/drinks/drink-lemon-basil-cooler-1600.webp"
+    },
+    "avifSrcSet": {
+      "480": "/assets/images/drinks/drink-lemon-basil-cooler-480.avif",
+      "960": "/assets/images/drinks/drink-lemon-basil-cooler-960.avif",
+      "1600": "/assets/images/drinks/drink-lemon-basil-cooler-1600.avif"
+    },
+    "defaultSrc": "/assets/images/drinks/drink-lemon-basil-cooler-960.webp",
+    "fullBleed": false
+  },
+  "drink-peach-spritz": {
+    "id": "drink-peach-spritz",
+    "folder": "drinks",
+    "width": 960,
+    "height": 1079,
+    "lqip": "data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAADwBACdASoUABcAPwFosFErJSSisBgIAWAgCWMAtOgM9DuE1ULF4efbvrfe9jOr74AA/uNoIWr54KC18ydYy4XsqVuvuIxqGI8M6xgZBejJ3QXPj1dULwDnUFS2JZ0w+tlclNc/ldgLvCbRaI6pBAlgAAA=",
+    "srcSet": {
+      "480": "/assets/images/drinks/drink-peach-spritz-480.webp",
+      "960": "/assets/images/drinks/drink-peach-spritz-960.webp",
+      "1600": "/assets/images/drinks/drink-peach-spritz-1600.webp"
+    },
+    "avifSrcSet": {
+      "480": "/assets/images/drinks/drink-peach-spritz-480.avif",
+      "960": "/assets/images/drinks/drink-peach-spritz-960.avif",
+      "1600": "/assets/images/drinks/drink-peach-spritz-1600.avif"
+    },
+    "defaultSrc": "/assets/images/drinks/drink-peach-spritz-960.webp",
+    "fullBleed": false
+  },
+  "drink-pomegranate-sage": {
+    "id": "drink-pomegranate-sage",
+    "folder": "drinks",
+    "width": 960,
+    "height": 1216,
+    "lqip": "data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAACwBACdASoUABkAPwFysFIrJqS3KAqq4CAJYgC1G2QBqJRzzTmWth+WOKfiYPEAAP7Lg203JECJFLGfhtj5HVMaBBJk9hM2YnwBoKLQx2m5Q0cVX+qa3un+eS2PDDHwB/k8dQ5fl4lpTVWAAAA=",
+    "srcSet": {
+      "480": "/assets/images/drinks/drink-pomegranate-sage-480.webp",
+      "960": "/assets/images/drinks/drink-pomegranate-sage-960.webp",
+      "1600": "/assets/images/drinks/drink-pomegranate-sage-1600.webp"
+    },
+    "avifSrcSet": {
+      "480": "/assets/images/drinks/drink-pomegranate-sage-480.avif",
+      "960": "/assets/images/drinks/drink-pomegranate-sage-960.avif",
+      "1600": "/assets/images/drinks/drink-pomegranate-sage-1600.avif"
+    },
+    "defaultSrc": "/assets/images/drinks/drink-pomegranate-sage-960.webp",
+    "fullBleed": false
+  },
+  "drink-strawberry-hibiscus": {
+    "id": "drink-strawberry-hibiscus",
+    "folder": "drinks",
+    "width": 960,
+    "height": 1007,
+    "lqip": "data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAAAwBQCdASoUABUAPwFurlCrJiQiqA1RYCAJYgCdM0LBqhIoSXkKvOvIWNMS1mdUyYYgAAD+FIy1SZAzh4twBEyuAv58I1w+5TyzDW/Upd+QzLN+RCx5wpp12gkTUZm5Rf1GR/80yaPcVDEcDnl45Zp6JGH4owAA",
+    "srcSet": {
+      "480": "/assets/images/drinks/drink-strawberry-hibiscus-480.webp",
+      "960": "/assets/images/drinks/drink-strawberry-hibiscus-960.webp",
+      "1600": "/assets/images/drinks/drink-strawberry-hibiscus-1600.webp"
+    },
+    "avifSrcSet": {
+      "480": "/assets/images/drinks/drink-strawberry-hibiscus-480.avif",
+      "960": "/assets/images/drinks/drink-strawberry-hibiscus-960.avif",
+      "1600": "/assets/images/drinks/drink-strawberry-hibiscus-1600.avif"
+    },
+    "defaultSrc": "/assets/images/drinks/drink-strawberry-hibiscus-960.webp",
+    "fullBleed": false
+  },
+  "hero-table-surface": {
+    "id": "hero-table-surface",
+    "folder": "hero",
+    "width": 1600,
+    "height": 900,
+    "lqip": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAACQAwCdASoUAAsAPwFqrU8rJiQiMAgBYCAJYwCsAB3+qAPPiqyAAPCW6eAgRY7hI3MU9wtzk/S7snel+wXTReO5ukAAAA==",
+    "srcSet": {
+      "480": "/assets/images/hero/hero-table-surface-480.webp",
+      "960": "/assets/images/hero/hero-table-surface-960.webp",
+      "1600": "/assets/images/hero/hero-table-surface-1600.webp",
+      "2400": "/assets/images/hero/hero-table-surface-2400.webp"
+    },
+    "avifSrcSet": {
+      "480": "/assets/images/hero/hero-table-surface-480.avif",
+      "960": "/assets/images/hero/hero-table-surface-960.avif",
+      "1600": "/assets/images/hero/hero-table-surface-1600.avif",
+      "2400": "/assets/images/hero/hero-table-surface-2400.avif"
+    },
+    "defaultSrc": "/assets/images/hero/hero-table-surface-960.webp",
+    "fullBleed": true
+  },
+  "ingredient-basil": {
+    "id": "ingredient-basil",
+    "folder": "ingredients",
+    "width": 960,
+    "height": 960,
+    "lqip": "data:image/webp;base64,UklGRrgBAABXRUJQVlA4WAoAAAAQAAAAEwAAEwAAQUxQSAQBAAANmTJE9D80sJVtb9vsvXv/l7j33k6u4RPdrT5+HQUsfndX/JCjgLM6TMQETMBAZA7iGZwAiXo5ZBj3HVM7FevgiDbdAV/GMRJr0NooPeyI13HKDDJotUHmzEqbKmkju1C/ZcceTJuV3g6ZxCttdbtaVag0TGlty9sAQCD53xmEt7tRm5JTAqD4OIeAczaBuRAAS+G1lYCoWqGlABDmLKAAnLJdKhWAN7YZBdCEEAACklI7mFNR8TGaEwB0roxFSE7z2C5iA1ctpYdm89rlvL5bsgpX6Szf89lsRrm+W9RDdryOVeOzHVB89XwNatuqzzTpbt4yQW2qXVdObAtRLyFBtEVkA1ZQOCCOAAAAMAQAnQEqFAAUAD8BZK9OqyUkojAYDAFgIAlsDbAFRvq2L4AA+rw9vcMAAPcNvuszgnAM+kZj7fb0y5e7cG2PZy1tYJ9SR0gQEcS2Snn5yTW+3T5fMPDETquE7Qf/ydjItzK7keYevhPTc+y4Hj4Cw3ac4i0padjIHfpERXrYvmogejYLNCS7Wf9LSGkAAA==",
+    "srcSet": {
+      "480": "/assets/images/ingredients/ingredient-basil-480.webp"
+    },
+    "avifSrcSet": {
+      "480": "/assets/images/ingredients/ingredient-basil-480.avif"
+    },
+    "defaultSrc": "/assets/images/ingredients/ingredient-basil-480.webp",
+    "fullBleed": false
+  },
+  "ingredient-parmesan": {
+    "id": "ingredient-parmesan",
+    "folder": "ingredients",
+    "width": 960,
+    "height": 960,
+    "lqip": "data:image/webp;base64,UklGRvwBAABXRUJQVlA4WAoAAAAQAAAAEwAAEwAAQUxQSCABAAABmTJE9D8AMbZtpdV5TnD50n938eDwhBcDaoiYAIVt2yBjhjcQ1kgR4MET7CMjKJSlLbxdIJRMSZo8dAxvj7nYvz8h7eaioS22QIVKlYjALWpnd1uiAoUCN3NCKaZ1cTfzVjEh9yPU6yyUUklondW0JwCgYpWcc+c8UaFKiapd9JzVxALXsZ4AmFApYd00LCCEREEZjZ4AgGBCCWbQ04CJVFLW1fZLgfEsj2BSFaWzWgdPC20GBxIFjCR5mvFEwJNn9R56QiVEPHlaZ8TEIgLhzGp3tadCjgFwGkcPUPoTexrc3PWoTIIDgMXg5mKk5GJOo6YFCgfU+qFJo9ZxYGFRsZRAAKzIs1oXVwOIlAIU7KBntK46XEIgAPZpZjDUlgFWUDggtgAAAFAFAJ0BKhQAFAA/AXKtUKsnJCKwGAgBYCAJbACdMoR/UdBMg8M6Ee+DPOUB+DhJwya+4AD+5yNZsLCkkjLnN4ki5tx2E/y63FSrbFIrDzFzDyjMLPPA991BKj0VrY5bdF7FEJ+/xp2H/4AtlW6cPtjiH4E7dipL/yoTedUa/G6IK4foW9aGdmnkdcaTVfDRQgMAbTElxq4fMn0M+78+rmtGrh71en4//URl1lfH7i260EZUsAAA",
+    "srcSet": {
+      "480": "/assets/images/ingredients/ingredient-parmesan-480.webp"
+    },
+    "avifSrcSet": {
+      "480": "/assets/images/ingredients/ingredient-parmesan-480.avif"
+    },
+    "defaultSrc": "/assets/images/ingredients/ingredient-parmesan-480.webp",
+    "fullBleed": false
+  },
+  "ingredient-pepper": {
+    "id": "ingredient-pepper",
+    "folder": "ingredients",
+    "width": 960,
+    "height": 960,
+    "lqip": "data:image/webp;base64,UklGRgwBAABXRUJQVlA4WAoAAAAQAAAAEwAAEwAAQUxQSKgAAAABmTJE9D/gMJJs0zrn6tn8+WdnPePcbwcQMQETAMGfRNorCCCEACHPIEkSGI4jnc5Ee4AkT8TFcVxvbaNFHjC2zEKAI5PK0kqFaHcQMkVSHtA6Omp0Jhp4yADJJDVWKoJDAfc10Kt0LB6yU7OEhAdA6xycMBHLaCBZnhmc7A0Ek8FgUtATs9be2gkXSHkk5gkyqi1tkIhPQOBZ0qtUNIVB4Hkym2jgPwJWUDggPgAAABADAJ0BKhQAFAA+/WKsTqslJCI39VgBYB+JaQAAO7dUQAD+7y/ey8au43/GsSls3x5o2azztfStzw8srMAA",
+    "srcSet": {
+      "480": "/assets/images/ingredients/ingredient-pepper-480.webp"
+    },
+    "avifSrcSet": {
+      "480": "/assets/images/ingredients/ingredient-pepper-480.avif"
+    },
+    "defaultSrc": "/assets/images/ingredients/ingredient-pepper-480.webp",
+    "fullBleed": false
+  },
+  "ingredient-tomato": {
+    "id": "ingredient-tomato",
+    "folder": "ingredients",
+    "width": 960,
+    "height": 960,
+    "lqip": "data:image/webp;base64,UklGRswBAABXRUJQVlA4WAoAAAAQAAAAEwAAEwAAQUxQSOsAAAANmTJE9D80kFRbb/P0XmbZ//p67z1xgezgKb3o8XlksPhSRkLwjwKfwCMTMQETMBYPOu4Gr1FZhxRMuaQXFDVJnRA0nplGBcuISUzmzx26khhQ8YRg3k5leCZlIYQscZBu3qwTXXzKKJnhuvfuv18AbBOXCgyIx4Zhngqb/O5UCQDOrPsGM5vmiFcUXUSfCJgwzaErqGkKAQCiNiOKFaKkp6Cmai722SsAiLnwnc3MpebbOxRTjG0zCiLsl6zahyJdHoY2/Kn0qVvDEoQpuf2XcyGviGuIcuqUFD2Qh5aopubkTDpBbUKTQlEJAFZQOCC6AAAAkAQAnQEqFAAUAD8BcK1QqyYkIqgNUWAgCWwAnSDJMKu8pEQWCQ1Ah5U9xerAAK0Valvm/H4OS0VjCD95TnGwQuUDr/DsZEcbb3Uy/z+mt6Nlx/5L7l5H4eetcfLIufH1rr6ojV5DdKpuEjJXBbLgiD173is8vJ5zRngQqGl5j98+GORl/rr9Io+pcJZD3wQH3oSFZiofxnfDpQw4J/xO12qJh9Bq+Pk1t/M7+TdLG0UX8yYictCQYAAA",
+    "srcSet": {
+      "480": "/assets/images/ingredients/ingredient-tomato-480.webp"
+    },
+    "avifSrcSet": {
+      "480": "/assets/images/ingredients/ingredient-tomato-480.avif"
+    },
+    "defaultSrc": "/assets/images/ingredients/ingredient-tomato-480.webp",
+    "fullBleed": false
+  },
+  "interior-chefs-counter": {
+    "id": "interior-chefs-counter",
+    "folder": "interiors",
+    "width": 960,
+    "height": 644,
+    "lqip": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAABQAwCdASoUAA0APwFqrU8rJiQiMAgBYCAJQBOgAGY3HOzeWADMHS4vXTg8ET4f0HColEGgiD8HxaDp6MukIbsLWCISq746EsTTf5EjgAA=",
+    "srcSet": {
+      "480": "/assets/images/interiors/interior-chefs-counter-480.webp",
+      "960": "/assets/images/interiors/interior-chefs-counter-960.webp",
+      "1600": "/assets/images/interiors/interior-chefs-counter-1600.webp"
+    },
+    "avifSrcSet": {
+      "480": "/assets/images/interiors/interior-chefs-counter-480.avif",
+      "960": "/assets/images/interiors/interior-chefs-counter-960.avif",
+      "1600": "/assets/images/interiors/interior-chefs-counter-1600.avif"
+    },
+    "defaultSrc": "/assets/images/interiors/interior-chefs-counter-960.webp",
+    "fullBleed": false
+  },
+  "interior-evening-lighting": {
+    "id": "interior-evening-lighting",
+    "folder": "interiors",
+    "width": 960,
+    "height": 704,
+    "lqip": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAADwAwCdASoUAA8APwFqrU6rJiQiMAgBYCAJQBOmUI4ABH0xyzn6geXgAP1vKjYnXKguaYd/UGw0CRTZchuGfHETaDpBGTqUkn8EznmiFW3HASOLwAA=",
+    "srcSet": {
+      "480": "/assets/images/interiors/interior-evening-lighting-480.webp",
+      "960": "/assets/images/interiors/interior-evening-lighting-960.webp",
+      "1600": "/assets/images/interiors/interior-evening-lighting-1600.webp"
+    },
+    "avifSrcSet": {
+      "480": "/assets/images/interiors/interior-evening-lighting-480.avif",
+      "960": "/assets/images/interiors/interior-evening-lighting-960.avif",
+      "1600": "/assets/images/interiors/interior-evening-lighting-1600.avif"
+    },
+    "defaultSrc": "/assets/images/interiors/interior-evening-lighting-960.webp",
+    "fullBleed": false
+  },
+  "interior-family-table": {
+    "id": "interior-family-table",
+    "folder": "interiors",
+    "width": 960,
+    "height": 594,
+    "lqip": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAABwAwCdASoUAAwAPwFqrk8rJiQiMAgBYCAJYwCdMoAC48p96AAA+c1cXfaLorF3f/luutnG0l5ZO+pL62D/HRySryygClvHQAA=",
+    "srcSet": {
+      "480": "/assets/images/interiors/interior-family-table-480.webp",
+      "960": "/assets/images/interiors/interior-family-table-960.webp",
+      "1600": "/assets/images/interiors/interior-family-table-1600.webp"
+    },
+    "avifSrcSet": {
+      "480": "/assets/images/interiors/interior-family-table-480.avif",
+      "960": "/assets/images/interiors/interior-family-table-960.avif",
+      "1600": "/assets/images/interiors/interior-family-table-1600.avif"
+    },
+    "defaultSrc": "/assets/images/interiors/interior-family-table-960.webp",
+    "fullBleed": false
+  },
+  "interior-intimate-table": {
+    "id": "interior-intimate-table",
+    "folder": "interiors",
+    "width": 960,
+    "height": 673,
+    "lqip": "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAACwAwCdASoUAA4APwFqrE6rJiQiMAgBYCAJYgCdMoAA+wWBEB1z4AD6YCM91YmdQg4ZCZJmr9prRE/GjatzvLR9jb+mvsQIA7p1H16vcYWVusZP+gAAAA==",
+    "srcSet": {
+      "480": "/assets/images/interiors/interior-intimate-table-480.webp",
+      "960": "/assets/images/interiors/interior-intimate-table-960.webp",
+      "1600": "/assets/images/interiors/interior-intimate-table-1600.webp"
+    },
+    "avifSrcSet": {
+      "480": "/assets/images/interiors/interior-intimate-table-480.avif",
+      "960": "/assets/images/interiors/interior-intimate-table-960.avif",
+      "1600": "/assets/images/interiors/interior-intimate-table-1600.avif"
+    },
+    "defaultSrc": "/assets/images/interiors/interior-intimate-table-960.webp",
+    "fullBleed": false
+  },
+  "interior-window-seating": {
+    "id": "interior-window-seating",
+    "folder": "interiors",
+    "width": 960,
+    "height": 673,
+    "lqip": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAAAwBACdASoUAA4APwFqrU8rJiQiMAgBYCAJYgCdMoR3AB/4OTVq+jofZ8AA/rDL/rPTk6aOKrCPcB+WnxJGe1M9PAPMhs688iZo7bcIiDXcDHq9X97MgAAA",
+    "srcSet": {
+      "480": "/assets/images/interiors/interior-window-seating-480.webp",
+      "960": "/assets/images/interiors/interior-window-seating-960.webp",
+      "1600": "/assets/images/interiors/interior-window-seating-1600.webp"
+    },
+    "avifSrcSet": {
+      "480": "/assets/images/interiors/interior-window-seating-480.avif",
+      "960": "/assets/images/interiors/interior-window-seating-960.avif",
+      "1600": "/assets/images/interiors/interior-window-seating-1600.avif"
+    },
+    "defaultSrc": "/assets/images/interiors/interior-window-seating-960.webp",
+    "fullBleed": false
+  },
+  "kitchen-dough": {
+    "id": "kitchen-dough",
+    "folder": "kitchen",
+    "width": 1600,
+    "height": 1145,
+    "lqip": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAABwBACdASoUAA4APwFsrU8rJiQiMAgBYCAJagCdMoR3ACx8KsD4gK/2dFHUgAD41RIAvVPP92m+U5RMVjiZ2qzpxBDayKSb3O1jBD2xPlLCmWIs39MXQAAA",
+    "srcSet": {
+      "480": "/assets/images/kitchen/kitchen-dough-480.webp",
+      "960": "/assets/images/kitchen/kitchen-dough-960.webp",
+      "1600": "/assets/images/kitchen/kitchen-dough-1600.webp",
+      "2400": "/assets/images/kitchen/kitchen-dough-2400.webp"
+    },
+    "avifSrcSet": {
+      "480": "/assets/images/kitchen/kitchen-dough-480.avif",
+      "960": "/assets/images/kitchen/kitchen-dough-960.avif",
+      "1600": "/assets/images/kitchen/kitchen-dough-1600.avif",
+      "2400": "/assets/images/kitchen/kitchen-dough-2400.avif"
+    },
+    "defaultSrc": "/assets/images/kitchen/kitchen-dough-960.webp",
+    "fullBleed": true
+  },
+  "kitchen-flour-surface": {
+    "id": "kitchen-flour-surface",
+    "folder": "kitchen",
+    "width": 1600,
+    "height": 1238,
+    "lqip": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAADQAwCdASoUAA8APwFqrU8rJiQiMAgBYCAJQBOgBA8eK8roHV0VG4AA4A7mqOyDFzv9A4W86CbtRWK2IKhQdahrhKSdM9VNHeKmPwn+YBwaQAAA",
+    "srcSet": {
+      "480": "/assets/images/kitchen/kitchen-flour-surface-480.webp",
+      "960": "/assets/images/kitchen/kitchen-flour-surface-960.webp",
+      "1600": "/assets/images/kitchen/kitchen-flour-surface-1600.webp",
+      "2400": "/assets/images/kitchen/kitchen-flour-surface-2400.webp"
+    },
+    "avifSrcSet": {
+      "480": "/assets/images/kitchen/kitchen-flour-surface-480.avif",
+      "960": "/assets/images/kitchen/kitchen-flour-surface-960.avif",
+      "1600": "/assets/images/kitchen/kitchen-flour-surface-1600.avif",
+      "2400": "/assets/images/kitchen/kitchen-flour-surface-2400.avif"
+    },
+    "defaultSrc": "/assets/images/kitchen/kitchen-flour-surface-960.webp",
+    "fullBleed": true
+  },
+  "kitchen-ingredients": {
+    "id": "kitchen-ingredients",
+    "folder": "kitchen",
+    "width": 1600,
+    "height": 1394,
+    "lqip": "data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAADwBACdASoUABIAPwFsr0+rJaQiKA1RYCAJQBOmW+AkBgIZz3pFGgxAMka5GPXfwQAA3/JNKw8xeqaaZYAsbR5ZLKHrQfa6/5yksZbLTIS/0+oA5EeDjevTMQVDnCm5zXSWZRrF4zFDsHvAAAA=",
+    "srcSet": {
+      "480": "/assets/images/kitchen/kitchen-ingredients-480.webp",
+      "960": "/assets/images/kitchen/kitchen-ingredients-960.webp",
+      "1600": "/assets/images/kitchen/kitchen-ingredients-1600.webp",
+      "2400": "/assets/images/kitchen/kitchen-ingredients-2400.webp"
+    },
+    "avifSrcSet": {
+      "480": "/assets/images/kitchen/kitchen-ingredients-480.avif",
+      "960": "/assets/images/kitchen/kitchen-ingredients-960.avif",
+      "1600": "/assets/images/kitchen/kitchen-ingredients-1600.avif",
+      "2400": "/assets/images/kitchen/kitchen-ingredients-2400.avif"
+    },
+    "defaultSrc": "/assets/images/kitchen/kitchen-ingredients-960.webp",
+    "fullBleed": true
+  },
+  "kitchen-plating": {
+    "id": "kitchen-plating",
+    "folder": "kitchen",
+    "width": 1600,
+    "height": 1200,
+    "lqip": "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAACQBACdASoUAA8APwFqrU8rJiQiMAgBYCAJYgCdMoRwACUVA8u1GaYTg68BSwAA/ZcnYxKhtr3QWJzOjYbKK/XvZvOoxDuqseAnwjAGjlpfVJoWyT2gAJzWz66uAAAA",
+    "srcSet": {
+      "480": "/assets/images/kitchen/kitchen-plating-480.webp",
+      "960": "/assets/images/kitchen/kitchen-plating-960.webp",
+      "1600": "/assets/images/kitchen/kitchen-plating-1600.webp",
+      "2400": "/assets/images/kitchen/kitchen-plating-2400.webp"
+    },
+    "avifSrcSet": {
+      "480": "/assets/images/kitchen/kitchen-plating-480.avif",
+      "960": "/assets/images/kitchen/kitchen-plating-960.avif",
+      "1600": "/assets/images/kitchen/kitchen-plating-1600.avif",
+      "2400": "/assets/images/kitchen/kitchen-plating-2400.avif"
+    },
+    "defaultSrc": "/assets/images/kitchen/kitchen-plating-960.webp",
+    "fullBleed": true
+  },
+  "kitchen-sauce": {
+    "id": "kitchen-sauce",
+    "folder": "kitchen",
+    "width": 1600,
+    "height": 1600,
+    "lqip": "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAAAwBQCdASoUABQAPwF6tFQrJ6UjKAgBYCAJbACxHoR00A/5AqyJwcyEHxmELuWekvOLgAD4QO9YWdRxq5g1Wibz5TDFAo1Szadk2JHIYWNsQe3bkaCAU4ECM2YgV0l8t8TS0JS3z/ljSJIFkprm/xIuokAAAA==",
+    "srcSet": {
+      "480": "/assets/images/kitchen/kitchen-sauce-480.webp",
+      "960": "/assets/images/kitchen/kitchen-sauce-960.webp",
+      "1600": "/assets/images/kitchen/kitchen-sauce-1600.webp",
+      "2400": "/assets/images/kitchen/kitchen-sauce-2400.webp"
+    },
+    "avifSrcSet": {
+      "480": "/assets/images/kitchen/kitchen-sauce-480.avif",
+      "960": "/assets/images/kitchen/kitchen-sauce-960.avif",
+      "1600": "/assets/images/kitchen/kitchen-sauce-1600.avif",
+      "2400": "/assets/images/kitchen/kitchen-sauce-2400.avif"
+    },
+    "defaultSrc": "/assets/images/kitchen/kitchen-sauce-960.webp",
+    "fullBleed": true
+  },
+  "kitchen-shaping": {
+    "id": "kitchen-shaping",
+    "folder": "kitchen",
+    "width": 1600,
+    "height": 1600,
+    "lqip": "data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAABQBQCdASoUABQAPwF4tFOrJyUiqAgBYCAJZACdMoSEIBY/+d4pnt9R2q7oMa2zbJKIh4AA9zojbPzdBSKpQkwa0VViSEJEJC7/eRzATOhJ1+gUOEwEWT5MHIlThAG+wxex3jWqyUfAG2z8AAA=",
+    "srcSet": {
+      "480": "/assets/images/kitchen/kitchen-shaping-480.webp",
+      "960": "/assets/images/kitchen/kitchen-shaping-960.webp",
+      "1600": "/assets/images/kitchen/kitchen-shaping-1600.webp",
+      "2400": "/assets/images/kitchen/kitchen-shaping-2400.webp"
+    },
+    "avifSrcSet": {
+      "480": "/assets/images/kitchen/kitchen-shaping-480.avif",
+      "960": "/assets/images/kitchen/kitchen-shaping-960.avif",
+      "1600": "/assets/images/kitchen/kitchen-shaping-1600.avif",
+      "2400": "/assets/images/kitchen/kitchen-shaping-2400.avif"
+    },
+    "defaultSrc": "/assets/images/kitchen/kitchen-shaping-960.webp",
+    "fullBleed": true
+  },
+  "texture-archival-paper": {
+    "id": "texture-archival-paper",
+    "folder": "menu-book",
+    "width": 960,
+    "height": 1080,
+    "lqip": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAACwAwCdASoUABYAPwF4s1QvJySjKAgB4CAJZwDM0BZXW6WHQNm5gAD+7x4cB626wNX47GyPMa5kvLOmAGZ8yelicpAAAA==",
+    "srcSet": {
+      "480": "/assets/images/menu-book/texture-archival-paper-480.webp",
+      "960": "/assets/images/menu-book/texture-archival-paper-960.webp",
+      "1600": "/assets/images/menu-book/texture-archival-paper-1600.webp"
+    },
+    "avifSrcSet": {
+      "480": "/assets/images/menu-book/texture-archival-paper-480.avif",
+      "960": "/assets/images/menu-book/texture-archival-paper-960.avif",
+      "1600": "/assets/images/menu-book/texture-archival-paper-1600.avif"
+    },
+    "defaultSrc": "/assets/images/menu-book/texture-archival-paper-960.webp",
+    "fullBleed": false
+  },
+  "texture-leather-cover": {
+    "id": "texture-leather-cover",
+    "folder": "menu-book",
+    "width": 960,
+    "height": 1976,
+    "lqip": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAADQAwCdASoUACoAPwF4s1OrJySsKrgIAYAgCWUAz2QOsVjvDnV2J2AA/uRWxoWEJdsKQ32ygT1vwYANG0UcGWcamWzM0biSOyDOnXlJ+qAAAA==",
+    "srcSet": {
+      "480": "/assets/images/menu-book/texture-leather-cover-480.webp",
+      "960": "/assets/images/menu-book/texture-leather-cover-960.webp",
+      "1600": "/assets/images/menu-book/texture-leather-cover-1600.webp"
+    },
+    "avifSrcSet": {
+      "480": "/assets/images/menu-book/texture-leather-cover-480.avif",
+      "960": "/assets/images/menu-book/texture-leather-cover-960.avif",
+      "1600": "/assets/images/menu-book/texture-leather-cover-1600.avif"
+    },
+    "defaultSrc": "/assets/images/menu-book/texture-leather-cover-960.webp",
+    "fullBleed": false
+  }
+}
