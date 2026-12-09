@@ -146,3 +146,77 @@
   }
 }
 
+/* Theatrical Red Silk Curtain Entrance */
+.curtain-silk-wing {
+  background-color: var(--wine);
+  background-image:
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--espresso) 55%, transparent) 0%,
+      transparent 22%,
+      transparent 78%,
+      color-mix(in srgb, var(--espresso) 68%, transparent) 100%
+    ),
+    radial-gradient(
+      ellipse at 50% 35%,
+      color-mix(in srgb, var(--tomato) 22%, transparent) 0%,
+      transparent 65%
+    ),
+    repeating-linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--espresso) 82%, var(--wine)) 0px,
+      color-mix(in srgb, var(--wine) 92%, var(--cherry)) 18px,
+      color-mix(in srgb, var(--cherry) 80%, var(--tomato) 20%) 36px,
+      color-mix(in srgb, var(--ivory) 14%, var(--tomato)) 44px,
+      color-mix(in srgb, var(--cherry) 86%, var(--wine)) 56px,
+      color-mix(in srgb, var(--espresso) 78%, var(--wine)) 82px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent 0px,
+      color-mix(in srgb, var(--cream) 7%, transparent) 22px,
+      color-mix(in srgb, var(--espresso) 38%, transparent) 52px,
+      transparent 64px
+    );
+  box-shadow: inset 0 0 80px color-mix(in srgb, var(--espresso) 70%, transparent);
+}
+
+.curtain-silk-valance {
+  background-color: var(--cherry);
+  background-image:
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--espresso) 55%, transparent) 0%,
+      transparent 55%,
+      color-mix(in srgb, var(--espresso) 65%, transparent) 100%
+    ),
+    repeating-linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--espresso) 72%, var(--wine)) 0px,
+      var(--cherry) 24px,
+      color-mix(in srgb, var(--tomato) 34%, var(--cherry)) 38px,
+      var(--wine) 58px
+    );
+  border-bottom: 2px solid var(--gold);
+  box-shadow: 0 12px 32px color-mix(in srgb, var(--espresso) 75%, transparent);
+}
+
+@keyframes curtain-shimmer {
+  0% {
+    opacity: 0.4;
+    transform: scaleX(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+  100% {
+    opacity: 0.4;
+    transform: scaleX(0.92);
+  }
+}
+
+.curtain-crest-pulse {
+  animation: curtain-shimmer 1.8s cubic-bezier(0.22, 0.61, 0.36, 1) infinite;
+}
+
