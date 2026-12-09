@@ -3,15 +3,17 @@ import { BrandWordmark } from '@/components/layout/BrandWordmark';
 import { NAV_LINKS } from '@/components/layout/Nav';
 import { Button } from '@/components/ui/Button';
 import { getRestaurantConfig } from '@/lib/selectors';
+import { useConsentStore } from '@/state/consent.store';
 
 export function FooterSection() {
   const restaurant = useMemo(() => getRestaurantConfig(), []);
+  const openLegalTab = useConsentStore((s) => s.openLegalTab);
   const currentYear = new Date().getFullYear();
 
   return (
     <footer
       id="footer"
-      className="nocturne-surface-espresso border-t border-[var(--border-gold-strong)] pt-20 pb-24 text-ivory md:pb-14"
+      className="nocturne-surface-espresso border-t border-[var(--border-gold-strong)] pt-20 pb-36 text-ivory md:pb-24"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
         <div className="grid gap-12 border-b border-[var(--border-gold-subtle)] pb-14 md:grid-cols-2 lg:grid-cols-4">
@@ -118,11 +120,62 @@ export function FooterSection() {
           </div>
         </div>
 
-        <div className="mt-8 flex flex-col gap-3 text-xs text-cream/75 sm:flex-row sm:items-center sm:justify-between">
-          <p>
-            &copy; {currentYear} {restaurant.name}. All rights reserved.
-          </p>
-          {restaurant.dataNotice && <p>{restaurant.dataNotice}</p>}
+        <div className="mt-8 space-y-4 text-xs text-cream/85">
+          <nav
+            aria-label="Legal and privacy links"
+            className="flex flex-wrap items-center gap-x-6 gap-y-2 border-b border-[var(--border-gold-subtle)] pb-4"
+          >
+            <button
+              type="button"
+              onClick={() => openLegalTab('privacy')}
+              className="min-h-[36px] text-left text-cream underline-offset-4 hover:text-gold hover:underline cursor-pointer"
+            >
+              Privacy Policy
+            </button>
+            <button
+              type="button"
+              onClick={() => openLegalTab('terms')}
+              className="min-h-[36px] text-left text-cream underline-offset-4 hover:text-gold hover:underline cursor-pointer"
+            >
+              Terms of Service
+            </button>
+            <button
+              type="button"
+              onClick={() => openLegalTab('refund')}
+              className="min-h-[36px] text-left text-cream underline-offset-4 hover:text-gold hover:underline cursor-pointer"
+            >
+              Refund Policy
+            </button>
+            <button
+              type="button"
+              onClick={() => openLegalTab('cookies')}
+              className="min-h-[36px] text-left text-cream underline-offset-4 hover:text-gold hover:underline cursor-pointer"
+            >
+              Cookie Policy
+            </button>
+            <button
+              type="button"
+              onClick={() => openLegalTab('licenses')}
+              className="min-h-[36px] text-left text-cream underline-offset-4 hover:text-gold hover:underline cursor-pointer"
+            >
+              Image Licenses
+            </button>
+            <button
+              type="button"
+              onClick={() => openLegalTab('my-data')}
+              data-testid="footer-delete-data-btn"
+              className="min-h-[36px] text-left font-medium text-gold underline underline-offset-4 hover:text-ivory cursor-pointer"
+            >
+              Delete My Data
+            </button>
+          </nav>
+
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+            <p>
+              &copy; {currentYear} {restaurant.name}. All rights reserved.
+            </p>
+            {restaurant.dataNotice && <p>{restaurant.dataNotice}</p>}
+          </div>
         </div>
       </div>
     </footer>
