@@ -64,7 +64,9 @@ export const usePreorderStore = create<PreorderState>()(
     {
       name: PREORDER_STORAGE_KEY,
       version: 1,
-      storage: createJSONStorage(() => createValidatedStorage(preorderPersistedSchema)),
+      storage: createJSONStorage(() =>
+        createValidatedStorage(preorderPersistedSchema, { optionalConsentGated: true }),
+      ),
       partialize: (state) => ({ items: state.items }),
     },
   ),
