@@ -38,10 +38,10 @@
     }
   }
 
-  /* Accessible Gold Focus Ring */
+  /* Accessible High-Contrast Focus Ring */
   :focus-visible {
     outline: 2px solid var(--gold);
-    outline-offset: 2px;
+    outline-offset: 3px;
   }
 
   h1,
@@ -106,6 +106,16 @@
   background-color: var(--espresso);
   background-image:
     radial-gradient(ellipse at 30% 15%, color-mix(in srgb, var(--wine) 42%, transparent) 0%, transparent 65%);
+}
+
+/* Guarantee WCAG AA (>= 4.5:1) for gold accents used as text on dark grounds */
+.nocturne-surface-wine .text-gold,
+.nocturne-surface-espresso .text-gold,
+.bg-wine .text-gold,
+.bg-cherry .text-gold,
+.bg-espresso .text-gold,
+[class*='bg-espresso/'] .text-gold {
+  color: var(--text-gold-on-dark);
 }
 
 /* Hide scrollbars cleanly where custom controls exist */
