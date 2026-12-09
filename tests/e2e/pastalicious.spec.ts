@@ -125,7 +125,14 @@ test.describe('PASTALICIOUS Multi-Viewport & E2E Smoke QA', () => {
     await expect(page.getByTestId('preorder-total')).not.toHaveText('₹0');
 
     const addBtns = page.locator('#build-table button:has-text("Add"):visible');
-    for (let i = 0; i < 7; i++) {
+    for (let i = 0; i < 2; i++) {
+      const btn = addBtns.first();
+      if (await btn.count()) await btn.click();
+    }
+    await page.waitForTimeout(350);
+    await page.screenshot({ path: `${SCREENSHOT_DIR}/desktop-1440-build-table-3dishes.png` });
+
+    for (let i = 0; i < 5; i++) {
       const btn = addBtns.first();
       if (await btn.count()) await btn.click();
     }
@@ -138,8 +145,10 @@ test.describe('PASTALICIOUS Multi-Viewport & E2E Smoke QA', () => {
     await secondStrip.click();
     await expect(secondStrip).toHaveAttribute('aria-expanded', 'true');
 
-    // 4. Menu Book chapter jump & accessible list toggle
+    // 4. Menu Book complete framing + chapter jump & accessible list toggle
     await page.locator('#menu-book').scrollIntoViewIfNeeded();
+    await page.waitForTimeout(250);
+    await page.screenshot({ path: `${SCREENSHOT_DIR}/desktop-1440-menu-book.png` });
     await page.locator('#menu-book button[role="tab"]:has-text("Dolci")').click();
     await page.click('button:has-text("Open menu list")');
     await expect(page.locator('#accessible-menu-list')).toBeVisible();
