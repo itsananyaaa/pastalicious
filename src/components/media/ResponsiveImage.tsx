@@ -13,13 +13,18 @@ interface ResponsiveImageProps {
   style?: CSSProperties;
 }
 
+function withBase(url: string): string {
+  const base = import.meta.env.BASE_URL || '/';
+  return url.startsWith('/') ? `${base}${url.slice(1)}` : url;
+}
+
 function buildSrcSet(map?: { 480?: string; 960?: string; 1600?: string; 2400?: string }): string | undefined {
   if (!map) return undefined;
   const entries: string[] = [];
-  if (map[480]) entries.push(`${map[480]} 480w`);
-  if (map[960]) entries.push(`${map[960]} 960w`);
-  if (map[1600]) entries.push(`${map[1600]} 1600w`);
-  if (map[2400]) entries.push(`${map[2400]} 2400w`);
+  if (map[480]) entries.push(`${withBase(map[480])} 480w`);
+  if (map[960]) entries.push(`${withBase(map[960])} 960w`);
+  if (map[1600]) entries.push(`${withBase(map[1600])} 1600w`);
+  if (map[2400]) entries.push(`${withBase(map[2400])} 2400w`);
   return entries.length > 0 ? entries.join(', ') : undefined;
 }
 
@@ -65,7 +70,7 @@ export function ResponsiveImage({
       {avifSet && <source type="image/avif" srcSet={avifSet} sizes={sizes} />}
       {webpSet && <source type="image/webp" srcSet={webpSet} sizes={sizes} />}
       <img
-        src={asset.defaultSrc}
+        src={withBase(asset.defaultSrc)}
         alt={resolvedAlt}
         width={asset.width}
         height={asset.height}
