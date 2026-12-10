@@ -41,6 +41,7 @@ export class ApiReservationAdapter implements ReservationAdapter {
         message:
           data.message ??
           'Your reservation request has been received. The restaurant will confirm with you directly.',
+        scheduledSmsReminders: data.scheduledSmsReminders,
       };
     } catch {
       return {
