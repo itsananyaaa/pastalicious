@@ -24,12 +24,12 @@ export interface TicketPdfInput {
 function readThemePalette() {
   if (typeof window === 'undefined') {
     return {
-      wine: '#0B162C',
-      cherry: '#162B54',
-      gold: '#E4B964',
+      wine: '#45151F',
+      cherry: '#681F2D',
+      gold: '#B79558',
       goldDarkText: '#856525',
-      goldBorder: '#C7A35D',
-      goldSubtle: 'rgba(199, 163, 93, 0.38)',
+      goldBorder: '#B79558',
+      goldSubtle: 'rgba(183, 149, 88, 0.35)',
       ivory: '#F6F0E6',
       creamCard: '#F1E6D4',
       creamMuted: '#E9D8BA',
@@ -41,9 +41,9 @@ function readThemePalette() {
   const cs = getComputedStyle(document.documentElement);
   const pick = (name: string, fallback: string) => cs.getPropertyValue(name).trim() || fallback;
   return {
-    wine: pick('--wine', '#0B162C'),
-    cherry: pick('--cherry', '#162B54'),
-    gold: pick('--gold', '#E4B964'),
+    wine: pick('--wine', '#45151F'),
+    cherry: pick('--cherry', '#681F2D'),
+    gold: pick('--gold', '#B79558'),
     goldDarkText: '#856525',
     goldBorder: '#C7A35D',
     goldSubtle: 'rgba(199, 163, 93, 0.38)',
@@ -335,7 +335,7 @@ export async function generateReservationTicketPdfBlob(input: TicketPdfInput): P
 
   // Subtle soft drop shadow behind ticket
   ctx.save();
-  ctx.shadowColor = 'rgba(11, 22, 44, 0.14)';
+  ctx.shadowColor = 'rgba(41, 32, 29, 0.14)';
   ctx.shadowBlur = 18;
   ctx.shadowOffsetY = 8;
   drawRoundedRect(ctx, cardX, outerPad, cardW, cardH, 6);
