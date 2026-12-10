@@ -146,12 +146,17 @@ test.describe('PASTALICIOUS Multi-Viewport & E2E Smoke QA', () => {
     await secondStrip.click();
     await expect(secondStrip).toHaveAttribute('aria-expanded', 'true');
 
-    // 4. Menu Book complete framing + chapter jump & accessible list toggle
+    // 4. Menu Book closed single-cover landing + chapter jump & accessible list toggle
     await page.locator('#menu-book').scrollIntoViewIfNeeded();
-    await page.waitForTimeout(250);
+    await page.waitForTimeout(300);
+    await expect(page.getByTestId('menu-book-stage')).toHaveAttribute('data-book-open', 'false');
+    await expect(page.getByTestId('menu-book-cover')).toBeVisible();
     await page.screenshot({ path: `${SCREENSHOT_DIR}/desktop-1440-menu-book.png` });
     await page.locator('#menu-book button[role="tab"]:has-text("Antipasti")').click();
-    await page.waitForTimeout(300);
+    await expect(page.getByTestId('menu-book-stage')).toHaveAttribute('data-book-open', 'true', {
+      timeout: 3000,
+    });
+    await page.waitForTimeout(450);
     await page.screenshot({ path: `${SCREENSHOT_DIR}/desktop-1440-menu-book-open.png` });
     await page.locator('#menu-book button[role="tab"]:has-text("Dolci")').click();
     await page.waitForTimeout(250);
