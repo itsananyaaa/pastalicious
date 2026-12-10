@@ -168,9 +168,9 @@ export function MenuBookSection({ requestedChapter }: MenuBookSectionProps) {
     }
 
     return (
-      <div className="flex h-full flex-col justify-between p-6 lg:p-8 text-espresso">
+      <div className="flex h-full flex-col justify-between p-4 lg:p-6 text-espresso">
         <div>
-          <div className="flex items-center justify-between border-b border-[var(--border-gold-subtle)] pb-3">
+          <div className="flex items-center justify-between border-b border-[var(--border-gold-subtle)] pb-2">
             <span className="text-[11px] font-sans uppercase tracking-[0.18em] text-[var(--text-gold-on-light)]">
               {page.chapter.title}
             </span>
@@ -180,8 +180,8 @@ export function MenuBookSection({ requestedChapter }: MenuBookSectionProps) {
           </div>
 
           {page.isChapterLead && (
-            <div className="mt-4 flex items-center gap-4 border-b border-[var(--border-dark-subtle)] pb-4">
-              <div className="h-16 w-16 shrink-0 overflow-hidden rounded-sm border border-[var(--border-gold-subtle)]">
+            <div className="mt-2.5 flex items-center gap-3 border-b border-[var(--border-dark-subtle)] pb-2.5">
+              <div className="h-12 w-12 shrink-0 overflow-hidden rounded-sm border border-[var(--border-gold-subtle)]">
                 <ResponsiveImage
                   imageRef={page.chapter.heroImage}
                   alt={page.chapter.title}
@@ -193,18 +193,18 @@ export function MenuBookSection({ requestedChapter }: MenuBookSectionProps) {
                 <p className="font-script-accent text-[var(--text-gold-on-light)]">
                   {page.chapter.italianTitle}
                 </p>
-                <p className="mt-0.5 text-xs leading-relaxed text-[var(--text-on-light-muted)]">
+                <p className="mt-0.5 text-xs leading-snug text-[var(--text-on-light-muted)]">
                   {page.chapter.intro}
                 </p>
               </div>
             </div>
           )}
 
-          <ul className="mt-4 divide-y divide-[var(--border-dark-subtle)]">
+          <ul className="mt-2.5 divide-y divide-[var(--border-dark-subtle)]">
             {page.dishes.map((dish) => {
               const count = items[dish.id] ?? 0;
               return (
-                <li key={dish.id} className="py-3 first:pt-1 last:pb-1">
+                <li key={dish.id} className="py-2 first:pt-0.5 last:pb-0.5">
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center gap-2">
@@ -251,7 +251,7 @@ export function MenuBookSection({ requestedChapter }: MenuBookSectionProps) {
 
         <p
           className={[
-            'mt-3 border-t border-[var(--border-gold-subtle)] pt-2 text-[10px] uppercase tracking-[0.16em] text-[var(--text-on-light-muted)]',
+            'mt-2 border-t border-[var(--border-gold-subtle)] pt-1.5 text-[10px] uppercase tracking-[0.16em] text-[var(--text-on-light-muted)]',
             side === 'right' ? 'text-right' : 'text-left',
           ].join(' ')}
         >
@@ -266,7 +266,7 @@ export function MenuBookSection({ requestedChapter }: MenuBookSectionProps) {
       id="menu-book"
       data-section-id="menu-book"
       aria-labelledby="menu-book-heading"
-      className="bg-gradient-to-b from-espresso via-wine to-espresso relative w-full text-ivory"
+      className="bg-gradient-to-b from-wine via-cherry/75 to-wine relative w-full text-ivory"
     >
       {/* Desktop 3D Book Stage (<= 500vh) */}
       <div
@@ -335,9 +335,9 @@ export function MenuBookSection({ requestedChapter }: MenuBookSectionProps) {
 
             {/* Desktop Open Book Spread (resting text in flat non-transformed layer) */}
             {isDesktop ? (
-              <div className="relative mx-auto mt-4 max-w-5xl" style={{ perspective: '2200px' }}>
+              <div className="relative mx-auto mt-3 max-w-5xl" style={{ perspective: '2200px' }}>
                 <div
-                  className="relative grid h-[clamp(370px,54dvh,515px)] grid-cols-2 overflow-hidden rounded-sm border-2 border-gold/50 bg-ivory shadow-[0_32px_70px_-14px_rgba(10,4,5,0.85)]"
+                  className="relative grid h-[clamp(420px,62dvh,540px)] grid-cols-2 overflow-hidden rounded-sm border-2 border-gold/65 bg-ivory shadow-[0_32px_70px_-14px_rgba(6,12,26,0.88)]"
                   style={{ transformStyle: 'preserve-3d' }}
                 >
                   {/* Archival paper grain across both open pages */}
@@ -361,12 +361,12 @@ export function MenuBookSection({ requestedChapter }: MenuBookSectionProps) {
                   />
 
                   {/* Left Resting Page (flat transform: none for crisp type) */}
-                  <div className="relative z-10 h-full overflow-y-auto border-r border-[var(--border-gold-subtle)]">
+                  <div className="relative z-10 h-full overflow-hidden border-r border-[var(--border-gold-subtle)]">
                     {renderPageContent(activeSpread.left, 'left')}
                   </div>
 
                   {/* Right Resting Page (flat transform: none for crisp type) */}
-                  <div className="relative z-10 h-full overflow-y-auto">
+                  <div className="relative z-10 h-full overflow-hidden">
                     {renderPageContent(activeSpread.right, 'right')}
                   </div>
 
@@ -403,7 +403,7 @@ export function MenuBookSection({ requestedChapter }: MenuBookSectionProps) {
                         backfaceVisibility: 'hidden',
                       }}
                     >
-                      <div className="pointer-events-none absolute inset-0 opacity-45">
+                      <div className="pointer-events-none absolute inset-0 mix-blend-luminosity opacity-35">
                         <ResponsiveImage
                           imageRef="texture-leather-cover"
                           alt=""
