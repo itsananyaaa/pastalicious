@@ -1,9 +1,9 @@
 :root {
   /* Core Brand Palette — NEVER hardcode hex values inside components */
-  --wine: #0B162C;
-  --wine-rgb: 11 22 44;
-  --cherry: #162B54;
-  --cherry-rgb: 22 43 84;
+  --wine: #45151F;
+  --wine-rgb: 69 21 31;
+  --cherry: #681F2D;
+  --cherry-rgb: 104 31 45;
   --tomato: #C94B35;
   --tomato-rgb: 201 75 53;
   --ivory: #F6F0E6;
@@ -14,8 +14,8 @@
   --olive-rgb: 85 91 53;
   --sage: #929477;
   --sage-rgb: 146 148 119;
-  --gold: #E4B964;
-  --gold-rgb: 228 185 100;
+  --gold: #B79558;
+  --gold-rgb: 183 149 88;
   --espresso: #29201D;
   --espresso-rgb: 41 32 29;
 
@@ -27,18 +27,18 @@
   --surface-light-warm: var(--cream);
 
   --text-on-dark: var(--ivory);
-  --text-on-dark-muted: color-mix(in srgb, var(--cream) 94%, var(--ivory));
-  --text-gold-on-dark: color-mix(in srgb, var(--gold) 88%, var(--ivory));
+  --text-on-dark-muted: color-mix(in srgb, var(--cream) 92%, var(--ivory));
+  --text-gold-on-dark: color-mix(in srgb, var(--gold) 74%, var(--ivory));
   --text-on-light: var(--espresso);
   --text-on-light-muted: color-mix(in srgb, var(--espresso) 84%, var(--ivory));
   --text-on-tomato: #ffffff;
   --text-tomato-btn: color-mix(in srgb, var(--tomato) 90%, var(--espresso));
   --text-accent-on-light: color-mix(in srgb, var(--tomato) 70%, var(--espresso));
-  --text-gold-on-light: color-mix(in srgb, var(--gold) 36%, var(--espresso));
+  --text-gold-on-light: color-mix(in srgb, var(--gold) 38%, var(--espresso));
   --text-sage-on-dark: color-mix(in srgb, var(--sage) 78%, var(--ivory));
 
-  --border-gold-subtle: color-mix(in srgb, var(--gold) 44%, transparent);
-  --border-gold-strong: color-mix(in srgb, var(--gold) 84%, transparent);
+  --border-gold-subtle: color-mix(in srgb, var(--gold) 32%, transparent);
+  --border-gold-strong: color-mix(in srgb, var(--gold) 68%, transparent);
   --border-dark-subtle: color-mix(in srgb, var(--espresso) 16%, transparent);
 
   /* Typography */
