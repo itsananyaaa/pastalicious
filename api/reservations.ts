@@ -1,4 +1,12 @@
 import { z } from 'zod';
+import { buildSmsReminderPlan } from '../src/lib/reminders';
+
+const SEATING_LABELS: Record<'intimate-table' | 'window-seating' | 'family-table' | 'chefs-counter', string> = {
+  'intimate-table': 'Intimate Table',
+  'window-seating': 'Window Seating',
+  'family-table': 'Family Table',
+  'chefs-counter': "Chef's Counter",
+};
 
 const reservationPayloadSchema = z.object({
   date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'Invalid reservation date.'),
@@ -21,6 +29,12 @@ const reservationPayloadSchema = z.object({
     )
     .max(50),
   preorderTotalINR: z.number().int().min(0),
+  smsReminders: z
+    .object({
+      thirtyMinutesBefore: z.boolean().default(false),
+      fifteenMinutesBefore: z.boolean().default(false),
+    })
+    .optional(),
 });
 
 function generateServerReference(): string {
@@ -75,6 +89,54 @@ export async function POST(request: Request): Promise<Response> {
   const reference = generateServerReference();
   const createdAt = new Date().toISOString();
 
+  // Optional Twilio Scheduled Messaging (requires TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN & TWILIO_MESSAGING_SERVICE_SID)
+  const twilioSid = process.env.TWILIO_ACCOUNT_SID;
+  const twilioAuth = process.env.TWILIO_AUTH_TOKEN;
+  const twilioMessagingSid = process.env.TWILIO_MESSAGING_SERVICE_SID;
+  const twilioActive = Boolean(twilioSid && twilioAuth && twilioMessagingSid);
+
+  const scheduledSmsReminders = buildSmsReminderPlan({
+    date: payload.date,
+    time: payload.time,
+    guests: payload.guests,
+    seatingLabel: SEATING_LABELS[payload.seating],
+    reference,
+    prefs: payload.smsReminders,
+    gatewayActive: twilioActive,
+    nowMs: Date.now(),
+  });
+
+  if (twilioActive && scheduledSmsReminders.length > 0) {
+    const authHeader = `Basic ${Buffer.from(`${twilioSid}:${twilioAuth}`).toString('base64')}`;
+    const toNumber = payload.phone.startsWith('+')
+      ? payload.phone.replace(/\s+/g, '')
+      : `+91${payload.phone.replace(/\D/g, '').slice(-10)}`;
+
+    await Promise.all(
+      scheduledSmsReminders.map(async (rem) => {
+        // Twilio Scheduled Messaging accepts SendAt between +15 min and +7 days
+        const diffMs = Date.parse(rem.scheduledForISO) - Date.now();
+        if (diffMs < 15 * 60_000 || diffMs > 7 * 86400_000) return;
+
+        const formBody = new URLSearchParams({
+          To: toNumber,
+          MessagingServiceSid: twilioMessagingSid!,
+          ScheduleType: 'fixed',
+          SendAt: rem.scheduledForISO,
+          Body: rem.message,
+        });
+        await fetch(`https://api.twilio.com/2010-04-01/Accounts/${twilioSid}/Messages.json`, {
+          method: 'POST',
+          headers: {
+            Authorization: authHeader,
+            'Content-Type': 'application/x-www-form-urlencoded',
+          },
+          body: formBody.toString(),
+        }).catch(() => undefined);
+      }),
+    );
+  }
+
   // Optional Supabase Postgres persistence (free tier) — requires TLS HTTPS URL
   const supabaseUrl = process.env.SUPABASE_URL;
   const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
@@ -101,6 +163,7 @@ export async function POST(request: Request): Promise<Response> {
         selected_offer_id: payload.selectedOfferId ?? null,
         preorder_items: payload.preorderItems,
         preorder_total_inr: payload.preorderTotalINR,
+        sms_reminders: scheduledSmsReminders,
         status: 'request_received',
       }),
     });
@@ -139,6 +202,12 @@ export async function POST(request: Request): Promise<Response> {
             ? `Pre-order Wishlist (₹${payload.preorderTotalINR}):\n` +
               payload.preorderItems.map((i) => `- ${i.quantity}x ${i.name}`).join('\n')
             : 'No pre-order items attached.',
+          scheduledSmsReminders.length > 0
+            ? `SMS Reminders Requested:\n` +
+              scheduledSmsReminders
+                .map((r) => `- ${r.offsetMinutes}m prior (${r.scheduledForIST}): ${r.status}`)
+                .join('\n')
+            : '',
         ]
           .filter(Boolean)
           .join('\n'),
@@ -155,6 +224,7 @@ export async function POST(request: Request): Promise<Response> {
       guests: payload.guests,
       seating: payload.seating,
       preorderCount: payload.preorderItems.length,
+      smsReminderCount: scheduledSmsReminders.length,
       createdAt,
     }),
   );
@@ -166,6 +236,7 @@ export async function POST(request: Request): Promise<Response> {
       createdAt,
       message:
         'Your reservation request has been received. The restaurant will confirm with you directly.',
+      scheduledSmsReminders,
     },
     201,
   );
