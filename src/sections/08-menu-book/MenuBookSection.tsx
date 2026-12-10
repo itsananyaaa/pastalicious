@@ -266,7 +266,7 @@ export function MenuBookSection({ requestedChapter }: MenuBookSectionProps) {
       id="menu-book"
       data-section-id="menu-book"
       aria-labelledby="menu-book-heading"
-      className="bg-gradient-to-b from-wine via-cherry/75 to-wine relative w-full text-ivory"
+      className="bg-gradient-to-b from-espresso via-wine to-espresso relative w-full text-ivory"
     >
       {/* Desktop 3D Book Stage (<= 500vh) */}
       <div
@@ -337,7 +337,7 @@ export function MenuBookSection({ requestedChapter }: MenuBookSectionProps) {
             {isDesktop ? (
               <div className="relative mx-auto mt-3 max-w-5xl" style={{ perspective: '2200px' }}>
                 <div
-                  className="relative grid h-[clamp(420px,62dvh,540px)] grid-cols-2 overflow-hidden rounded-sm border-2 border-gold/65 bg-ivory shadow-[0_32px_70px_-14px_rgba(6,12,26,0.88)]"
+                  className="relative grid h-[clamp(420px,62dvh,540px)] grid-cols-2 overflow-hidden rounded-sm border-2 border-gold/50 bg-ivory shadow-[0_32px_70px_-14px_rgba(10,4,5,0.85)]"
                   style={{ transformStyle: 'preserve-3d' }}
                 >
                   {/* Archival paper grain across both open pages */}
@@ -403,7 +403,7 @@ export function MenuBookSection({ requestedChapter }: MenuBookSectionProps) {
                         backfaceVisibility: 'hidden',
                       }}
                     >
-                      <div className="pointer-events-none absolute inset-0 mix-blend-luminosity opacity-35">
+                      <div className="pointer-events-none absolute inset-0 opacity-45">
                         <ResponsiveImage
                           imageRef="texture-leather-cover"
                           alt=""
