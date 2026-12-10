@@ -97,8 +97,9 @@ test.describe('PASTALICIOUS Multi-Viewport & E2E Smoke QA', () => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/', { waitUntil: 'networkidle' });
     await expect(page.getByTestId('curtain-loader')).toBeVisible();
-    await page.waitForTimeout(1000);
+    await page.waitForTimeout(800);
     await expect(page.getByTestId('curtain-loader')).toBeVisible();
+    await page.screenshot({ path: `${SCREENSHOT_DIR}/desktop-1440-00-curtain-loader.png` });
     await page.getByTestId('curtain-enter-btn').click();
     await page.getByTestId('curtain-loader').waitFor({ state: 'detached', timeout: 4500 });
 
@@ -149,7 +150,11 @@ test.describe('PASTALICIOUS Multi-Viewport & E2E Smoke QA', () => {
     await page.locator('#menu-book').scrollIntoViewIfNeeded();
     await page.waitForTimeout(250);
     await page.screenshot({ path: `${SCREENSHOT_DIR}/desktop-1440-menu-book.png` });
+    await page.locator('#menu-book button[role="tab"]:has-text("Antipasti")').click();
+    await page.waitForTimeout(300);
+    await page.screenshot({ path: `${SCREENSHOT_DIR}/desktop-1440-menu-book-open.png` });
     await page.locator('#menu-book button[role="tab"]:has-text("Dolci")').click();
+    await page.waitForTimeout(250);
     await page.click('button:has-text("Open menu list")');
     await expect(page.locator('#accessible-menu-list')).toBeVisible();
 
