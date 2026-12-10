@@ -184,6 +184,8 @@ test.describe('PASTALICIOUS Multi-Viewport & E2E Smoke QA', () => {
     await expect(page.locator('#res-accept-policies-error')).toBeVisible();
     await expect(page.locator('#res-confirm-age-error')).toBeVisible();
 
+    await page.check('#res-remind-30');
+    await page.check('#res-remind-15');
     await page.check('#res-accept-policies');
     await page.check('#res-confirm-age');
     await page.click('button:has-text("Send reservation request")');
@@ -193,6 +195,17 @@ test.describe('PASTALICIOUS Multi-Viewport & E2E Smoke QA', () => {
     await expect(successRegion).toContainText(
       'Your reservation request has been received. The restaurant will confirm with you directly.',
     );
+    await expect(page.getByTestId('scheduled-sms-summary')).toContainText('18:45 IST');
+    await expect(page.getByTestId('scheduled-sms-summary')).toContainText('19:00 IST');
+    await page.screenshot({ path: `${SCREENSHOT_DIR}/desktop-1440-12-confirmation-ticket.png` });
+
+    const [pdfDownload] = await Promise.all([
+      page.waitForEvent('download'),
+      page.click('[data-testid="download-ticket-pdf-btn"]'),
+    ]);
+    expect(pdfDownload.suggestedFilename()).toMatch(/^pastalicious-ticket-REQ-[A-Z0-9]+\.pdf$/);
+    const savedPdfPath = `${SCREENSHOT_DIR}/sample-ticket.pdf`;
+    await pdfDownload.saveAs(savedPdfPath);
 
     // 8. Cookie Consent Banner, Legal Hub Dialog & Data Deletion Control
     await expect(page.getByTestId('cookie-consent-banner')).toBeVisible();
