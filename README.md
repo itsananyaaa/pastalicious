@@ -161,7 +161,7 @@ Every runtime and development package is tracked and justified in [AGENTS.md](fi
 | 09 | **Inside the Kitchen** | Espresso Dark | `clip-path` before/after split slider with Pointer Events & Arrow keys | [InsideKitchenSection.tsx](file:///Users/ananyabiju/Desktop/pastalicious/src/sections/09-inside-kitchen/InsideKitchenSection.tsx) |
 | 10 | **The Atmosphere** | Cream Light | Horizontal mood gallery linking seating presets directly to bookings | [AtmosphereSection.tsx](file:///Users/ananyabiju/Desktop/pastalicious/src/sections/10-atmosphere/AtmosphereSection.tsx) |
 | 11 | **Special Experiences** | Midnight Dark | Curated evening packages (`OffersSection`) syncing with reservation drafts | [OffersSection.tsx](file:///Users/ananyabiju/Desktop/pastalicious/src/sections/11-offers/OffersSection.tsx) |
-| 12 | **Request a Table** | Ivory Light | SVG WAI-ARIA floor plan, unchecked consents, live downloadable ticket | [ReservationsSection.tsx](file:///Users/ananyabiju/Desktop/pastalicious/src/sections/12-reservations/ReservationsSection.tsx) |
+| 12 | **Request a Table** | Ivory Light | SVG WAI-ARIA floor plan, optional 30m/15m SMS reminders, live PDF ticket export | [ReservationsSection.tsx](file:///Users/ananyabiju/Desktop/pastalicious/src/sections/12-reservations/ReservationsSection.tsx) |
 | 13 | **Footer & Legal Hub** | Espresso Dark | Hours, Bengaluru contact, Policies modal, Cookie banner & Data Deletion | [FooterSection.tsx](file:///Users/ananyabiju/Desktop/pastalicious/src/sections/13-footer/FooterSection.tsx) |
 
 ---
@@ -186,7 +186,7 @@ pastalicious/
 │   │   ├── media/               # ResponsiveImage, CircleDish, FloatingIngredient
 │   │   └── ui/                  # Button, Field, Pill, PriceTag, Sheet, Stepper, VegMark
 │   ├── data/                    # Single source of truth: menu, offers, legal, imageLicenses, media
-│   ├── lib/                     # format.ts (en-IN ₹), selectors.ts, storage.ts, motion.ts, a11y.ts
+│   ├── lib/                     # format.ts (en-IN ₹), selectors.ts, reminders.ts, ticketPdf.ts, storage.ts, motion.ts, a11y.ts
 │   ├── sections/                # Isolated section modules 01-hero through 13-footer
 │   ├── services/reservation/    # ReservationAdapter interface + Api/Local/Mailto adapters
 │   └── state/                   # Zustand persisted stores (preorder, reservation, consent)
@@ -240,11 +240,12 @@ npm run test:e2e      # Playwright QA across 5 viewports + E2E flow
 Pastalicious is deployed on the **Vercel Hobby tier (\$0/mo)** using native static + serverless architecture (`vercel.json`):
 
 1. **First-Party Endpoint (`POST /api/reservations`)**: Re-validates every incoming payload with Zod, guards payload size (`<= 16 KB`), generates a server-authoritative `REQ-XXXXXX` reference code, and returns HTTP `201 Created` (`status: 'request_received'`).
-2. **Optional Free-Tier Storage & Email Alerts**:
+2. **Optional Free-Tier Storage, Email & SMS Reminders**:
    Configure the following environment variables exclusively inside **Vercel Dashboard → Project → Settings → Environment Variables** (never in source files or Git):
    - `SUPABASE_URL` & `SUPABASE_SERVICE_ROLE_KEY` — Optional Supabase Postgres persistence (`https://` enforced).
    - `RESEND_API_KEY` & `RESERVATION_NOTIFY_EMAIL` — Optional notification email to the restaurant desk.
    - `RESEND_FROM_EMAIL` — Optional verified sender identity.
+   - `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, & `TWILIO_MESSAGING_SERVICE_SID` — Optional Twilio Scheduled SMS dispatch (`SendAt` 30 min & 15 min prior to seating when guests opt in).
 3. **Offline Dev Compatibility**: [ApiReservationAdapter.ts](file:///Users/ananyabiju/Desktop/pastalicious/src/services/reservation/ApiReservationAdapter.ts) falls back seamlessly to [LocalRequestAdapter.ts](file:///Users/ananyabiju/Desktop/pastalicious/src/services/reservation/LocalRequestAdapter.ts) when previewed on static-only Vite `dev`/`preview` (`404`/`405`).
 
 ---
