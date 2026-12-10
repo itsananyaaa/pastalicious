@@ -15,7 +15,7 @@ export interface BookSpread {
   right: BookPage | null;
 }
 
-const DISHES_PER_PAGE = 4;
+const DISHES_PER_PAGE = 3;
 
 /**
  * Generates deterministic menu book pages and spreads from centralized catalog data.
