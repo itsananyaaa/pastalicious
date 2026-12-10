@@ -1,4 +1,5 @@
 import type { SeatingOptionId } from '@/data/types';
+import type { ScheduledSmsReminder, SmsReminderPreferences } from '@/lib/reminders';
 
 export interface ReservationPreorderItem {
   dishId: string;
@@ -19,6 +20,7 @@ export interface ReservationRequest {
   selectedOfferId?: string | null;
   preorderItems: ReservationPreorderItem[];
   preorderTotalINR: number;
+  smsReminders?: SmsReminderPreferences;
 }
 
 export type ReservationResult = {
@@ -26,6 +28,7 @@ export type ReservationResult = {
   reference?: string;
   createdAt?: string;
   message: string;
+  scheduledSmsReminders?: ScheduledSmsReminder[];
 };
 
 export interface ReservationAdapter {
