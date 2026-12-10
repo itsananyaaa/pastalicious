@@ -9,6 +9,7 @@ import { MEDIA_MANIFEST } from '@/data/media';
 import { BOOK_CHAPTERS, DISHES } from '@/data/menu';
 import { OFFERS } from '@/data/offers';
 import { formatINR, normaliseIndianPhone } from '@/lib/format';
+import { buildSmsReminderPlan } from '@/lib/reminders';
 import {
   calcPreorderTotal,
   getDessertDishes,
@@ -17,6 +18,11 @@ import {
   getHeroDishes,
   getReelDishes,
 } from '@/lib/selectors';
+import {
+  buildPdfFromJpegBytes,
+  buildVectorFallbackPdfBytes,
+  generateReservationTicketPdfBlob,
+} from '@/lib/ticketPdf';
 import { HeroSection } from '@/sections/01-hero/HeroSection';
 import { BuildTableSection } from '@/sections/02-build-table/BuildTableSection';
 import { PastaReelSection } from '@/sections/05-pasta-reel/PastaReelSection';
@@ -198,14 +204,25 @@ describe('Centralised Data, Price Propagation & Stores', () => {
         phone: '+91 98765 43210',
         preorderItems: [],
         preorderTotalINR: 0,
+        smsReminders: {
+          thirtyMinutesBefore: true,
+          fifteenMinutesBefore: true,
+        },
       }),
     });
 
     const res = await submitReservationHandler(req);
     expect(res.status).toBe(201);
-    const body = (await res.json()) as { status: string; reference: string };
+    const body = (await res.json()) as {
+      status: string;
+      reference: string;
+      scheduledSmsReminders?: Array<{ offsetMinutes: number; scheduledForIST: string }>;
+    };
     expect(body.status).toBe('request_received');
     expect(body.reference).toMatch(/^REQ-[A-Z0-9]{6}$/);
+    expect(body.scheduledSmsReminders).toHaveLength(2);
+    expect(body.scheduledSmsReminders?.[0]?.scheduledForIST).toBe('18:45 IST');
+    expect(body.scheduledSmsReminders?.[1]?.scheduledForIST).toBe('19:00 IST');
 
     const badReq = new Request('http://localhost/api/reservations', {
       method: 'POST',
@@ -214,5 +231,58 @@ describe('Centralised Data, Price Propagation & Stores', () => {
     });
     const badRes = await submitReservationHandler(badReq);
     expect(badRes.status).toBe(422);
+  });
+
+  it('computes 30m/15m IST SMS reminders and generates a valid PDF ticket binary', async () => {
+    const plan = buildSmsReminderPlan({
+      date: '2026-12-20',
+      time: '19:15',
+      guests: 2,
+      seatingLabel: 'Intimate Table',
+      reference: 'REQ-ABC123',
+      prefs: { thirtyMinutesBefore: true, fifteenMinutesBefore: true },
+    });
+    expect(plan.map((p) => p.scheduledForIST)).toEqual(['18:45 IST', '19:00 IST']);
+    expect(plan[0]?.message).toContain('REQ-ABC123');
+
+    const blob = await generateReservationTicketPdfBlob({
+      date: '2026-12-20',
+      time: '19:15',
+      guests: 2,
+      seatingLabel: 'Intimate Table',
+      guestName: 'Ananya Rao',
+      smsReminderLabels: ['30 min prior (18:45 IST)', '15 min prior (19:00 IST)'],
+      preorderLines: [{ name: 'Tagliatelle Alfredo', quantity: 1, lineTotalINR: 790 }],
+      preorderTotalINR: 790,
+      referenceCode: 'REQ-ABC123',
+    });
+
+    expect(blob.type).toBe('application/pdf');
+    expect(blob.size).toBeGreaterThan(200);
+    const bytes = await new Promise<Uint8Array>((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(new Uint8Array(reader.result as ArrayBuffer));
+      reader.onerror = () => reject(reader.error);
+      reader.readAsArrayBuffer(blob);
+    });
+    const text = new TextDecoder('latin1').decode(bytes);
+    expect(text.startsWith('%PDF-1.4')).toBe(true);
+    expect(text.trimEnd().endsWith('%%EOF')).toBe(true);
+
+    const jpegPdfText = new TextDecoder('latin1').decode(
+      buildPdfFromJpegBytes(new Uint8Array([0xff, 0xd8, 0xff, 0xd9]), 540, 720),
+    );
+    expect(jpegPdfText.startsWith('%PDF-1.4')).toBe(true);
+    expect(jpegPdfText).toContain('/Filter /DCTDecode');
+    expect(jpegPdfText.trimEnd().endsWith('%%EOF')).toBe(true);
+    expect(buildVectorFallbackPdfBytes({
+      date: '2026-12-20',
+      time: '19:15',
+      guests: 2,
+      seatingLabel: 'Intimate Table',
+      guestName: 'Ananya Rao',
+      preorderLines: [],
+      preorderTotalINR: 0,
+    }).byteLength).toBeGreaterThan(200);
   });
 });
