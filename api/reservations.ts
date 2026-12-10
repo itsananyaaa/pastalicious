@@ -1,5 +1,57 @@
 import { z } from 'zod';
-import { buildSmsReminderPlan } from '../src/lib/reminders';
+
+interface ScheduledSmsReminder {
+  offsetMinutes: 30 | 15;
+  scheduledForISO: string;
+  scheduledForIST: string;
+  message: string;
+  status: 'scheduled_twilio_sms' | 'scheduled_local_preview';
+}
+
+const IST_OFFSET_MS = 330 * 60_000;
+
+function formatISTClock(epochMs: number): string {
+  const shifted = new Date(epochMs + IST_OFFSET_MS);
+  const hh = String(shifted.getUTCHours()).padStart(2, '0');
+  const mm = String(shifted.getUTCMinutes()).padStart(2, '0');
+  return `${hh}:${mm} IST`;
+}
+
+function buildSmsReminderPlan(params: {
+  date: string;
+  time: string;
+  guests: number;
+  seatingLabel: string;
+  reference: string;
+  prefs?: { thirtyMinutesBefore: boolean; fifteenMinutesBefore: boolean };
+  gatewayActive: boolean;
+  nowMs: number;
+}): ScheduledSmsReminder[] {
+  const { date, time, guests, seatingLabel, reference, prefs, gatewayActive, nowMs } = params;
+  if (!prefs || (!prefs.thirtyMinutesBefore && !prefs.fifteenMinutesBefore)) return [];
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !/^\d{2}:\d{2}$/.test(time)) return [];
+  const seatingMs = Date.parse(`${date}T${time}:00+05:30`);
+  if (Number.isNaN(seatingMs)) return [];
+
+  const offsets: Array<30 | 15> = [];
+  if (prefs.thirtyMinutesBefore) offsets.push(30);
+  if (prefs.fifteenMinutesBefore) offsets.push(15);
+
+  const plan: ScheduledSmsReminder[] = [];
+  for (const offsetMinutes of offsets) {
+    const sendMs = seatingMs - offsetMinutes * 60_000;
+    if (sendMs <= nowMs) continue;
+    const guestWord = guests === 1 ? 'guest' : 'guests';
+    plan.push({
+      offsetMinutes,
+      scheduledForISO: new Date(sendMs).toISOString(),
+      scheduledForIST: formatISTClock(sendMs),
+      message: `Pastalicious Reminder: Your table request for ${guests} ${guestWord} (${seatingLabel}) on ${date} at ${time} IST is in ${offsetMinutes} minutes. Ref: ${reference}.`,
+      status: gatewayActive ? 'scheduled_twilio_sms' : 'scheduled_local_preview',
+    });
+  }
+  return plan;
+}
 
 const SEATING_LABELS: Record<'intimate-table' | 'window-seating' | 'family-table' | 'chefs-counter', string> = {
   'intimate-table': 'Intimate Table',
