@@ -8,7 +8,7 @@ export const CURTAIN_HOLD_MS = 1800;
 export const CURTAIN_OPEN_MS = 1200;
 
 /**
- * Theatrical silk midnight-blue & gold curtain entrance loader.
+ * Theatrical silk red curtain entrance loader.
  * Holds cleanly for 1.8s and parts smoothly over 1.2s (3.0s total sequence) on the GPU compositor
  * without blocking pointer interactions below once parting begins.
  */
@@ -84,7 +84,7 @@ export function CurtainLoader() {
       {/* Warm center ambient reveal */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-wine/50"
+        className="pointer-events-none absolute inset-0 bg-espresso/40"
         style={{
           opacity: isOpening ? 0 : 1,
           transition: 'opacity 1800ms cubic-bezier(0.22, 1, 0.36, 1)',
@@ -151,7 +151,7 @@ export function CurtainLoader() {
             'opacity 820ms cubic-bezier(0.22, 1, 0.36, 1), transform 950ms cubic-bezier(0.22, 1, 0.36, 1)',
         }}
       >
-        <div className="rounded-sm border border-[var(--border-gold-strong)] bg-wine/95 px-8 py-7 shadow-warm sm:px-12 sm:py-9">
+        <div className="rounded-sm border border-[var(--border-gold-strong)] bg-espresso/90 px-8 py-7 shadow-warm sm:px-12 sm:py-9">
           <p className="font-script-accent text-gold">{restaurant.italianTagline}</p>
           <p className="mt-1 font-serif text-4xl tracking-[0.14em] text-ivory uppercase sm:text-5xl">
             {restaurant.name}
