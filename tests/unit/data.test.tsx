@@ -165,19 +165,19 @@ describe('Centralised Data, Price Propagation & Stores', () => {
     expect(useConsentStore.getState().lastDeletedAt).toBeTruthy();
   });
 
-  it('keeps the silk curtain entrance visible for ~5 seconds before smoothly unmounting', async () => {
+  it('keeps the silk curtain entrance visible for ~3 seconds before smoothly unmounting', async () => {
     vi.useFakeTimers();
     const { unmount } = render(<CurtainLoader />);
     expect(screen.getByTestId('curtain-loader')).toBeInTheDocument();
-    expect(CURTAIN_HOLD_MS + CURTAIN_OPEN_MS).toBe(5000);
+    expect(CURTAIN_HOLD_MS + CURTAIN_OPEN_MS).toBe(3000);
 
     await act(async () => {
-      await vi.advanceTimersByTimeAsync(3400);
+      await vi.advanceTimersByTimeAsync(2000);
     });
     expect(screen.getByTestId('curtain-loader')).toBeInTheDocument();
 
     await act(async () => {
-      await vi.advanceTimersByTimeAsync(2200);
+      await vi.advanceTimersByTimeAsync(1300);
     });
     expect(screen.queryByTestId('curtain-loader')).toBeNull();
     vi.useRealTimers();
