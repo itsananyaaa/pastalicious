@@ -457,7 +457,7 @@ export function HeroSection({ onJumpToMenuDish }: HeroSectionProps) {
               />
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 rounded-full bg-[radial-gradient(circle_at_30%_25%,transparent_38%,rgba(8,14,28,0.58)_100%)]"
+                className="pointer-events-none absolute inset-0 rounded-full bg-[radial-gradient(circle_at_30%_25%,transparent_38%,rgba(22,8,12,0.55)_100%)]"
               />
               {/* Linen double-hairline rim */}
               <div
