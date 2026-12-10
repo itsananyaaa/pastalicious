@@ -21,6 +21,8 @@ const reservationDraftSchema = z.object({
   phone: z.string(),
   specialRequests: z.string(),
   selectedOfferId: z.string().nullable(),
+  remind30Min: z.boolean().optional(),
+  remind15Min: z.boolean().optional(),
 });
 
 export type ReservationDraft = z.infer<typeof reservationDraftSchema>;
@@ -50,6 +52,8 @@ const INITIAL_DRAFT: ReservationDraft = {
   phone: '',
   specialRequests: '',
   selectedOfferId: null,
+  remind30Min: false,
+  remind15Min: false,
 };
 
 export const useReservationStore = create<ReservationState>()(
@@ -81,6 +85,8 @@ export const useReservationStore = create<ReservationState>()(
         phone: state.phone,
         specialRequests: state.specialRequests,
         selectedOfferId: state.selectedOfferId,
+        remind30Min: Boolean(state.remind30Min),
+        remind15Min: Boolean(state.remind15Min),
       }),
     },
   ),
