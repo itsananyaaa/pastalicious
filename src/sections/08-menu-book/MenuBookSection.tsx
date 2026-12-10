@@ -29,16 +29,66 @@ export function MenuBookSection({ requestedChapter }: MenuBookSectionProps) {
   const [isDesktop, setIsDesktop] = useState<boolean>(() =>
     typeof window !== 'undefined' ? window.innerWidth >= 1024 : true,
   );
+  const [isBookOpen, setIsBookOpen] = useState(false);
   const [activeSpreadIndex, setActiveSpreadIndex] = useState(0);
   const [mobilePageIndex, setMobilePageIndex] = useState(0);
   const [accessibleListOpen, setAccessibleListOpen] = useState(false);
 
   const wrapperRef = useRef<HTMLDivElement>(null);
+  const bookFrameRef = useRef<HTMLDivElement>(null);
+  const leftPageWrapRef = useRef<HTMLDivElement>(null);
+  const rightPageWrapRef = useRef<HTMLDivElement>(null);
+  const spineShadowRef = useRef<HTMLDivElement>(null);
   const coverLeafRef = useRef<HTMLDivElement>(null);
   const flipLeafRef = useRef<HTMLDivElement>(null);
   const flipShadowRef = useRef<HTMLDivElement>(null);
   const stRef = useRef<ScrollTrigger | null>(null);
   const mobileTrackRef = useRef<HTMLDivElement>(null);
+
+  const BOOK_LEAD_IN = 0.09; // Stay settled on single closed cover until Menu Book stage is cleanly framed
+  const BOOK_TAIL_OUT = 0.06;
+
+  const applyCoverVisualProgress = useCallback((coverProg: number) => {
+    const bookFrame = bookFrameRef.current;
+    const leftPage = leftPageWrapRef.current;
+    const rightPage = rightPageWrapRef.current;
+    const spineShadow = spineShadowRef.current;
+    const coverLeaf = coverLeafRef.current;
+    if (!bookFrame || !leftPage || !rightPage || !spineShadow || !coverLeaf) return;
+
+    // When closed (0), shift right-half cover -25% so the closed hardcover sits centered; at open (1), center 2-page spread at 0%
+    const shiftPct = -25 * (1 - coverProg);
+    bookFrame.style.transform = `translate3d(${shiftPct.toFixed(2)}%, 0, 0)`;
+
+    const coverDeg = -180 * coverProg;
+    coverLeaf.style.transform = `rotateY(${coverDeg.toFixed(2)}deg)`;
+    const coverOpacity = coverProg >= 0.96 ? Math.max(0, 1 - (coverProg - 0.96) / 0.04) : 1;
+    coverLeaf.style.opacity = coverOpacity.toFixed(2);
+    coverLeaf.style.pointerEvents = coverProg > 0.35 ? 'none' : 'auto';
+
+    if (coverProg <= 0.015) {
+      rightPage.style.opacity = '0';
+      rightPage.style.visibility = 'hidden';
+      rightPage.style.pointerEvents = 'none';
+    } else {
+      rightPage.style.opacity = '1';
+      rightPage.style.visibility = 'visible';
+      rightPage.style.pointerEvents = coverProg >= 0.85 ? 'auto' : 'none';
+    }
+
+    if (coverProg <= 0.5) {
+      leftPage.style.opacity = '0';
+      leftPage.style.visibility = 'hidden';
+      leftPage.style.pointerEvents = 'none';
+      spineShadow.style.opacity = '0';
+    } else {
+      const reveal = Math.min(1, (coverProg - 0.5) / 0.4);
+      leftPage.style.opacity = reveal.toFixed(2);
+      leftPage.style.visibility = 'visible';
+      leftPage.style.pointerEvents = coverProg >= 0.9 ? 'auto' : 'none';
+      spineShadow.style.opacity = Math.min(1, (coverProg - 0.5) / 0.45).toFixed(2);
+    }
+  }, []);
 
   useEffect(() => {
     const update = () => setIsDesktop(window.innerWidth >= 1024);
@@ -47,18 +97,22 @@ export function MenuBookSection({ requestedChapter }: MenuBookSectionProps) {
     return () => window.removeEventListener('resize', update);
   }, []);
 
+  useEffect(() => {
+    if (isDesktop && reducedMotion) {
+      applyCoverVisualProgress(isBookOpen ? 1 : 0);
+    }
+  }, [applyCoverVisualProgress, isBookOpen, isDesktop, reducedMotion]);
+
   // Desktop scroll-driven 3D cover open + sequential leaf flips (<= 500vh wrapper)
   useEffect(() => {
     if (!isDesktop || reducedMotion) return;
     const wrapper = wrapperRef.current;
-    const coverLeaf = coverLeafRef.current;
     const flipLeaf = flipLeafRef.current;
     const flipShadow = flipShadowRef.current;
-    if (!wrapper || !coverLeaf || !flipLeaf || !flipShadow) return;
+    if (!wrapper || !flipLeaf || !flipShadow) return;
 
+    applyCoverVisualProgress(0);
     const totalStages = spreads.length + 1; // stage 0..1 = cover open; subsequent = spreads
-    const LEAD_IN = 0.09; // Stay settled until entire Menu Book stage is cleanly in frame
-    const TAIL_OUT = 0.06;
 
     const ctx = gsap.context(() => {
       const st = ScrollTrigger.create({
@@ -68,22 +122,21 @@ export function MenuBookSection({ requestedChapter }: MenuBookSectionProps) {
         scrub: 0.45,
         onUpdate: (self) => {
           const rawP = self.progress;
-          const p = Math.max(0, Math.min(1, (rawP - LEAD_IN) / (1 - LEAD_IN - TAIL_OUT)));
+          const p = Math.max(0, Math.min(1, (rawP - BOOK_LEAD_IN) / (1 - BOOK_LEAD_IN - BOOK_TAIL_OUT)));
           const stageFloat = p * totalStages;
 
-          // Stage 0 -> 1: Leather cover rotates open 0deg -> -165deg
-          const coverProg = Math.max(0, Math.min(1, stageFloat));
-          const coverDeg = -165 * coverProg;
-          coverLeaf.style.transform = `rotateY(${coverDeg.toFixed(2)}deg)`;
-          coverLeaf.style.opacity = coverProg >= 0.98 ? '0' : '1';
-          coverLeaf.style.pointerEvents = coverProg > 0.4 ? 'none' : 'auto';
-
           if (stageFloat <= 1) {
+            const coverProg = Math.max(0, Math.min(1, stageFloat));
+            applyCoverVisualProgress(coverProg);
+            setIsBookOpen(coverProg >= 0.85);
             setActiveSpreadIndex(0);
             flipLeaf.style.opacity = '0';
             flipShadow.style.opacity = '0';
             return;
           }
+
+          applyCoverVisualProgress(1);
+          setIsBookOpen(true);
 
           const spreadFloat = Math.min(spreads.length - 0.001, stageFloat - 1);
           const baseIdx = Math.floor(spreadFloat);
@@ -118,11 +171,27 @@ export function MenuBookSection({ requestedChapter }: MenuBookSectionProps) {
       stRef.current = null;
       ctx.revert();
     };
-  }, [isDesktop, reducedMotion, spreads.length]);
+  }, [applyCoverVisualProgress, isDesktop, reducedMotion, spreads.length]);
+
+  const scrollToStage = useCallback(
+    (stageFloat: number) => {
+      if (!isDesktop || reducedMotion || !stRef.current) return;
+      const totalStages = spreads.length + 1;
+      const stageProgress = Math.max(0, Math.min(0.98, stageFloat / totalStages));
+      const progress =
+        stageFloat <= 0
+          ? 0
+          : BOOK_LEAD_IN + stageProgress * (1 - BOOK_LEAD_IN - BOOK_TAIL_OUT);
+      const y = stRef.current.start + (stRef.current.end - stRef.current.start) * progress;
+      window.scrollTo({ top: y, behavior: 'smooth' });
+    },
+    [isDesktop, reducedMotion, spreads.length],
+  );
 
   const jumpToChapter = useCallback(
     (chapterId: BookChapterId) => {
       const targetSpread = chapterToSpread[chapterId] ?? 0;
+      setIsBookOpen(true);
       setActiveSpreadIndex(targetSpread);
 
       const targetPageIdx = pages.findIndex((p) => p.chapter.id === chapterId);
@@ -132,18 +201,9 @@ export function MenuBookSection({ requestedChapter }: MenuBookSectionProps) {
         card?.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', inline: 'center', block: 'nearest' });
       }
 
-      if (isDesktop && !reducedMotion && stRef.current) {
-        const totalStages = spreads.length + 1;
-        const LEAD_IN = 0.09;
-        const TAIL_OUT = 0.06;
-        // Target center of the chosen spread within the active framed scroll span
-        const stageProgress = Math.min(0.98, (targetSpread + 1.05) / totalStages);
-        const progress = LEAD_IN + stageProgress * (1 - LEAD_IN - TAIL_OUT);
-        const y = stRef.current.start + (stRef.current.end - stRef.current.start) * progress;
-        window.scrollTo({ top: y, behavior: 'smooth' });
-      }
+      scrollToStage(targetSpread + 1.08);
     },
-    [chapterToSpread, isDesktop, pages, reducedMotion, spreads.length],
+    [chapterToSpread, pages, reducedMotion, scrollToStage],
   );
 
   // Sync external chapter jump (e.g. Hero "View in menu")
@@ -333,41 +393,58 @@ export function MenuBookSection({ requestedChapter }: MenuBookSectionProps) {
               })}
             </div>
 
-            {/* Desktop Open Book Spread (resting text in flat non-transformed layer) */}
+            {/* Desktop Open Book Spread (shows ONLY single centered leather cover first until opened) */}
             {isDesktop ? (
-              <div className="relative mx-auto mt-3 max-w-5xl" style={{ perspective: '2200px' }}>
+              <div
+                data-testid="menu-book-stage"
+                data-book-open={isBookOpen ? 'true' : 'false'}
+                className="relative mx-auto mt-3 max-w-5xl"
+                style={{ perspective: '2200px' }}
+              >
                 <div
-                  className="relative grid h-[clamp(420px,62dvh,540px)] grid-cols-2 overflow-hidden rounded-sm border-2 border-gold/50 bg-ivory shadow-[0_32px_70px_-14px_rgba(10,4,5,0.85)]"
+                  ref={bookFrameRef}
+                  className="relative grid h-[clamp(420px,62dvh,540px)] grid-cols-2"
                   style={{ transformStyle: 'preserve-3d' }}
                 >
-                  {/* Archival paper grain across both open pages */}
+                  {/* Center Spine Shadow (invisible when closed) */}
                   <div
+                    ref={spineShadowRef}
                     aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 opacity-20"
-                  >
-                    <ResponsiveImage
-                      imageRef="texture-archival-paper"
-                      alt=""
-                      decorative
-                      sizes="1000px"
-                      className="h-full w-full"
-                    />
-                  </div>
-
-                  {/* Center Spine Shadow */}
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-y-0 left-1/2 z-10 w-10 -translate-x-1/2 bg-gradient-to-r from-transparent via-espresso/20 to-transparent"
+                    className="pointer-events-none absolute inset-y-0 left-1/2 z-20 w-10 -translate-x-1/2 bg-gradient-to-r from-transparent via-espresso/20 to-transparent opacity-0"
                   />
 
-                  {/* Left Resting Page (flat transform: none for crisp type) */}
-                  <div className="relative z-10 h-full overflow-hidden border-r border-[var(--border-gold-subtle)]">
-                    {renderPageContent(activeSpread.left, 'left')}
+                  {/* Left Resting Page (stays hidden until cover swings past 90 deg) */}
+                  <div
+                    ref={leftPageWrapRef}
+                    className="relative z-10 h-full overflow-hidden rounded-l-sm border-y-2 border-l-2 border-r border-gold/50 bg-ivory shadow-[0_28px_60px_-14px_rgba(10,4,5,0.85)]"
+                  >
+                    <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-20">
+                      <ResponsiveImage
+                        imageRef="texture-archival-paper"
+                        alt=""
+                        decorative
+                        sizes="520px"
+                        className="h-full w-full"
+                      />
+                    </div>
+                    <div className="relative z-10 h-full">{renderPageContent(activeSpread.left, 'left')}</div>
                   </div>
 
-                  {/* Right Resting Page (flat transform: none for crisp type) */}
-                  <div className="relative z-10 h-full overflow-hidden">
-                    {renderPageContent(activeSpread.right, 'right')}
+                  {/* Right Resting Page (concealed behind front cover when closed) */}
+                  <div
+                    ref={rightPageWrapRef}
+                    className="relative z-10 h-full overflow-hidden rounded-r-sm border-y-2 border-r-2 border-gold/50 bg-ivory shadow-[0_28px_60px_-14px_rgba(10,4,5,0.85)]"
+                  >
+                    <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-20">
+                      <ResponsiveImage
+                        imageRef="texture-archival-paper"
+                        alt=""
+                        decorative
+                        sizes="520px"
+                        className="h-full w-full"
+                      />
+                    </div>
+                    <div className="relative z-10 h-full">{renderPageContent(activeSpread.right, 'right')}</div>
                   </div>
 
                   {/* Animated 3D Turning Leaf Overlay (hidden when spread is settled at rest) */}
@@ -375,7 +452,7 @@ export function MenuBookSection({ requestedChapter }: MenuBookSectionProps) {
                     <div
                       ref={flipLeafRef}
                       aria-hidden="true"
-                      className="pointer-events-none absolute inset-y-0 right-0 z-20 w-1/2 origin-left bg-ivory shadow-warm opacity-0"
+                      className="pointer-events-none absolute inset-y-0 right-0 z-20 w-1/2 origin-left rounded-r-sm bg-ivory shadow-warm opacity-0"
                       style={{
                         transformStyle: 'preserve-3d',
                         backfaceVisibility: 'hidden',
@@ -392,15 +469,26 @@ export function MenuBookSection({ requestedChapter }: MenuBookSectionProps) {
                     className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-r from-espresso/50 via-transparent to-transparent opacity-0"
                   />
 
-                  {/* 3D Leather Cover rotating from 0 -> -165deg */}
-                  {!reducedMotion && (
-                    <div
-                      ref={coverLeafRef}
-                      aria-hidden="true"
-                      className="absolute inset-y-0 right-0 z-30 flex w-1/2 origin-left flex-col items-center justify-center border-l-4 border-gold/60 bg-wine p-10 text-center shadow-warm"
+                  {/* Single Centered Front Cover rotating from 0 -> -180deg around center spine */}
+                  <div
+                    ref={coverLeafRef}
+                    data-testid="menu-book-cover"
+                    className="absolute inset-y-0 right-0 z-30 w-1/2 origin-left"
+                    style={{ transformStyle: 'preserve-3d' }}
+                  >
+                    {/* Front Burgundy Leather Cover Face */}
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setIsBookOpen(true);
+                        setActiveSpreadIndex(0);
+                        scrollToStage(1.08);
+                      }}
+                      aria-label="Open La Carta menu book"
+                      className="absolute inset-0 flex w-full cursor-pointer flex-col items-center justify-center overflow-hidden rounded-r-sm border-2 border-l-4 border-gold/65 bg-wine p-10 text-center shadow-[0_32px_70px_-14px_rgba(10,4,5,0.88)]"
                       style={{
-                        transformStyle: 'preserve-3d',
                         backfaceVisibility: 'hidden',
+                        WebkitBackfaceVisibility: 'hidden',
                       }}
                     >
                       <div className="pointer-events-none absolute inset-0 opacity-45">
@@ -413,59 +501,81 @@ export function MenuBookSection({ requestedChapter }: MenuBookSectionProps) {
                         />
                       </div>
                       <div className="relative z-10 border border-gold/70 px-8 py-12">
-                        <BookOpen className="mx-auto h-8 w-8 text-gold" />
+                        <BookOpen className="mx-auto h-8 w-8 text-gold" aria-hidden="true" />
                         <p className="mt-4 font-script-accent text-gold">Pastalicious</p>
                         <p className="mt-2 font-serif text-3xl text-ivory">La Carta</p>
-                        <p className="mt-4 text-xs uppercase tracking-[0.22em] text-cream/85">
-                          Scroll to open
+                        <p className="mt-4 text-xs uppercase tracking-[0.22em] text-cream/90">
+                          Scroll or click to open
+                        </p>
+                      </div>
+                    </button>
+
+                    {/* Inside Front Cover Endpaper (briefly visible during 90->180deg swing) */}
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center overflow-hidden rounded-l-sm border-2 border-gold/50 bg-cream p-10 text-center"
+                      style={{
+                        transform: 'rotateY(180deg)',
+                        backfaceVisibility: 'hidden',
+                        WebkitBackfaceVisibility: 'hidden',
+                      }}
+                    >
+                      <div className="border border-[var(--border-gold-subtle)] px-8 py-10">
+                        <p className="font-script-accent text-[var(--text-gold-on-light)]">
+                          Fatta a mano
+                        </p>
+                        <p className="mt-2 font-serif text-xl text-espresso">
+                          Pastalicious Atelier
                         </p>
                       </div>
                     </div>
-                  )}
+                  </div>
                 </div>
 
                 {/* Explicit Spread Controls (works for reduced-motion, keyboard, & direct clicks) */}
                 <div className="mt-5 flex items-center justify-between text-xs uppercase tracking-[0.16em] text-cream">
                   <span>
-                    Spread {activeSpreadIndex + 1} of {spreads.length}
+                    {isBookOpen
+                      ? `Spread ${activeSpreadIndex + 1} of ${spreads.length}`
+                      : 'Front Cover · La Carta'}
                   </span>
                   <div className="flex items-center gap-2">
                     <Button
                       size="sm"
                       variant="secondary"
-                      disabled={activeSpreadIndex <= 0}
+                      disabled={!isBookOpen}
                       onClick={() => {
+                        if (!isBookOpen) return;
+                        if (activeSpreadIndex === 0) {
+                          setIsBookOpen(false);
+                          scrollToStage(0);
+                          return;
+                        }
                         const prev = Math.max(0, activeSpreadIndex - 1);
                         setActiveSpreadIndex(prev);
-                        if (!reducedMotion && stRef.current) {
-                          const progress = (prev + 1.05) / (spreads.length + 1);
-                          window.scrollTo({
-                            top: stRef.current.start + (stRef.current.end - stRef.current.start) * progress,
-                            behavior: 'smooth',
-                          });
-                        }
+                        scrollToStage(prev + 1.08);
                       }}
                     >
                       <ChevronLeft className="h-4 w-4" aria-hidden="true" />
-                      Prev spread
+                      {isBookOpen && activeSpreadIndex === 0 ? 'Close cover' : 'Prev spread'}
                     </Button>
                     <Button
                       size="sm"
                       variant="secondary"
-                      disabled={activeSpreadIndex >= spreads.length - 1}
+                      disabled={isBookOpen && activeSpreadIndex >= spreads.length - 1}
                       onClick={() => {
+                        if (!isBookOpen) {
+                          setIsBookOpen(true);
+                          setActiveSpreadIndex(0);
+                          scrollToStage(1.08);
+                          return;
+                        }
                         const next = Math.min(spreads.length - 1, activeSpreadIndex + 1);
                         setActiveSpreadIndex(next);
-                        if (!reducedMotion && stRef.current) {
-                          const progress = (next + 1.05) / (spreads.length + 1);
-                          window.scrollTo({
-                            top: stRef.current.start + (stRef.current.end - stRef.current.start) * progress,
-                            behavior: 'smooth',
-                          });
-                        }
+                        scrollToStage(next + 1.08);
                       }}
                     >
-                      Next spread
+                      {isBookOpen ? 'Next spread' : 'Open menu'}
                       <ChevronRight className="h-4 w-4" aria-hidden="true" />
                     </Button>
                   </div>
