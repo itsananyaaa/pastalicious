@@ -19,14 +19,14 @@
 
 ### Colour Tokens (CSS Custom Properties in `src/styles/tokens.css`, mapped in Tailwind)
 Never hard-code hex/rgb colours inside components. Always use semantic/brand CSS variables.
-- `--wine: #45151F` (deep dark section ground)
-- `--cherry: #681F2D` (rich dark accent surface)
+- `--wine: #0B162C` (deep midnight blue dark section ground)
+- `--cherry: #162B54` (rich midnight navy dark accent surface)
 - `--tomato: #C94B35` (CTAs and highlights only)
 - `--ivory: #F6F0E6` (light section ground / dark section primary text)
 - `--cream: #E9D8BA` (warm secondary light surface / muted ivory)
 - `--olive: #555B35` (vegetarian marks & subtle botanical detail)
 - `--sage: #929477` (secondary botanical detail)
-- `--gold: #B79558` (hairlines, numerals, small ornaments, focus rings)
+- `--gold: #E4B964` (intensified luminous champagne gold hairlines, numerals, small ornaments, focus rings)
 - `--espresso: #29201D` (dark text on light ground / deep ground variant)
 
 **Alternating Rhythm**: Sections strictly alternate **DARK** (`--wine` / `--espresso` backgrounds, `--ivory` text, `--gold` accents) and **LIGHT** (`--ivory` / `--cream` backgrounds, `--espresso` text). Every text/background pairing must pass WCAG AA contrast (adjusting text luminance/tint if needed, never altering the core brand palette).
@@ -105,7 +105,7 @@ Never hard-code hex/rgb colours inside components. Always use semantic/brand CSS
 
 - **Phase 1 — Repo Inspection & Architecture**: Complete (`AGENTS.md` and Implementation Plan approved).
 - **Phase 2 — Design System & Foundation**: Complete (Vite+React+TS+Tailwind, tokens, self-hosted fonts, layout/UI primitives, centralised data/selectors/Zustand stores, asset scripts, Style-Bible 4-image test batch verified in Chrome with zero console errors).
-- **Phase 3 — Core Visual Experience**: Complete (Silk red curtain entrance loader, Hero rotating table + Discover dialog, 8-strip Experience Gallery / mobile accordion, GSAP + scroll-snap Signature Pasta Reel verified across desktop and mobile with zero console errors). Note: 12 core Style-Bible images were directly generated via `image-generator` before hitting the model's `RESOURCE_EXHAUSTED` (429) image quota; all 9 Dolci, all 14 Drinks, and the new Antipasti/Handmade Pasta/Risotto dishes use verified real CC/Public-Domain food & beverage photography sourced from Wikimedia Commons (`public/assets/images/{antipasti,dishes,desserts,drinks}`), and remaining pasta/kitchen/interior variants use cropped & tonally graded derivatives via `scripts/derive-quota-fallbacks.ts`, all verified within KB budgets by `scripts/check-assets.ts`.
+- **Phase 3 — Core Visual Experience**: Complete (Midnight Blue & Champagne Gold silk curtain entrance loader, Hero rotating table + Discover dialog, 8-strip Experience Gallery / mobile accordion, GSAP + scroll-snap Signature Pasta Reel verified across desktop and mobile with zero console errors). Note: 12 core Style-Bible images were directly generated via `image-generator` before hitting the model's `RESOURCE_EXHAUSTED` (429) image quota; all 9 Dolci, all 14 Drinks, and the new Antipasti/Handmade Pasta/Risotto dishes use verified real CC/Public-Domain food & beverage photography sourced from Wikimedia Commons (`public/assets/images/{antipasti,dishes,desserts,drinks}`), and remaining pasta/kitchen/interior variants use cropped & tonally graded derivatives via `scripts/derive-quota-fallbacks.ts`, all verified within KB budgets by `scripts/check-assets.ts`.
 - **Phase 4 — Interactive Experiences**: Complete (Build Your Own Pasta Table with 12-slot deterministic circular table & mobile bottom sheet, Art of Pasta 6-step pinned stage, Dessert Room asymmetric showcase, Non-alcoholic Drinks carousel, CSS 3D Menu Book with data-driven pagination & accessible fallback, Inside the Kitchen split compare slider, Atmosphere gallery, Special Experiences & Offers — verified in Chrome with zero console errors).
 - **Phase 5 — Reservations & Pre-order Integration**: Complete (ReservationAdapter with LocalRequestAdapter & MailtoAdapter, RHF+Zod India phone normalisation & seating validation, 4-zone SVG floor plan, live perforated reservation ticket syncing pre-order store, Footer, README swap instructions — verified in Chrome).
 - **Phase 6 — Asset Completion, Optimization & Performance**: Complete (all 59 assets optimized WebP+AVIF+LQIP, `check-assets` verified 55/55 manifest refs within KB budgets, lazy-loaded below-the-fold sections & dialog keeping initial JS bundle at 106.6 kB gzip).
