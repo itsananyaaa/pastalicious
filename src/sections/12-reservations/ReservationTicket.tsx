@@ -1,8 +1,10 @@
-import { Download } from 'lucide-react';
+import { useState } from 'react';
+import { Bell, Download, Loader2 } from 'lucide-react';
 import { Pill } from '@/components/ui/Pill';
 import type { Offer, SeatingOption } from '@/data/types';
 import { formatINR } from '@/lib/format';
-import type { PreorderLine } from '@/lib/selectors';
+import { getRestaurantConfig, type PreorderLine } from '@/lib/selectors';
+import { downloadReservationTicketPdf } from '@/lib/ticketPdf';
 
 interface ReservationTicketProps {
   date: string;
@@ -12,6 +14,7 @@ interface ReservationTicketProps {
   name: string;
   specialRequests?: string;
   selectedOffer?: Offer;
+  smsReminderLabels?: string[];
   preorderLines: PreorderLine[];
   preorderTotalINR: number;
   referenceCode?: string;
@@ -25,39 +28,39 @@ export function ReservationTicket({
   name,
   specialRequests,
   selectedOffer,
+  smsReminderLabels,
   preorderLines,
   preorderTotalINR,
   referenceCode,
 }: ReservationTicketProps) {
-  const handleDownloadTicket = () => {
-    const lines = [
-      'PASTALICIOUS — RESERVATION REQUEST TICKET',
-      referenceCode ? `Reference: ${referenceCode}` : 'Status: Draft Request (Not yet submitted)',
-      `Guest: ${name || 'Guest'}`,
-      `Date: ${date || '—'}`,
-      `Time: ${time || '—'}`,
-      `Party Size: ${guests} guests`,
-      `Seating Preference: ${seatingOption?.label ?? '—'}`,
-      selectedOffer ? `Experience Request: ${selectedOffer.title}` : '',
-      specialRequests ? `Special Requests: ${specialRequests}` : '',
-      '',
-      preorderLines.length > 0
-        ? `Pre-order Wishlist (${formatINR(preorderTotalINR)}):\n` +
-          preorderLines.map((l) => `  - ${l.quantity}x ${l.dish.name} (${formatINR(l.lineTotalINR)})`).join('\n')
-        : 'No pre-order dishes attached.',
-      '',
-      'Note: This is a reservation request only. No payment has been charged.',
-    ]
-      .filter(Boolean)
-      .join('\n');
+  const [isGeneratingPdf, setIsGeneratingPdf] = useState(false);
 
-    const blob = new Blob([lines], { type: 'text/plain;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `pastalicious-request-${referenceCode ?? 'draft'}.txt`;
-    a.click();
-    URL.revokeObjectURL(url);
+  const handleDownloadTicket = async () => {
+    if (isGeneratingPdf) return;
+    setIsGeneratingPdf(true);
+    try {
+      const restaurant = getRestaurantConfig();
+      await downloadReservationTicketPdf({
+        date,
+        time,
+        guests,
+        seatingLabel: seatingOption?.label ?? '—',
+        guestName: name,
+        selectedOfferTitle: selectedOffer?.title,
+        specialRequests,
+        smsReminderLabels,
+        preorderLines: preorderLines.map((l) => ({
+          name: l.dish.name,
+          quantity: l.quantity,
+          lineTotalINR: l.lineTotalINR,
+        })),
+        preorderTotalINR,
+        referenceCode,
+        venueSubtitle: restaurant.address ?? undefined,
+      });
+    } finally {
+      setIsGeneratingPdf(false);
+    }
   };
 
   return (
@@ -137,6 +140,17 @@ export function ReservationTicket({
               </p>
             </div>
           )}
+          {smsReminderLabels && smsReminderLabels.length > 0 && (
+            <div>
+              <p className="text-[10px] uppercase tracking-[0.16em] text-[var(--text-gold-on-light)]">
+                SMS Arrival Reminders
+              </p>
+              <p className="mt-0.5 flex items-center gap-1.5 text-xs font-medium text-espresso">
+                <Bell className="h-3.5 w-3.5 shrink-0 text-[var(--text-gold-on-light)]" aria-hidden="true" />
+                <span>{smsReminderLabels.join(' · ')}</span>
+              </p>
+            </div>
+          )}
         </div>
 
         {/* Attached Pre-order Wishlist */}
@@ -174,7 +188,15 @@ export function ReservationTicket({
           )}
         </div>
 
-        <div className="space-y-3 border-t border-dashed border-[var(--border-gold-strong)] pt-4">
+        <div className="relative space-y-3 border-t border-dashed border-[var(--border-gold-strong)] pt-4">
+          <span
+            aria-hidden="true"
+            className="pointer-events-none -left-8 -top-2 absolute h-3.5 w-3.5 rounded-full border-r border-[var(--border-gold-strong)] bg-ivory"
+          />
+          <span
+            aria-hidden="true"
+            className="pointer-events-none -right-8 -top-2 absolute h-3.5 w-3.5 rounded-full border-l border-[var(--border-gold-strong)] bg-ivory"
+          />
           <div className="rounded-sm border border-[var(--border-gold-subtle)] bg-ivory/70 px-3 py-2 text-[11px] text-espresso">
             <div className="flex justify-between">
               <span className="text-[var(--text-on-light-muted)]">Online Booking / Platform Fee</span>
@@ -192,11 +214,18 @@ export function ReservationTicket({
             </p>
             <button
               type="button"
+              data-testid="download-ticket-pdf-btn"
               onClick={handleDownloadTicket}
-              className="inline-flex min-h-[38px] items-center gap-1.5 rounded-sm border border-[var(--border-gold-strong)] px-3 py-1.5 text-[11px] font-medium uppercase tracking-[0.12em] text-espresso hover:bg-cream cursor-pointer"
+              disabled={isGeneratingPdf}
+              aria-busy={isGeneratingPdf}
+              className="inline-flex min-h-[38px] items-center gap-1.5 rounded-sm border border-[var(--border-gold-strong)] px-3 py-1.5 text-[11px] font-medium uppercase tracking-[0.12em] text-espresso hover:bg-cream cursor-pointer disabled:opacity-60"
             >
-              <Download className="h-3.5 w-3.5" aria-hidden="true" />
-              Save Ticket
+              {isGeneratingPdf ? (
+                <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
+              ) : (
+                <Download className="h-3.5 w-3.5" aria-hidden="true" />
+              )}
+              {isGeneratingPdf ? 'Preparing PDF...' : 'Save Ticket (PDF)'}
             </button>
           </div>
         </div>
