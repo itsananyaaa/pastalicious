@@ -34,7 +34,7 @@
 
 **Pastalicious** treats artisanal pasta as fine culinary art. Built as a bespoke restaurant web experience rather than a cookie-cutter template, it pairs high-contrast editorial typography and candlelight color palettes with tactile, accessible browser interactions:
 
-- **5-Second Silk Crimson Curtain Entrance**: Pleated CSS-gradient silk curtain wings (`CurtainLoader`) linger cleanly with a gold progress bar and part smoothly on GPU compositor layers (`translate3d` + `scaleX`), honoring `prefers-reduced-motion` and allowing immediate entry.
+- **3-Second Midnight Silk Curtain Entrance**: Pleated CSS-gradient midnight blue & gold silk curtain wings (`CurtainLoader`) linger cleanly with a gold progress bar (`1.8s` hold + `1.2s` GPU parting) on compositor layers (`translate3d` + `scaleX`), honoring `prefers-reduced-motion` and allowing immediate entry.
 - **Interactive Rotating Chef's Table Hero**: 8 signature dishes orbit a circular linen placemat (`HeroSection`), controllable via pointer drag with momentum inertia, keyboard `←` / `→` arrows, and on-screen buttons, plus a focus-trapped **Discover the Dish** modal.
 - **Dynamic Symmetric Build-Your-Table**: Compose an evening pre-order wishlist (`BuildTableSection`) across categories with **Veg Only** filtering and pairing suggestions; `1..12` selected plates auto-center geometrically around the circular placemat with deterministic separation.
 - **CSS 3D Scroll-Driven Menu Book**: A perspective leather-bound menu (`MenuBookSection`) waits until cleanly framed inside the viewport below the navbar before opening and flipping chapters (`Antipasti`, `Handmade Pasta`, `Signature Creations`, `Risotto & Sides`, `Dolci`, `Beverages`), paired with an accessible non-scroll printable list.
@@ -49,7 +49,7 @@
 
 ```mermaid
 flowchart TD
-  User([Guest Visitor]) --> Curtain[CurtainLoader 5s Silk Entrance]
+  User([Guest Visitor]) --> Curtain[CurtainLoader 3s Silk Entrance]
   Curtain --> AppShell[Pastalicious SPA Shell]
 
   subgraph CentralisedData["Centralised Data Layer (src/data/)"]
@@ -106,17 +106,17 @@ sequenceDiagram
 
 ## Design System & Typography Tokens
 
-All visual tokens live in [src/styles/tokens.css](file:///Users/ananyabiju/Desktop/pastalicious/src/styles/tokens.css) and [tailwind.config.ts](file:///Users/ananyabiju/Desktop/pastalicious/tailwind.config.ts). Components **never** hardcode hex values and alternate strictly between **Dark** (`#45151F` / `#29201D`) and **Light** (`#F6F0E6` / `#E9D8BA`) sections with WCAG AA verified semantic foregrounds.
+All visual tokens live in [src/styles/tokens.css](file:///Users/ananyabiju/Desktop/pastalicious/src/styles/tokens.css) and [tailwind.config.ts](file:///Users/ananyabiju/Desktop/pastalicious/tailwind.config.ts). Components **never** hardcode hex values and alternate strictly between **Dark** (`#0B162C` / `#29201D`) and **Light** (`#F6F0E6` / `#E9D8BA`) sections with WCAG AA verified semantic foregrounds.
 
 | Token | Hex Value | Role | Contrast Treatment |
 |---|---|---|---|
-| `--wine` | `#45151F` | Primary dark section ground | Paired with `--ivory` & `--text-gold-on-dark` |
-| `--cherry` | `#681F2D` | Warm burgundy secondary ground | Used in Dessert Room & curtain pleats |
+| `--wine` | `#0B162C` | Primary midnight blue dark section ground | Paired with `--ivory` & intensified `--text-gold-on-dark` |
+| `--cherry` | `#162B54` | Deep midnight navy secondary ground | Used in Dessert Room & curtain pleats |
 | `--espresso` | `#29201D` | Deep ground & light-mode primary ink | `>= 12:1` contrast against `--ivory` |
 | `--ivory` | `#F6F0E6` | Primary light ground / dark-mode ink | Warm linen texture overlay |
 | `--cream` | `#E9D8BA` | Secondary warm light surface & stone rims | Paired with darkened muted/accent inks |
 | `--tomato` | `#C94B35` | Primary CTA accent only | Darkened via `--text-tomato-btn` & `--text-accent-on-light` for AA |
-| `--gold` | `#B79558` | Hairline rules, numerals & focus rings | Adjusted per surface (`--text-gold-on-light` / `--text-gold-on-dark`) |
+| `--gold` | `#E4B964` | Intensified champagne gold rules, numerals & focus rings | Adjusted per surface (`--text-gold-on-light` / `--text-gold-on-dark`) |
 | `--olive` | `#555B35` | Vegetarian marks (`VegMark`) & veg toggle | Accompanied by text label (`Veg` / `Non-Veg`) |
 
 ### Self-Hosted Typeface Trio (`font-display: swap`)
@@ -140,7 +140,7 @@ Every runtime and development package is tracked and justified in [AGENTS.md](fi
 | `lucide-react` | UI Icons | Minimal monochrome UI iconography |
 | `@fontsource/*` | Fonts | 100% self-hosted WOFF/WOFF2 font subsets (zero external CDN requests) |
 | `sharp` | Asset Pipeline | Automated WebP + AVIF responsive generation, circular cropping, halo trimming & LQIP base64 |
-| `vitest` + `@testing-library/react` | Unit QA | Selector purity, INR propagation, consent deletion, 5s curtain timer & API handler unit tests |
+| `vitest` + `@testing-library/react` | Unit QA | Selector purity, INR propagation, consent deletion, 3s curtain timer & API handler unit tests |
 | `@playwright/test` | E2E & Visual QA | Automated browser tests across `1440×900`, `1280×800`, `768×1024`, `390×844`, `360×800` |
 
 ---
@@ -149,18 +149,18 @@ Every runtime and development package is tracked and justified in [AGENTS.md](fi
 
 | # | Section | Ground | Core Motion / Interaction | Source |
 |---|---|---|---|---|
-| 00 | **Curtain Entrance** | Wine Silk | 5.0s total sequence (`3.2s` hold + `1.8s` GPU parting) | [CurtainLoader.tsx](file:///Users/ananyabiju/Desktop/pastalicious/src/components/layout/CurtainLoader.tsx) |
-| 01 | **A Table of Italian Art** | Wine Dark | 8-plate rotating turntable + pointer inertia + *Discover Dish* modal | [HeroSection.tsx](file:///Users/ananyabiju/Desktop/pastalicious/src/sections/01-hero/HeroSection.tsx) |
+| 00 | **Curtain Entrance** | Midnight Silk | 3.0s total sequence (`1.8s` hold + `1.2s` GPU parting) | [CurtainLoader.tsx](file:///Users/ananyabiju/Desktop/pastalicious/src/components/layout/CurtainLoader.tsx) |
+| 01 | **A Table of Italian Art** | Midnight Dark | 8-plate rotating turntable + pointer inertia + *Discover Dish* modal | [HeroSection.tsx](file:///Users/ananyabiju/Desktop/pastalicious/src/sections/01-hero/HeroSection.tsx) |
 | 02 | **Build Your Own Pasta Table** | Ivory Light | 1–12 dish symmetric centering algorithm + Veg toggle + mobile sheet | [BuildTableSection.tsx](file:///Users/ananyabiju/Desktop/pastalicious/src/sections/02-build-table/BuildTableSection.tsx) |
 | 03 | **The Art of Pasta** | Espresso Dark | 6-step scroll-pinned dough-to-pass culinary narrative | [ArtOfPastaSection.tsx](file:///Users/ananyabiju/Desktop/pastalicious/src/sections/03-art-of-pasta/ArtOfPastaSection.tsx) |
 | 04 | **Experience Gallery** | Cream Light | 8 expanding photographic vertical strips (hover & keyboard focus) | [ExperienceGallerySection.tsx](file:///Users/ananyabiju/Desktop/pastalicious/src/sections/04-experience-gallery/ExperienceGallerySection.tsx) |
-| 05 | **Signature Pasta Reel** | Wine Dark | Horizontal scroll-linked showcase on desktop; native snap on mobile | [PastaReelSection.tsx](file:///Users/ananyabiju/Desktop/pastalicious/src/sections/05-pasta-reel/PastaReelSection.tsx) |
+| 05 | **Signature Pasta Reel** | Midnight Dark | Horizontal scroll-linked showcase on desktop; native snap on mobile | [PastaReelSection.tsx](file:///Users/ananyabiju/Desktop/pastalicious/src/sections/05-pasta-reel/PastaReelSection.tsx) |
 | 06 | **The Dessert Room** | Cherry Dark | Asymmetric editorial showcase for all 9 Dolci with pairing reveal | [DessertRoomSection.tsx](file:///Users/ananyabiju/Desktop/pastalicious/src/sections/06-dessert-room/DessertRoomSection.tsx) |
 | 07 | **The Drinks Collection** | Ivory Light | Drag & keyboard arrow horizontal carousel of 14 zero-proof beverages | [DrinksSection.tsx](file:///Users/ananyabiju/Desktop/pastalicious/src/sections/07-drinks/DrinksSection.tsx) |
 | 08 | **The Menu Book** | Dark → Warm | Viewport-framed CSS 3D flip book + auto-pagination + accessible menu list | [MenuBookSection.tsx](file:///Users/ananyabiju/Desktop/pastalicious/src/sections/08-menu-book/MenuBookSection.tsx) |
 | 09 | **Inside the Kitchen** | Espresso Dark | `clip-path` before/after split slider with Pointer Events & Arrow keys | [InsideKitchenSection.tsx](file:///Users/ananyabiju/Desktop/pastalicious/src/sections/09-inside-kitchen/InsideKitchenSection.tsx) |
 | 10 | **The Atmosphere** | Cream Light | Horizontal mood gallery linking seating presets directly to bookings | [AtmosphereSection.tsx](file:///Users/ananyabiju/Desktop/pastalicious/src/sections/10-atmosphere/AtmosphereSection.tsx) |
-| 11 | **Special Experiences** | Wine Dark | Curated evening packages (`OffersSection`) syncing with reservation drafts | [OffersSection.tsx](file:///Users/ananyabiju/Desktop/pastalicious/src/sections/11-offers/OffersSection.tsx) |
+| 11 | **Special Experiences** | Midnight Dark | Curated evening packages (`OffersSection`) syncing with reservation drafts | [OffersSection.tsx](file:///Users/ananyabiju/Desktop/pastalicious/src/sections/11-offers/OffersSection.tsx) |
 | 12 | **Request a Table** | Ivory Light | SVG WAI-ARIA floor plan, unchecked consents, live downloadable ticket | [ReservationsSection.tsx](file:///Users/ananyabiju/Desktop/pastalicious/src/sections/12-reservations/ReservationsSection.tsx) |
 | 13 | **Footer & Legal Hub** | Espresso Dark | Hours, Bengaluru contact, Policies modal, Cookie banner & Data Deletion | [FooterSection.tsx](file:///Users/ananyabiju/Desktop/pastalicious/src/sections/13-footer/FooterSection.tsx) |
 
