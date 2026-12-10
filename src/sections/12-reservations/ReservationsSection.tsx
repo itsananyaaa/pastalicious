@@ -1,19 +1,21 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { AlertCircle, CheckCircle2, Loader2, X } from 'lucide-react';
+import { AlertCircle, BellRing, CheckCircle2, Loader2, X } from 'lucide-react';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { SectionShell } from '@/components/layout/SectionShell';
 import { Button } from '@/components/ui/Button';
 import { Field } from '@/components/ui/Field';
 import { Stepper } from '@/components/ui/Stepper';
-import type { SeatingOptionId } from '@/data/types';
+import type { Offer, SeatingOption, SeatingOptionId } from '@/data/types';
 import { isValidIndianPhone, normaliseIndianPhone } from '@/lib/format';
+import { buildSmsReminderPlan } from '@/lib/reminders';
 import {
   calcPreorderTotal,
   getActiveOffers,
   getPreorderLines,
   getReservationConfig,
+  type PreorderLine,
 } from '@/lib/selectors';
 import { reservationAdapter, type ReservationResult } from '@/services/reservation';
 import { useConsentStore } from '@/state/consent.store';
@@ -21,6 +23,19 @@ import { usePreorderStore } from '@/state/preorder.store';
 import { useReservationStore } from '@/state/reservation.store';
 import { ReservationTicket } from './ReservationTicket';
 import { SeatingFloorPlan } from './SeatingFloorPlan';
+
+interface SubmittedTicketSnapshot {
+  date: string;
+  time: string;
+  guests: number;
+  seatingOption?: SeatingOption;
+  name: string;
+  specialRequests?: string;
+  selectedOffer?: Offer;
+  smsReminderLabels: string[];
+  preorderLines: PreorderLine[];
+  preorderTotalINR: number;
+}
 
 function toLocalISODate(d: Date): string {
   const y = d.getFullYear();
@@ -41,6 +56,7 @@ export function ReservationsSection() {
 
   const [submitState, setSubmitState] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
   const [submitResult, setSubmitResult] = useState<ReservationResult | null>(null);
+  const [submittedSnapshot, setSubmittedSnapshot] = useState<SubmittedTicketSnapshot | null>(null);
   const [submitErrorMsg, setSubmitErrorMsg] = useState<string | null>(null);
   const errorSummaryRef = useRef<HTMLDivElement>(null);
 
@@ -76,6 +92,8 @@ export function ReservationsSection() {
             .string()
             .max(500, 'Special requests must be 500 characters or fewer.')
             .optional(),
+          remind30Min: z.boolean().optional(),
+          remind15Min: z.boolean().optional(),
           acceptPolicies: z
             .boolean()
             .refine((v) => v === true, 'Please review and accept the Privacy Policy & Terms of Service.'),
@@ -144,6 +162,8 @@ export function ReservationsSection() {
       email: draft.email,
       phone: draft.phone,
       specialRequests: draft.specialRequests,
+      remind30Min: Boolean(draft.remind30Min),
+      remind15Min: Boolean(draft.remind15Min),
       acceptPolicies: false,
       confirmAge: false,
     },
@@ -168,6 +188,8 @@ export function ReservationsSection() {
         email: vals.email ?? '',
         phone: vals.phone ?? '',
         specialRequests: vals.specialRequests ?? '',
+        remind30Min: Boolean(vals.remind30Min),
+        remind15Min: Boolean(vals.remind15Min),
       });
     });
     return () => subscription.unsubscribe();
@@ -175,6 +197,29 @@ export function ReservationsSection() {
 
   const selectedOffer = offers.find((o) => o.id === draft.selectedOfferId);
   const selectedSeatingObj = config.seatingOptions.find((s) => s.id === watched.seating);
+  const previewAllReminders = useMemo(
+    () =>
+      buildSmsReminderPlan({
+        date: watched.date,
+        time: watched.time,
+        guests: watched.guests,
+        seatingLabel: selectedSeatingObj?.label ?? watched.seating,
+        prefs: { thirtyMinutesBefore: true, fifteenMinutesBefore: true },
+      }),
+    [watched.date, watched.time, watched.guests, watched.seating, selectedSeatingObj?.label],
+  );
+  const reminder30Preview = previewAllReminders.find((r) => r.offsetMinutes === 30);
+  const reminder15Preview = previewAllReminders.find((r) => r.offsetMinutes === 15);
+  const activeSmsReminderLabels = useMemo(() => {
+    const labels: string[] = [];
+    if (watched.remind30Min && reminder30Preview) {
+      labels.push(`30 min prior (${reminder30Preview.scheduledForIST})`);
+    }
+    if (watched.remind15Min && reminder15Preview) {
+      labels.push(`15 min prior (${reminder15Preview.scheduledForIST})`);
+    }
+    return labels;
+  }, [watched.remind30Min, watched.remind15Min, reminder30Preview, reminder15Preview]);
   const errorEntries = Object.entries(errors);
 
   const onValidSubmit = async (vals: FormValues) => {
@@ -200,6 +245,10 @@ export function ReservationsSection() {
           priceINR: l.dish.priceINR,
         })),
         preorderTotalINR,
+        smsReminders: {
+          thirtyMinutesBefore: Boolean(vals.remind30Min),
+          fifteenMinutesBefore: Boolean(vals.remind15Min),
+        },
       });
 
       if (result.status === 'failed') {
@@ -208,6 +257,21 @@ export function ReservationsSection() {
         return;
       }
 
+      const submittedSeatingObj = config.seatingOptions.find((s) => s.id === vals.seating);
+      setSubmittedSnapshot({
+        date: vals.date,
+        time: vals.time,
+        guests: vals.guests,
+        seatingOption: submittedSeatingObj,
+        name: vals.name.trim(),
+        specialRequests: vals.specialRequests?.trim() || undefined,
+        selectedOffer,
+        smsReminderLabels: (result.scheduledSmsReminders ?? []).map(
+          (r) => `${r.offsetMinutes} min prior (${r.scheduledForIST})`,
+        ),
+        preorderLines: [...preorderLines],
+        preorderTotalINR,
+      });
       setSubmitResult(result);
       setSubmitState('success');
       requestAnimationFrame(() => {
@@ -223,6 +287,8 @@ export function ReservationsSection() {
         email: '',
         phone: '',
         specialRequests: '',
+        remind30Min: false,
+        remind15Min: false,
         acceptPolicies: false,
         confirmAge: false,
       });
@@ -261,33 +327,91 @@ export function ReservationsSection() {
         </div>
 
         {submitState === 'success' && submitResult ? (
-          <div
-            role="status"
-            aria-live="polite"
-            className="mx-auto mt-12 max-w-2xl rounded-sm border border-[var(--border-gold-strong)] bg-cream/40 p-8 text-center shadow-warm"
-          >
-            <CheckCircle2 className="mx-auto h-12 w-12 text-olive" aria-hidden="true" />
-            <p className="mt-3 font-script-accent text-[var(--text-gold-on-light)]">
-              Grazie
-            </p>
-            <h3 className="mt-1 font-serif text-h3 text-espresso">Request Received</h3>
-            <p className="mt-3 text-base text-espresso">{submitResult.message}</p>
-            {submitResult.reference && (
-              <p className="mt-4 inline-block rounded-sm border border-[var(--border-gold-strong)] bg-ivory px-4 py-2 font-mono text-sm font-medium text-espresso">
-                Reference: {submitResult.reference}
+          <div className="mt-10 grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-start">
+            <div
+              role="status"
+              aria-live="polite"
+              className="rounded-sm border border-[var(--border-gold-strong)] bg-cream/40 p-8 text-center shadow-warm"
+            >
+              <CheckCircle2 className="mx-auto h-12 w-12 text-olive" aria-hidden="true" />
+              <p className="mt-3 font-script-accent text-[var(--text-gold-on-light)]">
+                Grazie
               </p>
-            )}
-            <div className="mt-8">
-              <Button
-                variant="secondary"
-                onClick={() => {
-                  setSubmitState('idle');
-                  setSubmitResult(null);
-                }}
-              >
-                Submit another request
-              </Button>
+              <h3 className="mt-1 font-serif text-h3 text-espresso">Request Received</h3>
+              <p className="mt-3 text-base text-espresso">{submitResult.message}</p>
+              {submitResult.reference && (
+                <p className="mt-4 inline-block rounded-sm border border-[var(--border-gold-strong)] bg-ivory px-4 py-2 font-mono text-sm font-medium text-espresso">
+                  Reference: {submitResult.reference}
+                </p>
+              )}
+
+              {submitResult.scheduledSmsReminders &&
+                submitResult.scheduledSmsReminders.length > 0 && (
+                  <div
+                    data-testid="scheduled-sms-summary"
+                    className="mt-6 rounded-sm border border-[var(--border-gold-subtle)] bg-ivory/85 p-4 text-left"
+                  >
+                    <p className="flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.14em] text-[var(--text-gold-on-light)]">
+                      <BellRing className="h-3.5 w-3.5" aria-hidden="true" />
+                      Scheduled SMS Arrival Reminders
+                    </p>
+                    <ul className="mt-2.5 space-y-2 text-xs text-espresso">
+                      {submitResult.scheduledSmsReminders.map((rem) => (
+                        <li
+                          key={rem.offsetMinutes}
+                          className="rounded-sm border border-[var(--border-gold-subtle)] bg-cream/30 px-3 py-2"
+                        >
+                          <div className="flex items-center justify-between gap-2 font-medium">
+                            <span>{rem.offsetMinutes} minutes before dining</span>
+                            <span className="font-mono text-[11px] text-[var(--text-gold-on-light)]">
+                              {rem.scheduledForIST}
+                            </span>
+                          </div>
+                          <p className="mt-1 text-[11px] text-[var(--text-on-light-muted)]">
+                            {rem.message}
+                          </p>
+                        </li>
+                      ))}
+                    </ul>
+                    <p className="mt-2 text-[11px] text-[var(--text-on-light-muted)]">
+                      {submitResult.scheduledSmsReminders.some(
+                        (r) => r.status === 'scheduled_twilio_sms',
+                      )
+                        ? 'Queued for carrier SMS dispatch ahead of your seating.'
+                        : 'Saved in your request schedule (carrier SMS dispatch activates when Twilio keys are configured).'}
+                    </p>
+                  </div>
+                )}
+
+              <div className="mt-8">
+                <Button
+                  variant="secondary"
+                  onClick={() => {
+                    setSubmitState('idle');
+                    setSubmitResult(null);
+                    setSubmittedSnapshot(null);
+                  }}
+                >
+                  Submit another request
+                </Button>
+              </div>
             </div>
+
+            {submittedSnapshot && (
+              <ReservationTicket
+                date={submittedSnapshot.date}
+                time={submittedSnapshot.time}
+                guests={submittedSnapshot.guests}
+                seatingOption={submittedSnapshot.seatingOption}
+                name={submittedSnapshot.name}
+                specialRequests={submittedSnapshot.specialRequests}
+                selectedOffer={submittedSnapshot.selectedOffer}
+                smsReminderLabels={submittedSnapshot.smsReminderLabels}
+                preorderLines={submittedSnapshot.preorderLines}
+                preorderTotalINR={submittedSnapshot.preorderTotalINR}
+                referenceCode={submitResult.reference}
+              />
+            )}
           </div>
         ) : (
           <div className="mt-10 grid gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:items-start">
@@ -494,6 +618,60 @@ export function ReservationsSection() {
                 />
               </Field>
 
+              {/* Optional SMS Arrival Reminders (30m & 15m prior) */}
+              <fieldset className="space-y-3 rounded-sm border border-[var(--border-gold-subtle)] bg-ivory/80 p-4">
+                <legend className="flex items-center gap-1.5 px-1 text-[11px] font-sans uppercase tracking-[0.14em] text-[var(--text-gold-on-light)]">
+                  <BellRing className="h-3.5 w-3.5" aria-hidden="true" />
+                  SMS Table Reminders (Optional)
+                </legend>
+                <p className="text-xs leading-relaxed text-[var(--text-on-light-muted)]">
+                  Receive a gentle SMS reminder on your mobile number prior to your seating time so you never miss your table:
+                </p>
+                <div className="grid gap-3 sm:grid-cols-2">
+                  <label
+                    htmlFor="res-remind-30"
+                    className="flex cursor-pointer items-start gap-3 rounded-sm border border-[var(--border-gold-subtle)] bg-cream/35 px-3.5 py-2.5 text-xs text-espresso hover:border-[var(--border-gold-strong)]"
+                  >
+                    <input
+                      id="res-remind-30"
+                      type="checkbox"
+                      className="mt-0.5 h-4 w-4 shrink-0 accent-[var(--wine)]"
+                      disabled={submitState === 'submitting'}
+                      {...register('remind30Min')}
+                    />
+                    <span>
+                      <span className="block font-medium">30 minutes prior</span>
+                      <span className="block text-[11px] text-[var(--text-on-light-muted)]">
+                        {reminder30Preview
+                          ? `Scheduled for ${reminder30Preview.scheduledForIST}`
+                          : 'Before seating'}
+                      </span>
+                    </span>
+                  </label>
+
+                  <label
+                    htmlFor="res-remind-15"
+                    className="flex cursor-pointer items-start gap-3 rounded-sm border border-[var(--border-gold-subtle)] bg-cream/35 px-3.5 py-2.5 text-xs text-espresso hover:border-[var(--border-gold-strong)]"
+                  >
+                    <input
+                      id="res-remind-15"
+                      type="checkbox"
+                      className="mt-0.5 h-4 w-4 shrink-0 accent-[var(--wine)]"
+                      disabled={submitState === 'submitting'}
+                      {...register('remind15Min')}
+                    />
+                    <span>
+                      <span className="block font-medium">15 minutes prior</span>
+                      <span className="block text-[11px] text-[var(--text-on-light-muted)]">
+                        {reminder15Preview
+                          ? `Scheduled for ${reminder15Preview.scheduledForIST}`
+                          : 'Before seating'}
+                      </span>
+                    </span>
+                  </label>
+                </div>
+              </fieldset>
+
               {/* Explicit Unchecked Form Consents + Age / Guardian Confirmation */}
               <fieldset className="space-y-3 rounded-sm border border-[var(--border-gold-subtle)] bg-ivory/80 p-4">
                 <legend className="px-1 text-[11px] font-sans uppercase tracking-[0.14em] text-[var(--text-gold-on-light)]">
@@ -609,6 +787,7 @@ export function ReservationsSection() {
                 name={watched.name}
                 specialRequests={watched.specialRequests}
                 selectedOffer={selectedOffer}
+                smsReminderLabels={activeSmsReminderLabels}
                 preorderLines={preorderLines}
                 preorderTotalINR={preorderTotalINR}
               />
