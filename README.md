@@ -1,4 +1,4 @@
-# Pastalicious — An Italian Pasta Atelier (Reservation Platform)
+# Pastalicious — An Italian Pasta Atelier (Reservation Platform + UI UX Website)
 
 <p align="center">
   <strong>An editorial, interactive single-page Italian pasta atelier & reservation platform built with React 18, TypeScript, Tailwind CSS, GSAP ScrollTrigger, Framer Motion, Zustand, React Hook Form + Zod, and Vercel Serverless Functions.</strong>
