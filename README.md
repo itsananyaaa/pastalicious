@@ -14,7 +14,7 @@
 
 ---
 
-## Table of Contents
+## Table of Contents:
 
 1. [Project Vision & Core Features](#project-vision--core-features)
 2. [System Architecture & Data Flow](#system-architecture--data-flow)
